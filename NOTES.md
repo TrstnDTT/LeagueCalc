@@ -1,5 +1,49 @@
 # Mechanics status
 
+## Current status / next steps
+
+Read this first in a new session. Details for each item are in the sections below.
+
+### Done
+
+- **Phase 1 (data layer):** build-time pipeline CommunityDragon + Data Dragon -> our own model -> zod-validated JSON in `public/data/{patch}/`. Shipped champions: Garen, Lux, Jinx (`SUPPORTED` in `scripts/data-update.ts`). 218 Summoner's Rift items.
+- **Phase 2 (damage engine):** mitigation, autos with expected crit, ability damage, `runCombo` (`src/engine/combo.ts`), champion and item handler registries (`src/engine/handlers/`).
+- **Hit model:** one auto, ability hit or passive proc = one `Hit`, which can mix physical/magic/true. All parts are mitigated against the target's state before the hit; `onDamage` hooks run once per hit. Abilities without damage effects (shields) produce no hit.
+- **Rank validation:** Q+W+E+R <= level, Q/W/E rank n needs level 2n-1, R ranks need level 6/11/16. Invalid ranks throw.
+- **Coverage report:** `npm run data:coverage` writes `COVERAGE.md` (patch 16.24.1: 21 champions automatic, 3 via overrides, 149 need work).
+- **Not started:** Phase 3 (build optimizer in a Web Worker), Phase 4 (UI). `src/App.tsx` is still the Vite template.
+- Working agreement: stop after each phase for testing; commit only when asked; tests use hand-computed expected values.
+
+### Key decisions and why
+
+- **CommunityDragon as the single source** for champion stats, ability formulas, tooltips (damage types) and item stats. Meraki was ~1 year stale (last champion change 25.15, missing champions); Data Dragon lacks ability scalings and item pen/lethality/haste. Data Dragon is only used for the patch version, item names, costs and map availability. Meraki fixtures are kept in `src/data/__fixtures__/meraki/` for a possible fallback adapter.
+- **Build-time data script, not browser fetching:** CommunityDragon's raw files are large (items 16 MB), so the script trims them, validates once and fails loudly; the app only fetches small JSON files with normal HTTP caching.
+- **One hit = one damage event:** otherwise multi-part abilities (Jinx R) got Black Cleaver stacks mid-hit and extra hook calls.
+- **Durations not modeled:** all buffs/debuffs are assumed active for the whole combo; the combo is an ordered list of steps with no timing.
+- **Cast events not modeled yet:** `onAbility` runs after an ability step's damage, for every ability step. Spellblade items (Sheen, Lich Bane, Trinity Force) will need an `onCast` hook at the start of every ability step, damaging or not.
+- **Overrides read values from the ability's own data** and throw if the data changes shape, so a patch can't silently break them.
+
+### Stat codes (`src/data/cdragon/statCodes.ts`)
+
+- Confirmed: 0 = AP, 1 = armor, 2 = AD, 6 = MR, 12 = health. Each is pinned by a test; the in-game values are still to be checked in the practice tool.
+- Unconfirmed: 9 (probably crit damage). The adapter refuses it; it blocks Senna, Yasuo, Yone.
+- Unknown: 4, 7, 8, 10, 13, 14, 15, 16, 18, 29, 31. Only 7 (Janna) blocks a damage formula today.
+
+### Known adapter edge cases
+
+- **Udyr:** a formula part fails zod validation because a number field is missing; CommunityDragon appears to omit zero-valued fields. Defaults of 0 are probably needed for more part fields.
+- **Naafiri:** `spellNames` points to `NaafiriWAbility/Naafiriw` for a slot whose record isn't at that path; the champion is blocked.
+- **False "no damage type" flags:** the coverage report flags any formula whose name contains "damage", including non-damage values such as `MonsterDamageCap` or Fizz's `DamageReductionCalc`.
+- The coverage report stops at the first error per damage token, so issues hidden behind it appear only after it is fixed.
+- rcp `maxLevel` is always 0, so ranks are assumed 5/5/5/3; Udyr, Jayce, Karma, Elise, Nidalee and Yuumi differ.
+
+### Next steps, in priority order
+
+1. Adapter support for `GameCalculationModified` (blocks 82 champions), then `StatBySubPartCalculationPart`, `SumOfSubPartsCalculationPart`, `ProductOfSubPartsCalculationPart`, `EffectValueCalculationPart`.
+2. Use the string table (`game/en_us/data/menu/en_us/lol.stringtable.json`, 33 MB, fine at build time) to get damage types for passives.
+3. Rerun `npm run data:coverage` after each step and commit the updated `COVERAGE.md`.
+4. Practice-tool verification for Garen, Lux and Jinx (`PRACTICE_TOOL.md`), done by the user; fix expected values in `src/data/build.test.ts` where the game disagrees.
+
 ## Data pipeline
 
 - `npm run data:update`: fetches the current patch from Data Dragon and CommunityDragon, adapts, applies `src/data/overrides.ts`, validates with zod and writes `public/data/{patch}/` and `public/data/manifest.json`. Any unknown stat code, unresolvable formula or untyped damage fails the script, never the app.

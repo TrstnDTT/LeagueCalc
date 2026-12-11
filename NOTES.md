@@ -22,7 +22,8 @@
 
 - Mitigation (`src/engine/mitigation.ts`): flat reduction -> % reduction -> % pen -> flat pen (lethality / flat magic pen). Negative resist amplifies damage. Several % reductions and several % pen items stack multiplicatively.
 - Autos: total AD with expected crit, `AD * (1 + crit chance * (crit damage - 1))`, crit chance capped at 100%.
-- Ability damage from the data, evaluated per cast against the target's health at that moment (missing-health parts see the HP before the hit).
+- Ability damage from the data. One ability hit (or auto, or passive proc) is one damage instance: all its parts, of any damage type, are mitigated against the target's state before the hit, and after-damage hooks (e.g. Black Cleaver stacks) run once per hit. Missing-health parts see the HP before the hit.
+- Rank validation: Q+W+E+R <= level, Q/W/E rank n needs level 2n-1, R ranks need level 6/11/16. Invalid ranks throw.
 - Combo engine (`src/engine/combo.ts`): any sequence of `auto`/`Q`/`W`/`E`/`R`, with breakdowns by source and by damage type.
   - Garen Q: the Q step is the empowered attack (counts as an attack, no separate auto, does not crit).
   - Jinx Q: toggles rockets; autos while on deal RocketDamage and still crit.
@@ -47,7 +48,8 @@
 ## Not supported yet
 
 - Item passives other than Rabadon's and Black Cleaver; item actives.
-- Durations and timing: the whole combo is assumed to land inside every buff/debuff window, attack speed and cooldowns don't matter.
+- Durations and combo timing are not modeled; all buffs/debuffs are assumed active for the whole combo.
+- Cast events not modeled yet; needed for Spellblade items.
 - Bonus-armor-only penetration, damage reduction on the target, shields, healing.
 - "Always crit" / "never crit" modes (only expected crit).
 - Overkill is counted in the total.

@@ -121,20 +121,70 @@ describe('item passives', () => {
   it('Black Cleaver shreds 6% armor per physical hit (after the hit)', () => {
     // AD 145.5 + 45 = 190.5; second auto sees 94 armor
     const r = run({ champion: Garen, steps: ['auto', 'auto'], items: items('Black Cleaver'), target: dummy(100) });
-    expect(r.hits[0].dealt).toBeCloseTo(95.25, 3);
-    expect(r.hits[1].dealt).toBeCloseTo(190.5 * 100 / 194, 2);
+    expect(r.hits[0].total).toBeCloseTo(95.25, 3);
+    expect(r.hits[1].total).toBeCloseTo(190.5 * 100 / 194, 2);
   });
 
   it('Black Cleaver caps at 5 stacks and stacks with Garen E shred', () => {
     const r = run({ champion: Garen, steps: ['E'], items: items('Black Cleaver'), target: dummy(100) });
     // last spin: armor 100 * (1 - 0.30) * (1 - 0.25) = 52.5
-    expect(r.hits[8].dealt / r.hits[8].raw).toBeCloseTo(100 / 152.5, 2);
+    expect(r.hits[8].total / r.hits[8].raw.physical).toBeCloseTo(100 / 152.5, 2);
   });
 });
 
-describe('input checks', () => {
-  it('rejects using an unranked ability or an impossible rank', () => {
+describe('one ability hit is one damage instance', () => {
+  it('Jinx R + Black Cleaver: 1 stack, the whole rocket uses the original armor', () => {
+    // AD 59 + 51 + 45 = 155 (45 bonus): R3 = 500 + 1.2 * 45 = 554, plus 35% of 2000 missing = 700
+    const r = run({ champion: Jinx, steps: ['R', 'auto'], items: items('Black Cleaver'), target: dummy(100, 0, 3000, 1000) });
+    expect(r.hits).toHaveLength(2);
+    expect(r.hits[0].total).toBeCloseTo((554 + 700) * 0.5, 2);
+    expect(r.hits[1].total).toBeCloseTo(155 * 100 / 194, 2); // 94 armor: exactly one 6% stack
+  });
+
+  it('a hit mixing physical and magic parts is mitigated against the state before the hit', () => {
+    const mixed = structuredClone(Garen);
+    mixed.id = 'Mixed'; // no champion handler
+    const rank = (v: number) => [v, v, v, v, v];
+    mixed.abilities.W.effects = [
+      { id: 'A', damageType: 'physical', parts: [{ kind: 'rank', values: rank(100) }] },
+      { id: 'B', damageType: 'magic', parts: [{ kind: 'rank', values: rank(100) }] },
+      { id: 'C', damageType: 'physical', parts: [{ kind: 'rank', values: rank(100) }] },
+    ];
+    const r = run({ champion: mixed, steps: ['W', 'W'], items: items('Black Cleaver'), target: dummy(100, 100) });
+    expect(r.hits[0].raw).toEqual({ physical: 200, magic: 100, true: 0 });
+    expect(r.hits[0].dealt.physical).toBeCloseTo(100, 6); // both physical parts at 100 armor
+    expect(r.hits[0].dealt.magic).toBeCloseTo(50, 6);
+    expect(r.hits[1].dealt.physical).toBeCloseTo(200 * 100 / 194, 6); // the hit added exactly one stack
+    expect(r.byType.magic).toBeCloseTo(100, 6);
+  });
+});
+
+describe('non-damaging abilities', () => {
+  it.each([['Lux', Lux], ['Garen', Garen]] as const)('%s W (shield) produces no hits', (_, champion) => {
+    const r = run({ champion, steps: ['W'], items: items('Black Cleaver') });
+    expect(r.hits).toEqual([]);
+    expect(r.total).toBe(0);
+  });
+});
+
+describe('rank validation', () => {
+  const none: Ranks = { Q: 0, W: 0, E: 0, R: 0 };
+  it('level 1 with R1', () => {
+    expect(() => run({ champion: Lux, level: 1, ranks: { ...none, R: 1 }, steps: [] })).toThrow('Lux level 1: R rank 1 needs level 6');
+  });
+  it('level 5 with Q5', () => {
+    expect(() => run({ champion: Lux, level: 5, ranks: { ...none, Q: 5 }, steps: [] })).toThrow('Lux level 5: Q rank 5 needs level 9');
+  });
+  it('more points than the level gives', () => {
+    expect(() => run({ champion: Lux, level: 6, ranks: { Q: 3, W: 2, E: 1, R: 1 }, steps: [] })).toThrow('Lux level 6: ranks add up to 7, but only 6 skill points are available');
+  });
+  it('rank above the ability maximum', () => {
+    expect(() => run({ champion: Lux, ranks: { ...MAX, R: 4 }, steps: [] })).toThrow('Lux level 18: R rank must be 0..3, got 4');
+  });
+  it('valid: level 18 with every ability maxed', () => {
+    expect(run({ champion: Lux, level: 18, ranks: MAX, steps: ['Q', 'W', 'E', 'R'] }).total).toBeGreaterThan(0);
+  });
+  it('using an ability with rank 0', () => {
     expect(() => run({ champion: Lux, ranks: { ...MAX, R: 0 }, steps: ['R'] })).toThrow(/rank 0/);
-    expect(() => run({ champion: Lux, ranks: { ...MAX, R: 4 }, steps: [] })).toThrow(/rank must be/);
   });
 });

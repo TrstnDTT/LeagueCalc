@@ -16,7 +16,7 @@ export const CHAMPION_HANDLERS: Record<string, ChampionHandler> = {
     hits: { E: (ctx) => v(ctx, 'NumTicks') + Math.floor(ctx.stats.bonus.attackSpeed / 0.25 + 1e-9) },
     // A lone target is always the nearest enemy.
     damageMultiplier: { E: (ctx) => 1 + v(ctx, 'NearestEnemyBonus') },
-    armorReduction: { E: (ctx) => ({ fraction: v(ctx, 'ShredAmount'), afterHits: v(ctx, 'StacksToShred'), duration: v(ctx, 'ShredDuration') }) },
+    armorReduction: { E: (ctx) => ({ fraction: v(ctx, 'ShredAmount'), afterHits: v(ctx, 'StacksToShred') }) },
   },
 
   Lux: {
@@ -36,5 +36,5 @@ export const CHAMPION_HANDLERS: Record<string, ChampionHandler> = {
 function detonate(ctx: HookContext) {
   ctx.state.flags.delete(LUX_MARK);
   const p = ctx.champion.abilities.P.effects[0];
-  ctx.deal('P', p.damageType, effectValue(p, { rank: 1, level: ctx.level, stats: ctx.stats }));
+  ctx.deal('P', { [p.damageType]: effectValue(p, { rank: 1, level: ctx.level, stats: ctx.stats }) });
 }

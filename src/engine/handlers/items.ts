@@ -16,11 +16,11 @@ export const ITEM_HANDLERS: Record<string, ItemHandler> = {
     },
   },
 
-  // Black Cleaver: each physical damage instance on a champion adds a stack of ShredPerStack % armor reduction, up to MaxStacks.
+  // Black Cleaver: each hit with physical damage on a champion adds a stack of ShredPerStack % armor reduction, up to MaxStacks.
   // shortcut: ignores RangedMod (meaning unclear) and the 6s duration; check the ranged behaviour before optimizing ranged champions.
   '3071': {
     onDamage(hit, ctx) {
-      if (hit.type !== 'physical' || !ctx.item) return;
+      if (!hit.raw.physical || !ctx.item) return;
       const key = 'item:3071:stacks';
       const stacks = Math.min(val(ctx.item.values, 'MaxStacks', '3071'), (ctx.state.flags.get(key) ?? 0) + 1);
       ctx.state.flags.set(key, stacks);

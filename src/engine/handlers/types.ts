@@ -3,17 +3,18 @@ import type { Ability, AbilityKey, Champion, DamageType, Item } from '../types.t
 
 export type Ranks = Record<'Q' | 'W' | 'E' | 'R', number>;
 
-/** One damage instance on the target. */
+/** One damage instance on the target (one auto, one ability hit, one passive proc). */
 export interface Hit {
   /** Index of the combo step that caused it. */
   step: number;
   /** 'auto', an ability key ('Q'), or 'item:<id>'. */
   source: string;
-  type: DamageType;
-  /** Before mitigation. */
-  raw: number;
-  /** After mitigation. */
-  dealt: number;
+  /** Before mitigation, per damage type. A hit can mix types. */
+  raw: Record<DamageType, number>;
+  /** After mitigation, per damage type. */
+  dealt: Record<DamageType, number>;
+  /** Sum of dealt. */
+  total: number;
 }
 
 /** Mutable combo state. Durations are ignored: the whole combo is assumed to land within every buff/debuff window. */
@@ -29,13 +30,12 @@ export interface ComboState {
 export interface HookContext {
   champion: Champion;
   level: number;
-  ranks: Ranks;
   stats: ChampionStats;
   state: ComboState;
   /** Set for item hooks. */
   item?: Item;
-  /** Deal a damage instance now. Not available inside onDamage (to avoid loops). */
-  deal(source: string, type: DamageType, raw: number): void;
+  /** Deal one hit now (raw damage per type). Not available inside onDamage (to avoid loops). */
+  deal(source: string, raw: Partial<Record<DamageType, number>>): void;
 }
 
 /** Event hooks shared by champion and item handlers. All optional. */
@@ -60,7 +60,7 @@ export interface ChampionHandler extends Hooks {
   /** Multiplier on the ability's damage against a single target (default 1). */
   damageMultiplier?: Partial<Record<AbilityKey, (ctx: AbilityContext) => number>>;
   /** % armor reduction the ability applies once it has hit `afterHits` times in one cast. */
-  armorReduction?: Partial<Record<AbilityKey, (ctx: AbilityContext) => { fraction: number; afterHits: number; duration: number }>>;
+  armorReduction?: Partial<Record<AbilityKey, (ctx: AbilityContext) => { fraction: number; afterHits: number }>>;
 }
 
 export interface ItemHandler extends Hooks {

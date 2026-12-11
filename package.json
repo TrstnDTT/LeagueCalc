@@ -11,7 +11,8 @@
     "test": "vitest",
     "data:update": "node scripts/data-update.ts",
     "data:fixtures": "node scripts/data-update.ts --fixtures",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "data:coverage": "node scripts/data-update.ts --coverage"
   },
   "dependencies": {
     "react": "^19.3.1",

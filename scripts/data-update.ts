@@ -1,10 +1,13 @@
 // npm run data:update    -> fetch current patch, build + validate, write public/data/{patch}/ and public/data/manifest.json
 // npm run data:fixtures  -> write trimmed raw source JSON to src/data/__fixtures__/ for the normalizer tests
+// npm run data:coverage  -> run the adapter on every champion and write COVERAGE.md (no data written)
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { z } from 'zod';
 import { adaptItems } from '../src/data/cdragon/adapter.ts';
 import { buildChampion } from '../src/data/build.ts';
+import type { RawChampion } from '../src/data/cdragon/adapter.ts';
+import { coverageReport } from './coverage.ts';
 import { ItemSchema, ManifestSchema } from '../src/data/schema.ts';
 import type { Champion, Manifest } from '../src/engine/types.ts';
 
@@ -82,6 +85,22 @@ async function main() {
       rcp: await get(`${CDRAGON}/plugins/rcp-be-lol-game-data/global/default/v1/champions/${key}.json`),
     };
   };
+
+  if (process.argv.includes('--coverage')) {
+    const ids = Object.keys(ddChampions).sort();
+    const raws: RawChampion[] = [];
+    const fetchErrors: { id: string; error: string }[] = [];
+    const queue = [...ids];
+    // 8 downloads at a time: ~340 files, be polite to the CDN.
+    await Promise.all(Array.from({ length: 8 }, async () => {
+      for (let id = queue.shift(); id; id = queue.shift()) {
+        try { raws.push(await fetchChampion(id)); } catch (e) { fetchErrors.push({ id, error: (e as Error).message }); }
+      }
+    }));
+    await writeFile(join(ROOT, 'COVERAGE.md'), coverageReport(patch, raws, fetchErrors));
+    console.log(`COVERAGE.md written: ${raws.length} champions analysed, ${fetchErrors.length} failed to download`);
+    return;
+  }
 
   if (fixtures) {
     const dir = join(ROOT, 'src/data/__fixtures__/cdragon');

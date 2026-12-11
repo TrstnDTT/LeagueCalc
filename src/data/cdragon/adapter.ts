@@ -109,6 +109,12 @@ function breakpoints(raw: Record<string, unknown>, where: string): number[] {
   return out;
 }
 
+/** Formula building blocks resolvePart understands (keep in sync with its switch; used by the coverage report). */
+export const SUPPORTED_PART_TYPES = [
+  'NamedDataValueCalculationPart', 'NumberCalculationPart', 'StatByNamedDataValueCalculationPart', 'StatByCoefficientCalculationPart',
+  'ByCharLevelFormulaCalculationPart', 'ByCharLevelBreakpointsCalculationPart', 'ByCharLevelInterpolationCalculationPart',
+];
+
 function resolvePart(raw: unknown, ctx: SpellContext, where: string): Part {
   const part = z.looseObject({ __type: z.string() }).parse(raw);
   const r = part as Record<string, unknown>;
@@ -160,12 +166,17 @@ const DAMAGE_TAGS: Record<string, DamageType> = { physicalDamage: 'physical', ma
 /** Effect the adapter could not resolve on its own; an override must replace or remove it. */
 export type DraftEffect = DamageEffect & { unresolved?: string };
 
+/** <physicalDamage>…</physicalDamage> etc.; group 1 = tag, group 2 = inner text. */
+export const DAMAGE_TAG_RE = /<(physicalDamage|magicDamage|trueDamage)>(.*?)<\/\1>/g;
+/** @Name@, @Name*100@, optionally followed by %. */
+export const TOKEN_RE = /@([\w.]+)(\*-?[\d.]+)?@(%)?/g;
+
 /** One effect per @token@ inside <physicalDamage>/<magicDamage>/<trueDamage> tags. */
 export function effectsFromTooltip(tooltip: string, ctx: SpellContext): DraftEffect[] {
   const out = new Map<string, DraftEffect>();
-  for (const tag of tooltip.matchAll(/<(physicalDamage|magicDamage|trueDamage)>(.*?)<\/\1>/g)) {
+  for (const tag of tooltip.matchAll(DAMAGE_TAG_RE)) {
     const damageType = DAMAGE_TAGS[tag[1]];
-    for (const tok of tag[2].matchAll(/@([\w.]+)(\*-?[\d.]+)?@(%)?/g)) {
+    for (const tok of tag[2].matchAll(TOKEN_RE)) {
       const [text, id, mult, pct] = tok;
       if (out.has(id)) continue;
       const calcName = Object.keys(ctx.calcs).find((k) => k.toLowerCase() === id.toLowerCase());

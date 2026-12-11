@@ -1,0 +1,939 @@
+{
+ "id": "Garen",
+ "bin": {
+  "Characters/Garen/Spells/GarenPassiveAbility/GarenPassive": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "DamageTimer",
+      "values": [
+       8,
+       8,
+       8,
+       8,
+       8,
+       8,
+       8
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "RegenCalc": {
+      "mMultiplier": {
+       "mNumber": 0.009999999776482582,
+       "__type": "NumberCalculationPart"
+      },
+      "mFormulaParts": [
+       {
+        "mLevel1Value": 1.5,
+        "mInitialBonusPerLevel": 0.20000000298023224,
+        "mBreakpoints": [
+         {
+          "mLevel": 7,
+          "mBonusPerLevelAtAndAfter": 0.800000011920929,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 14,
+          "mBonusPerLevelAtAndAfter": 0.4000000059604645,
+          "__type": "Breakpoint"
+         }
+        ],
+        "__type": "ByCharLevelBreakpointsCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "mPrecision": 1,
+      "__type": "GameCalculation"
+     }
+    }
+   }
+  },
+  "Characters/Garen/Spells/GarenWAbility/GarenW": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BuffCounterPerKill",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ResistGainOnKill",
+      "values": [
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ResistGainOnKillTooltip",
+      "values": [
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ResistMax",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DRPercent",
+      "values": [
+       0.20999999344348907,
+       0.25,
+       0.28999999165534973,
+       0.33000001311302185,
+       0.3700000047683716,
+       0.4099999964237213,
+       0.44999998807907104
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DRDuration",
+      "values": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "UpfrontTenacity",
+      "values": [
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "UpfrontDuration",
+      "values": [
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "LargeMonsterStacks",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "EpicMonsterStacks",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ShieldHealthRatio",
+      "values": [
+       0.18000000715255737,
+       0.18000000715255737,
+       0.18000000715255737,
+       0.18000000715255737,
+       0.18000000715255737,
+       0.18000000715255737,
+       0.18000000715255737
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BaseShield",
+      "values": [
+       45,
+       65,
+       85,
+       105,
+       125,
+       145,
+       165
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "NormalResistKillValue",
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalShield": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseShield",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 12,
+        "mStatFormula": 2,
+        "mDataValue": "ShieldHealthRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "ResistsForTooltip": {
+      "mExpandedTooltipCalculationDisplay": 5,
+      "mFormulaParts": [
+       {
+        "mBuffName": "{9e10ce18}",
+        "mDataValue": "ResistGainOnKill",
+        "__type": "BuffCounterByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_Shield",
+     "Trait_Parry",
+     "Trait_AttackBuff_Duration"
+    ]
+   }
+  },
+  "Characters/Garen/Spells/GarenQAbility/GarenQAttack": {
+   "mSpell": {}
+  },
+  "Characters/Garen/Spells/GarenQAbility/GarenQ": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       0,
+       30,
+       60,
+       90,
+       120,
+       150,
+       180
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SilenceDuration",
+      "values": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MovementSpeedDuration",
+      "values": [
+       0.8500000238418579,
+       1.399999976158142,
+       1.9500000476837158,
+       2.5,
+       3.049999952316284,
+       3.5999999046325684,
+       4.150000095367432
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MovementSpeedAmount",
+      "values": [
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AttackWindow",
+      "values": [
+       4.5,
+       4.5,
+       4.5,
+       4.5,
+       4.5,
+       4.5,
+       4.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "tADRatio",
+      "values": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mDataValue": "tADRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_AttackReset",
+     "Trait_DamageAbility",
+     "SpecialCase_DelayedCooldown",
+     "Trait_Strike",
+     "PositiveEffect_EmpowerAttack"
+    ]
+   }
+  },
+  "Characters/Garen/Spells/GarenEAbility/GarenECancel": {
+   "mSpell": {}
+  },
+  "Characters/Garen/Spells/GarenEAbility/GarenE": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "NumTicks",
+      "values": [
+       7,
+       7,
+       7,
+       7,
+       7,
+       7,
+       7
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ASPerTick",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BaseDamagePerTick",
+      "values": [
+       1,
+       4,
+       7,
+       10,
+       13,
+       16,
+       19
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ADRatioPerTick",
+      "values": [
+       0.3700000047683716,
+       0.4000000059604645,
+       0.4300000071525574,
+       0.46000000834465027,
+       0.49000000953674316,
+       0.5199999809265137,
+       0.550000011920929
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ShredDuration",
+      "values": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StacksToShred",
+      "values": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "Duration",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ShredAmount",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "NearestEnemyBonus",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "CritMod",
+      "values": [
+       0.30000001192092896,
+       0.30000001192092896,
+       0.30000001192092896,
+       0.30000001192092896,
+       0.30000001192092896,
+       0.30000001192092896,
+       0.30000001192092896
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamagePerTick",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mDataValue": "ADRatioPerTick",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "CriticalDamage": {
+      "mMultiplier": {
+       "mSubparts": [
+        {
+         "mNumber": 1,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mPart1": {
+          "mDataValue": "CritMod",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mSubparts": [
+           {
+            "mStat": 9,
+            "mCoefficient": 1,
+            "__type": "StatByCoefficientCalculationPart"
+           },
+           {
+            "mNumber": -1,
+            "__type": "NumberCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "SumOfSubPartsCalculationPart"
+      },
+      "mModifiedGameCalculation": "TotalDamage",
+      "__type": "GameCalculationModified"
+     },
+     "NumberOfStrikes": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "NumTicks",
+        "__type": "NamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_DoT",
+     "Trait_SignatureSpell",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Garen/Spells/GarenCritAttack": {
+   "mSpell": {}
+  },
+  "Characters/Garen/Spells/GarenRAbility/GarenR": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       50,
+       125,
+       200,
+       275,
+       350,
+       425,
+       500
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ExecuteDamage",
+      "values": [
+       0.20000000298023224,
+       0.25,
+       0.30000001192092896,
+       0.3499999940395355,
+       0.4000000059604645,
+       0.44999998807907104,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RevealDuration",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellTags": [
+     "Trait_Ultimate",
+     "Trait_DamageAbility"
+    ]
+   }
+  },
+  "Characters/Garen/Spells/GarenBasicAttack": {
+   "mSpell": {}
+  },
+  "Characters/Garen/Spells/GarenBasicAttack3": {
+   "mSpell": {}
+  },
+  "Characters/Garen/Spells/GarenBasicAttack2": {
+   "mSpell": {}
+  },
+  "Characters/Garen/CharacterRecords/Root": {
+   "mCharacterName": "Garen",
+   "baseHPModifiable": {
+    "baseValue": 690,
+    "__type": "ModifiableFloat"
+   },
+   "hpPerLevelModifiable": {
+    "baseValue": 98,
+    "__type": "ModifiableFloat"
+   },
+   "baseStaticHPRegenModifiable": {
+    "baseValue": 1.600000023841858,
+    "__type": "ModifiableFloat"
+   },
+   "hpRegenPerLevelModifiable": {
+    "baseValue": 0.10000000149011612,
+    "__type": "ModifiableFloat"
+   },
+   "primaryAbilityResource": {
+    "{726ee5cd}": {
+     "baseValue": 0,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 0,
+     "__type": "ModifiableFloat"
+    },
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "baseDamageModifiable": {
+    "baseValue": 69,
+    "__type": "ModifiableFloat"
+   },
+   "damagePerLevelModifiable": {
+    "baseValue": 4.5,
+    "__type": "ModifiableFloat"
+   },
+   "baseArmorModifiable": {
+    "baseValue": 38,
+    "__type": "ModifiableFloat"
+   },
+   "armorPerLevelModifiable": {
+    "baseValue": 4.199999809265137,
+    "__type": "ModifiableFloat"
+   },
+   "baseMR": {
+    "baseValue": 32,
+    "__type": "ModifiableFloat"
+   },
+   "mrPerLevel": {
+    "baseValue": 1.5499999523162842,
+    "__type": "ModifiableFloat"
+   },
+   "critDamageMultiplier": 2,
+   "baseMoveSpeedModifiable": {
+    "baseValue": 340,
+    "__type": "ModifiableFloat"
+   },
+   "attackRangeModifiable": {
+    "baseValue": 175,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedModifiable": {
+    "baseValue": 0.625,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedRatioModifiable": {
+    "baseValue": 0.625,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedPerLevelModifiable": {
+    "baseValue": 3.6500000953674316,
+    "__type": "ModifiableFloat"
+   },
+   "acquisitionRange": 400,
+   "basicAttack": {
+    "mAttackDelayCastOffsetPercent": -0.11999999731779099,
+    "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.5,
+    "mAttackProbability": 0.5,
+    "__type": "AttackSlotData"
+   },
+   "extraAttacks": [
+    {
+     "mAttackProbability": 0.5,
+     "mAttackName": "GarenBasicAttack2",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "critAttacks": [
+    {
+     "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.5,
+     "mAttackName": "GarenCritAttack",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "spellNames": [
+    "GarenQAbility/GarenQ",
+    "GarenWAbility/GarenW",
+    "GarenEAbility/GarenE",
+    "GarenRAbility/GarenR"
+   ],
+   "spells": [
+    "Characters/Garen/Spells/GarenQAbility/GarenQ",
+    "Characters/Garen/Spells/GarenWAbility/GarenW",
+    "Characters/Garen/Spells/GarenEAbility/GarenE",
+    "Characters/Garen/Spells/GarenRAbility/GarenR"
+   ],
+   "extraSpells": [
+    "GarenQAttack",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell"
+   ],
+   "extraSpellsList": [
+    "Characters/Garen/Spells/GarenQAbility/GarenQAttack",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell"
+   ],
+   "mAbilities": [
+    "Characters/Garen/Spells/GarenQAbility",
+    "Characters/Garen/Spells/GarenWAbility",
+    "Characters/Garen/Spells/GarenEAbility",
+    "Characters/Garen/Spells/GarenRAbility",
+    "Characters/Garen/Spells/GarenPassiveAbility"
+   ],
+   "passiveName": "game_character_passiveName_Garen",
+   "passiveLuaName": "GarenPassive",
+   "passiveToolTip": "game_character_passiveDescription_Garen",
+   "passiveSpell": "GarenPassive",
+   "passive1IconName": "assets/characters/garen/hud/icons2d/garen_passive.dds",
+   "name": "game_character_displayname_Garen",
+   "selectionHeight": 188.88890075683594,
+   "selectionRadius": 120,
+   "pathfindingCollisionRadius": 35,
+   "{eb74898c}": 0,
+   "unitTagsString": "Champion",
+   "mEducationToolData": {
+    "firstItem": 1054,
+    "skillOrder": 2,
+    "__type": "ToolEducationData"
+   },
+   "mAbilitySlotCC": [
+    13,
+    0,
+    0,
+    0
+   ],
+   "characterToolData": {
+    "mapAIPresence": {
+     "0": {
+      "medium": true,
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "{42ac598e}": true,
+      "__type": "ToolAiPresence"
+     },
+     "3": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "4": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "5": {
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     }
+    },
+    "passiveData": [
+     {
+      "name": "game_character_passiveName_Garen",
+      "level": [
+       1,
+       4,
+       7
+      ],
+      "__type": "ToolPassiveData"
+     }
+    ],
+    "searchTags": "fighter",
+    "searchTagsSecondary": "tank",
+    "{d1df3c3f}": "fighter",
+    "{f693457b}": "tank",
+    "championId": 86,
+    "roles": "BRAWLER",
+    "magicRank": 1,
+    "LevelSpellEffectiveness": 2,
+    "difficultyRank": 5,
+    "description": "game_character_description_Garen",
+    "defenseRank": 7,
+    "classification": "Strong",
+    "ChasingAttackRangePercent": 0.5,
+    "botEnabled": true,
+    "botEnabledMM": true,
+    "attackRank": 7,
+    "__type": "CharacterToolData"
+   },
+   "platformEnabled": true,
+   "flags": 8398088,
+   "purchaseIdentities": [
+    "Melee"
+   ],
+   "mPreferredPerkStyle": "Perks/Styles/Resolve",
+   "mPerkReplacements": {
+    "mReplacements": [
+     {
+      "mReplaceTarget": "Perks/Styles/Sorcery/ManaflowBand",
+      "mReplaceWith": "Perks/Styles/Sorcery/NullifyingOrb",
+      "__type": "PerkReplacement"
+     },
+     {
+      "mReplaceTarget": "Perks/Styles/Resolve/Aftershock",
+      "mReplaceWith": "Perks/Styles/Resolve/GraspOfTheUndying",
+      "__type": "PerkReplacement"
+     },
+     {
+      "mReplaceTarget": "Perks/Styles/Precision/PresenceOfMind",
+      "mReplaceWith": "Perks/Styles/Precision/Triumph",
+      "__type": "PerkReplacement"
+     },
+     {
+      "mReplaceTarget": "Perks/Styles/Inspiration/GlacialAugment",
+      "mReplaceWith": "Perks/Styles/Inspiration/FirstStrike",
+      "__type": "PerkReplacement"
+     }
+    ],
+    "__type": "PerkReplacementList"
+   },
+   "mCharacterPassiveSpell": "Characters/Garen/Spells/GarenPassiveAbility/GarenPassive",
+   "mCharacterPassiveBuffs": [
+    {
+     "mParentPassiveBuff": "Characters/Garen/Spells/GarenPassiveAbility/GarenPassive",
+     "mComponentBuffs": [
+      "Characters/Garen/Spells/GarenPassiveAbility/GarenPassiveCooldown",
+      "Characters/Garen/Spells/GarenPassiveAbility/GarenPassiveHeal"
+     ],
+     "__type": "CharacterPassiveData"
+    }
+   ],
+   "{c5c48b41}": 1,
+   "__type": "CharacterRecord"
+  }
+ },
+ "rcp": {
+  "id": 86,
+  "name": "Garen",
+  "alias": "Garen",
+  "passive": {
+   "name": "Perseverance",
+   "description": "If Garen has not recently been struck by damage or enemy abilities, he regenerates a percentage of his total health each second."
+  },
+  "spells": [
+   {
+    "spellKey": "q",
+    "name": "Decisive Strike",
+    "dynamicDescription": "Garen removes all <status>Slowing</status> effects on him and gains <speed>@MovementSpeedAmount*100@% Move Speed</speed> for @MovementSpeedDuration@ second(s).<br><br>His next Attack <status>Silences</status> for @SilenceDuration@ seconds and does <physicalDamage>@TotalDamage@ physical damage</physicalDamage>.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "w",
+    "name": "Courage",
+    "dynamicDescription": "<spellPassive>Passive:</spellPassive> Garen has <scaleArmor>@ResistsForTooltip@ bonus Armor</scaleArmor> and <scaleMR>@ResistsForTooltip@ bonus Magic Resist</scaleMR>. Killing units permanently grants <attention>@ResistGainOnKillTooltip@ resists</attention>, up to a max of <attention>@ResistMax@</attention>.<br><br><spellActive>Active:</spellActive> Garen steels his courage for @DRDuration@ seconds, reducing incoming damage by @DRPercent*100@%. He also gains <shield>@TotalShield@ Shield</shield> and <slow>@UpfrontTenacity*100@% Tenacity</slow> for @UpfrontDuration@ seconds.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "e",
+    "name": "Judgment",
+    "dynamicDescription": "Garen rapidly spins his sword for @Duration@ seconds, dealing <physicalDamage>@TotalDamage@ physical damage</physicalDamage> @f1@ times over the duration. The nearest enemy takes <physicalDamage>@NearestEnemyBonus*100@% increased damage</physicalDamage>. Champions hit by @StacksToShred@ strikes lose <scaleArmor>@ShredAmount*100@% Armor</scaleArmor> for @ShredDuration@ seconds.<br><br><recast>Recast</recast>: Garen ends this Ability early.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "r",
+    "name": "Demacian Justice",
+    "dynamicDescription": "Garen calls upon the might of Demacia to slay his enemy, dealing <trueDamage>@BaseDamage@ plus @ExecuteDamage*100@% missing Health true damage</trueDamage>.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,1017 @@
+{
+ "id": "Galio",
+ "bin": {
+  "Characters/Galio/Spells/GalioRAbility/GalioRSpellPassive": {
+   "mSpell": {
+    "mSpellTags": [
+     "PositiveEffect_MoveBlock",
+     "Trait_Ultimate",
+     "Trait_ChannelSpell",
+     "PositiveEffect_Boon"
+    ]
+   }
+  },
+  "Characters/Galio/Spells/GalioRAbility/GalioR": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       50,
+       150,
+       250,
+       350,
+       450,
+       550,
+       650
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StunDurationOuter",
+      "values": [
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "TemporaryWShieldDuration",
+      "values": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.699999988079071,
+        "__type": "StatByCoefficientCalculationPart"
+       },
+       {
+        "mStat": 6,
+        "mStatFormula": 2,
+        "mCoefficient": 1,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "PositiveEffect_MoveBlock",
+     "Trait_Ultimate",
+     "Trait_ChannelSpell",
+     "PositiveEffect_Boon",
+     "Trait_ImmobilizingCCSpell",
+     "Trait_DamageAbility",
+     "Trait_Shield",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Galio/Spells/GalioCritAttack": {
+   "mSpell": {}
+  },
+  "Characters/Galio/Spells/GalioWAbility/GalioW2": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       20,
+       40,
+       60,
+       80,
+       100,
+       120,
+       140
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BaseApRatio",
+      "values": [
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579
+      ],
+      "__type": "SpellDataValue"
+     }
+    ]
+   }
+  },
+  "Characters/Galio/Spells/GalioWAbility/GalioW": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "MinimumWBaseDamage",
+      "values": [
+       10,
+       20,
+       30,
+       40,
+       50,
+       60,
+       70
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaximumWBaseDamage",
+      "values": [
+       30,
+       60,
+       90,
+       120,
+       150,
+       180,
+       210
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PassiveShieldHealthRatio",
+      "values": [
+       0.05000000074505806,
+       0.07999999821186066,
+       0.10999999940395355,
+       0.14000000059604645,
+       0.17000000178813934,
+       0.20000000298023224,
+       0.23000000417232513
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MRRatio",
+      "values": [
+       0.0007999999797903001,
+       0.0007999999797903001,
+       0.0007999999797903001,
+       0.0007999999797903001,
+       0.0007999999797903001,
+       0.0007999999797903001,
+       0.0007999999797903001
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PhysicalDRPercent",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DamageReductionBase",
+      "values": [
+       0.20000000298023224,
+       0.25,
+       0.30000001192092896,
+       0.3499999940395355,
+       0.4000000059604645,
+       0.44999998807907104,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxChargeDuration",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SelfSlowPercent",
+      "values": [
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "CCDurationMin",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "HpRatio",
+      "values": [
+       0.00009999999747378752,
+       0.00009999999747378752,
+       0.00009999999747378752,
+       0.00009999999747378752,
+       0.00009999999747378752,
+       0.00009999999747378752,
+       0.00009999999747378752
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "CCDurationMax",
+      "values": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DRLingerDuration",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ApRatio",
+      "values": [
+       0.00039999998989515007,
+       0.00039999998989515007,
+       0.00039999998989515007,
+       0.00039999998989515007,
+       0.00039999998989515007,
+       0.00039999998989515007,
+       0.00039999998989515007
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalPassiveShield": {
+      "mFormulaParts": [
+       {
+        "mStat": 12,
+        "mDataValue": "PassiveShieldHealthRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MagicDamageReduction": {
+      "mMultiplier": {
+       "mNumber": 1,
+       "__type": "NumberCalculationPart"
+      },
+      "mFormulaParts": [
+       {
+        "mDataValue": "DamageReductionBase",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "APRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 6,
+        "mStatFormula": 2,
+        "mDataValue": "MRRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 12,
+        "mStatFormula": 2,
+        "mDataValue": "HPRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "__type": "GameCalculation"
+     },
+     "PhysicalDamageReduction": {
+      "mMultiplier": {
+       "mDataValue": "PhysicalDRPercent",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      "mModifiedGameCalculation": "MagicDamageReduction",
+      "__type": "GameCalculationModified"
+     },
+     "MinTotalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "MinimumWBaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.30000001192092896,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MaxTotalDamage": {
+      "mMultiplier": {
+       "mNumber": 3,
+       "__type": "NumberCalculationPart"
+      },
+      "mModifiedGameCalculation": "MinTotalDamage",
+      "__type": "GameCalculationModified"
+     },
+     "PassiveShieldOOCTimer": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mLevel1Value": 12,
+        "mBreakpoints": [
+         {
+          "mLevel": 6,
+          "mAdditionalBonusAtThisLevel": -1,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 11,
+          "mAdditionalBonusAtThisLevel": -3,
+          "__type": "Breakpoint"
+         }
+        ],
+        "__type": "ByCharLevelBreakpointsCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "{7a7521c1}": {
+      "mMultiplier": {
+       "mNumber": 100,
+       "__type": "NumberCalculationPart"
+      },
+      "tooltipOnly": true,
+      "mModifiedGameCalculation": "MagicDamageReduction",
+      "__type": "GameCalculationModified"
+     },
+     "{c9a870dd}": {
+      "mMultiplier": {
+       "mNumber": 50,
+       "__type": "NumberCalculationPart"
+      },
+      "tooltipOnly": true,
+      "mModifiedGameCalculation": "MagicDamageReduction",
+      "__type": "GameCalculationModified"
+     }
+    },
+    "mSpellTags": [
+     "Trait_ImmobilizingCCSpell",
+     "Trait_DamageAbility",
+     "Trait_RecastOrReplaceSpell",
+     "Trait_PassiveShield",
+     "Trait_Parry",
+     "Trait_SignatureSpell",
+     "Trait_Low_Damage",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Galio/Spells/GalioPassiveAbility/GalioPassive": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "ChargeRatePerHit",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PassiveCooldown",
+      "values": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mFormulaParts": [
+       {
+        "mStartValue": 15,
+        "mEndValue": 115,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mCoefficient": 1,
+        "__type": "StatByCoefficientCalculationPart"
+       },
+       {
+        "mCoefficient": 0.4000000059604645,
+        "__type": "StatByCoefficientCalculationPart"
+       },
+       {
+        "mStat": 6,
+        "mStatFormula": 2,
+        "mCoefficient": 0.6000000238418579,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "PassiveCooldownModified": {
+      "mSimpleTooltipCalculationDisplay": 5,
+      "mExpandedTooltipCalculationDisplay": 5,
+      "mFormulaParts": [
+       {
+        "mPart1": {
+         "__type": "CooldownMultiplierCalculationPart"
+        },
+        "mPart2": {
+         "mDataValue": "PassiveCooldown",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "__type": "ProductOfSubPartsCalculationPart"
+       }
+      ],
+      "mPrecision": -1,
+      "__type": "GameCalculation"
+     }
+    }
+   }
+  },
+  "Characters/Galio/Spells/GalioBasicAttack": {
+   "mSpell": {}
+  },
+  "Characters/Galio/Spells/GalioQAbility/GalioQMissileR": {
+   "mSpell": {}
+  },
+  "Characters/Galio/Spells/GalioQAbility/GalioQSuper": {
+   "mSpell": {}
+  },
+  "Characters/Galio/Spells/GalioQAbility/GalioQMissile": {
+   "mSpell": {}
+  },
+  "Characters/Galio/Spells/GalioQAbility/GalioQ": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       35,
+       70,
+       105,
+       140,
+       175,
+       210,
+       245
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SuperQDuration",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SuperQMonsterMaxDamage",
+      "values": [
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SuperQBasePercentage",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "TornadoTicks",
+      "values": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "QMissileDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.699999988079071,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "{85f4c0e9}": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "SuperQBasePercentage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.009999999776482582,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "PercentSuperQDamageTT": {
+      "mMultiplier": {
+       "mDataValue": "TornadoTicks",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      "mModifiedGameCalculation": "{85f4c0e9}",
+      "__type": "GameCalculationModified"
+     },
+     "SuperQMonsterMaxDamageTotal": {
+      "mExpandedTooltipCalculationDisplay": 5,
+      "mFormulaParts": [
+       {
+        "mPart1": {
+         "mDataValue": "SuperQMonsterMaxDamage",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "mPart2": {
+         "mDataValue": "TornadoTicks",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "__type": "ProductOfSubPartsCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_DoT",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Galio/Spells/GalioPassiveAttack": {
+   "mSpell": {}
+  },
+  "Characters/Galio/Spells/GalioEAbility/GalioE": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       65,
+       100,
+       135,
+       170,
+       205,
+       240,
+       275
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "KnockupDuration",
+      "values": [
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MinRange",
+      "values": [
+       250,
+       250,
+       250,
+       250,
+       250,
+       250,
+       250
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 1,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "PVEDamage": {
+      "mMultiplier": {
+       "mNumber": 0.800000011920929,
+       "__type": "NumberCalculationPart"
+      },
+      "mModifiedGameCalculation": "TotalDamage",
+      "__type": "GameCalculationModified"
+     }
+    },
+    "mSpellTags": [
+     "PositiveEffect_MoveBlock",
+     "Trait_ImmobilizingCCSpell",
+     "Trait_PlayerSelectedDashDirection",
+     "Trait_DamageAbility"
+    ]
+   }
+  },
+  "Characters/Galio/CharacterRecords/Root": {
+   "mCharacterName": "Galio",
+   "baseHPModifiable": {
+    "baseValue": 600,
+    "__type": "ModifiableFloat"
+   },
+   "hpPerLevelModifiable": {
+    "baseValue": 126,
+    "__type": "ModifiableFloat"
+   },
+   "baseStaticHPRegenModifiable": {
+    "baseValue": 1.600000023841858,
+    "__type": "ModifiableFloat"
+   },
+   "hpRegenPerLevelModifiable": {
+    "baseValue": 0.1599999964237213,
+    "__type": "ModifiableFloat"
+   },
+   "healthBarHeight": 135,
+   "primaryAbilityResource": {
+    "arType": 0,
+    "{726ee5cd}": {
+     "baseValue": 410,
+     "__type": "ModifiableFloat"
+    },
+    "{6216bf7b}": {
+     "baseValue": 40,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 1.899999976158142,
+     "__type": "ModifiableFloat"
+    },
+    "{3a509002}": {
+     "baseValue": 0.14000000059604645,
+     "__type": "ModifiableFloat"
+    },
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "baseDamageModifiable": {
+    "baseValue": 59,
+    "__type": "ModifiableFloat"
+   },
+   "damagePerLevelModifiable": {
+    "baseValue": 3.5,
+    "__type": "ModifiableFloat"
+   },
+   "baseArmorModifiable": {
+    "baseValue": 24,
+    "__type": "ModifiableFloat"
+   },
+   "armorPerLevelModifiable": {
+    "baseValue": 4.699999809265137,
+    "__type": "ModifiableFloat"
+   },
+   "baseMR": {
+    "baseValue": 32,
+    "__type": "ModifiableFloat"
+   },
+   "mrPerLevel": {
+    "baseValue": 2.049999952316284,
+    "__type": "ModifiableFloat"
+   },
+   "critDamageMultiplier": 2,
+   "baseMoveSpeedModifiable": {
+    "baseValue": 340,
+    "__type": "ModifiableFloat"
+   },
+   "attackRangeModifiable": {
+    "baseValue": 150,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedModifiable": {
+    "baseValue": 0.625,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedRatioModifiable": {
+    "baseValue": 0.625,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedPerLevelModifiable": {
+    "baseValue": 1.5,
+    "__type": "ModifiableFloat"
+   },
+   "mAdaptiveForceToAbilityPowerWeight": 1,
+   "acquisitionRange": 400,
+   "basicAttack": {
+    "mAttackTotalTime": 1.600000023841858,
+    "mAttackCastTime": 0.33000001311302185,
+    "mAttackProbability": 1,
+    "__type": "AttackSlotData"
+   },
+   "extraAttacks": [
+    {
+     "__type": "AttackSlotData"
+    }
+   ],
+   "critAttacks": [
+    {
+     "mAttackTotalTime": 1.600000023841858,
+     "mAttackCastTime": 0.33000001311302185,
+     "mAttackName": "GalioCritAttack",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "expGivenOnDeath": 0,
+   "goldGivenOnDeath": 0,
+   "spellNames": [
+    "GalioQAbility/GalioQ",
+    "GalioWAbility/GalioW",
+    "GalioEAbility/GalioE",
+    "GalioRAbility/GalioR"
+   ],
+   "spells": [
+    "Characters/Galio/Spells/GalioQAbility/GalioQ",
+    "Characters/Galio/Spells/GalioWAbility/GalioW",
+    "Characters/Galio/Spells/GalioEAbility/GalioE",
+    "Characters/Galio/Spells/GalioRAbility/GalioR"
+   ],
+   "extraSpells": [
+    "GalioW2",
+    "GalioPassiveAttack",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell"
+   ],
+   "extraSpellsList": [
+    "Characters/Galio/Spells/GalioWAbility/GalioW2",
+    "Characters/Galio/Spells/GalioPassiveAttack",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell"
+   ],
+   "mAbilities": [
+    "Characters/Galio/Spells/GalioQAbility",
+    "Characters/Galio/Spells/GalioWAbility",
+    "Characters/Galio/Spells/GalioEAbility",
+    "Characters/Galio/Spells/GalioRAbility",
+    "Characters/Galio/Spells/GalioPassiveAbility"
+   ],
+   "passiveName": "Spell_GalioPassive_Name",
+   "passiveLuaName": "BadDesc",
+   "passiveToolTip": "Spell_GalioPassive_Summary",
+   "passiveSpell": "GalioPassive",
+   "passive1IconName": "assets/characters/galio/hud/icons2d/galio_passive.dds",
+   "name": "game_character_displayname_Galio",
+   "weaponMaterials": [
+    "GalioBasicAttack"
+   ],
+   "selectionHeight": 180,
+   "selectionRadius": 125,
+   "pathfindingCollisionRadius": 50,
+   "overrideGameplayCollisionRadius": 80,
+   "{eb74898c}": 0,
+   "unitTagsString": "Champion",
+   "mEducationToolData": {
+    "firstItem": 1056,
+    "__type": "ToolEducationData"
+   },
+   "mAbilitySlotCC": [
+    14,
+    0,
+    0,
+    18
+   ],
+   "characterToolData": {
+    "mapAIPresence": {
+     "0": {
+      "intro": true,
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "3": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "4": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "5": {
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     }
+    },
+    "searchTags": "tank",
+    "searchTagsSecondary": "mage",
+    "{d1df3c3f}": "tank",
+    "{f693457b}": "mage",
+    "championId": 3,
+    "roles": "TANK",
+    "magicRank": 6,
+    "LevelSpellEffectiveness": 2,
+    "difficultyRank": 5,
+    "description": "game_character_description_Galio",
+    "defenseRank": 10,
+    "classification": "Deadly",
+    "ChasingAttackRangePercent": 0.5,
+    "botEnabled": true,
+    "botEnabledMM": true,
+    "attackRank": 1,
+    "__type": "CharacterToolData"
+   },
+   "platformEnabled": true,
+   "flags": 8398088,
+   "purchaseIdentities": [
+    "Melee"
+   ],
+   "mPreferredPerkStyle": "Perks/Styles/Resolve",
+   "mCharacterPassiveSpell": "Characters/Galio/Spells/GalioPassiveAbility/GalioPassive",
+   "mCharacterPassiveBuffs": [
+    {
+     "mParentPassiveBuff": "Characters/Galio/Spells/GalioPassiveAbility/GalioPassive",
+     "mComponentBuffs": [
+      "Characters/Galio/Spells/GalioPassiveAttack",
+      "Characters/Galio/Spells/GalioPassiveAbility/GalioPassiveBuff",
+      "Characters/Galio/Spells/GalioPassiveAbility/GalioPassiveCD"
+     ],
+     "__type": "CharacterPassiveData"
+    },
+    {
+     "mParentPassiveBuff": "Characters/Galio/Spells/GalioSkin04Particle",
+     "SkinFilter": {
+      "skinIds": [
+       4
+      ],
+      "__type": "SkinFilterData"
+     },
+     "__type": "CharacterPassiveData"
+    }
+   ],
+   "{c5c48b41}": 1,
+   "__type": "CharacterRecord"
+  }
+ },
+ "rcp": {
+  "id": 3,
+  "name": "Galio",
+  "alias": "Galio",
+  "passive": {
+   "name": "Colossal Smash",
+   "description": "Every few seconds, Galio's next basic attack deals bonus magic damage in an area."
+  },
+  "spells": [
+   {
+    "spellKey": "q",
+    "name": "Winds of War",
+    "dynamicDescription": "Galio fires two windblasts that deal <magicDamage>@QMissileDamage@ magic damage</magicDamage> each. When the windblasts meet, they combine into a tornado that deals <magicDamage>@PercentSuperQDamageTT@% max Health magic damage</magicDamage> over @SuperQDuration@ seconds.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "w",
+    "name": "Shield of Durand",
+    "dynamicDescription": "<spellPassive>Passive:</spellPassive> Galio gains a <shield>@TotalPassiveShield@ Magic Shield</shield> after not taking damage for @PassiveShieldOOCTimer@ seconds.<br><br><charge>Begin Charging:</charge> Galio reduces incoming magic damage by @MagicDamageReduction@ and incoming physical damage by @PhysicalDamageReduction@ and <status>Slows</status> himself by @SelfSlowPercent@%.<br><br><release>Release:</release> Galio <status>Taunts</status> enemy champions for between @CCDurationMin@ to @CCDurationMax@ seconds, deals between <magicDamage>@MinTotalDamage@</magicDamage> and <magicDamage>@MaxTotalDamage@ magic damage</magicDamage>, and refreshes the damage reduction for @DRLingerDuration@ seconds. Taunt duration, damage, and range increase with charge time.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "e",
+    "name": "Justice Punch",
+    "dynamicDescription": "Galio lunges forward with a mighty blow, <status>Knocking Up</status> for @KnockupDuration@ seconds and dealing <magicDamage>@TotalDamage@ magic damage</magicDamage> to the first champion hit. Other enemies in the way take <magicDamage>@PVEDamage@ magic damage</magicDamage>.<br><br>Galio's dash stops on hitting terrain.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "r",
+    "name": "Hero's Entrance",
+    "dynamicDescription": "Galio designates an allied champion's position as his landing spot, granting all allied champions in the area <spellName>Shield of Durand's</spellName> passive <shield>Shield</shield> for @TemporaryWShieldDuration@ seconds. Galio then flies to his landing zone.<br><br>When Galio lands, he <status>Knocks Up</status> for @StunDurationOuter@ seconds and deals <magicDamage>@TotalDamage@ magic damage</magicDamage>.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,302 @@
+// CommunityDragon (+ Data Dragon for item names/costs) -> our model.
+// Runs at build time only (scripts/data-update.ts). Every surprise throws with a message naming the champion and formula.
+import { z } from 'zod';
+import type { Ability, AbilityKey, Champion, DamageEffect, DamageType, Item, Part, StatKey } from '../../engine/types.ts';
+import { STAT_CODES, STAT_SCOPES } from './statCodes.ts';
+
+// ---------- raw shapes (validated at the trust boundary) ----------
+
+const modFloat = z.object({ baseValue: z.number().default(0) }).optional().transform((m) => m?.baseValue ?? 0);
+const requiredModFloat = z.object({ baseValue: z.number() }).transform((m) => m.baseValue);
+
+const RootRecord = z.looseObject({
+  __type: z.literal('CharacterRecord'),
+  mCharacterName: z.string(),
+  baseHPModifiable: requiredModFloat, hpPerLevelModifiable: modFloat,
+  baseDamageModifiable: requiredModFloat, damagePerLevelModifiable: modFloat,
+  baseArmorModifiable: requiredModFloat, armorPerLevelModifiable: modFloat,
+  baseMR: requiredModFloat, mrPerLevel: modFloat,
+  baseMoveSpeedModifiable: requiredModFloat,
+  attackRangeModifiable: requiredModFloat,
+  attackSpeedModifiable: requiredModFloat,
+  attackSpeedRatioModifiable: requiredModFloat,
+  attackSpeedPerLevelModifiable: modFloat,
+  spellNames: z.array(z.string()).length(4),
+  mCharacterPassiveSpell: z.string(),
+});
+
+const SpellRecord = z.looseObject({
+  mSpell: z.looseObject({
+    DataValues: z.array(z.looseObject({ name: z.string(), values: z.array(z.number()).optional() })).default([]),
+    mSpellCalculations: z.record(z.string(), z.unknown()).default({}),
+    mSpellTags: z.array(z.string()).default([]),
+  }),
+});
+
+const RcpChampion = z.looseObject({
+  id: z.number(),
+  name: z.string(),
+  spells: z.array(z.looseObject({
+    spellKey: z.enum(['q', 'w', 'e', 'r']),
+    name: z.string(),
+    dynamicDescription: z.string(),
+  })).length(4),
+  passive: z.looseObject({ name: z.string() }),
+});
+
+export interface RawChampion {
+  /** DDragon id, e.g. "Jinx". */
+  id: string;
+  /** characters/{alias}/{alias}.bin.json */
+  bin: Record<string, unknown>;
+  /** plugins/rcp-be-lol-game-data/.../champions/{key}.json (tooltips with damage-type tags) */
+  rcp: unknown;
+}
+
+// ---------- formula resolution ----------
+
+const num = z.number();
+const statPart = z.looseObject({ mStat: z.number().optional(), mStatFormula: z.number().optional() });
+
+export class AdapterError extends Error {}
+
+/** Everything the adapter (and overrides) need to resolve one ability's formulas. */
+export interface SpellContext {
+  where: string;
+  maxRank: number;
+  /** DataValues by name, already sliced to ranks (index = rank - 1). */
+  values: Record<string, number[]>;
+  calcs: Record<string, unknown>;
+  tags: string[];
+}
+
+// shortcut: rcp maxLevel is always 0, so assume the standard 5/5/5/3; champions with other rank counts (Udyr, Jayce...) need an override.
+const MAX_RANK = { Q: 5, W: 5, E: 5, R: 3 } as const;
+
+const fill = (n: number, v: number) => Array.from({ length: n }, () => v);
+
+function statRef(raw: unknown, where: string): { stat: StatKey; scope: 'total' | 'base' | 'bonus' } {
+  const p = statPart.parse(raw);
+  const code = STAT_CODES[p.mStat ?? 0];
+  if (!code) throw new AdapterError(`${where}: unknown stat code ${p.mStat}. Add it to src/data/cdragon/statCodes.ts with a test.`);
+  if (!code.confirmed) throw new AdapterError(`${where}: stat code ${p.mStat} (${code.stat}?) is unconfirmed. Pin it with a test before using it.`);
+  const scope = STAT_SCOPES[p.mStatFormula ?? 0];
+  if (!scope) throw new AdapterError(`${where}: unknown stat formula ${p.mStatFormula}`);
+  return { stat: code.stat, scope };
+}
+
+function dataValue(ctx: SpellContext, name: unknown, where: string): number[] {
+  const v = typeof name === 'string' ? ctx.values[name] : undefined;
+  if (!v) throw new AdapterError(`${where}: data value ${String(name)} not found`);
+  return v;
+}
+
+/** Level-based value for champion levels 1..18. */
+function breakpoints(raw: Record<string, unknown>, where: string): number[] {
+  const p = z.looseObject({
+    mLevel1Value: num.default(0),
+    mInitialBonusPerLevel: num.default(0),
+    mBreakpoints: z.array(z.looseObject({ mLevel: num, mBonusPerLevelAtAndAfter: num.optional(), mAdditionalBonusAtThisLevel: num.default(0) })).default([]),
+  }).safeParse(raw);
+  if (!p.success) throw new AdapterError(`${where}: bad breakpoints: ${z.prettifyError(p.error)}`);
+  const out = [p.data.mLevel1Value];
+  let perLevel = p.data.mInitialBonusPerLevel;
+  for (let lvl = 2; lvl <= 18; lvl++) {
+    const bp = p.data.mBreakpoints.find((b) => b.mLevel === lvl);
+    if (bp?.mBonusPerLevelAtAndAfter !== undefined) perLevel = bp.mBonusPerLevelAtAndAfter;
+    out.push(out[lvl - 2] + perLevel + (bp?.mAdditionalBonusAtThisLevel ?? 0));
+  }
+  return out;
+}
+
+function resolvePart(raw: unknown, ctx: SpellContext, where: string): Part {
+  const part = z.looseObject({ __type: z.string() }).parse(raw);
+  const r = part as Record<string, unknown>;
+  const w = `${where} (${part.__type})`;
+  switch (part.__type) {
+    case 'NamedDataValueCalculationPart':
+      return { kind: 'rank', values: dataValue(ctx, r.mDataValue, w) };
+    case 'NumberCalculationPart':
+      return { kind: 'rank', values: fill(ctx.maxRank, num.parse(r.mNumber)) };
+    case 'StatByNamedDataValueCalculationPart':
+      return { kind: 'stat', ...statRef(raw, w), values: dataValue(ctx, r.mDataValue, w) };
+    case 'StatByCoefficientCalculationPart':
+      return { kind: 'stat', ...statRef(raw, w), values: fill(ctx.maxRank, num.parse(r.mCoefficient)) };
+    case 'ByCharLevelFormulaCalculationPart': {
+      const values = z.array(num).min(18).parse(r.values).slice(0, 18); // index 0 = level 1
+      return { kind: 'level', values };
+    }
+    case 'ByCharLevelBreakpointsCalculationPart':
+      return { kind: 'level', values: breakpoints(r, w) };
+    case 'ByCharLevelInterpolationCalculationPart': {
+      const a = num.default(0).parse(r.mStartValue), b = num.default(0).parse(r.mEndValue);
+      return { kind: 'level', values: Array.from({ length: 18 }, (_, i) => a + ((b - a) * i) / 17) };
+    }
+    default:
+      throw new AdapterError(`${w}: unsupported formula part. Handle it in the adapter or add an override.`);
+  }
+}
+
+/** Resolve a named spell calculation into additive parts. */
+export function resolveCalc(ctx: SpellContext, name: string): Part[] {
+  const where = `${ctx.where} ${name}`;
+  const calc = z.looseObject({ __type: z.string(), mFormulaParts: z.array(z.unknown()).default([]), mMultiplier: z.unknown().optional() }).parse(ctx.calcs[name]);
+  if (calc.__type !== 'GameCalculation') throw new AdapterError(`${where}: ${calc.__type} is not supported. Add an override.`);
+  const parts = calc.mFormulaParts.map((p) => resolvePart(p, ctx, where));
+  if (calc.mMultiplier === undefined) return parts;
+  const m = resolvePart(calc.mMultiplier, ctx, `${where} multiplier`);
+  if (m.kind !== 'rank') throw new AdapterError(`${where}: multiplier must be a number or per-rank value`);
+  return parts.map((p) => {
+    if (p.kind !== 'level') return { ...p, values: p.values.map((v, i) => v * m.values[i]) };
+    if (new Set(m.values).size === 1) return { ...p, values: p.values.map((v) => v * m.values[0]) };
+    throw new AdapterError(`${where}: per-rank multiplier on a level-based part`);
+  });
+}
+
+// ---------- tooltip damage tags ----------
+
+const DAMAGE_TAGS: Record<string, DamageType> = { physicalDamage: 'physical', magicDamage: 'magic', trueDamage: 'true' };
+
+/** Effect the adapter could not resolve on its own; an override must replace or remove it. */
+export type DraftEffect = DamageEffect & { unresolved?: string };
+
+/** One effect per @token@ inside <physicalDamage>/<magicDamage>/<trueDamage> tags. */
+export function effectsFromTooltip(tooltip: string, ctx: SpellContext): DraftEffect[] {
+  const out = new Map<string, DraftEffect>();
+  for (const tag of tooltip.matchAll(/<(physicalDamage|magicDamage|trueDamage)>(.*?)<\/\1>/g)) {
+    const damageType = DAMAGE_TAGS[tag[1]];
+    for (const tok of tag[2].matchAll(/@([\w.]+)(\*-?[\d.]+)?@(%)?/g)) {
+      const [text, id, mult, pct] = tok;
+      if (out.has(id)) continue;
+      const calcName = Object.keys(ctx.calcs).find((k) => k.toLowerCase() === id.toLowerCase());
+      if (mult || pct) out.set(id, { id, damageType, parts: [], unresolved: `percentage token ${text}` });
+      else if (calcName) out.set(id, { id, damageType, parts: resolveCalc(ctx, calcName) });
+      else if (ctx.values[id]) out.set(id, { id, damageType, parts: [{ kind: 'rank', values: ctx.values[id] }] });
+      else throw new AdapterError(`${ctx.where}: tooltip token ${text} is neither a formula nor a data value`);
+    }
+  }
+  return [...out.values()];
+}
+
+// ---------- champion ----------
+
+export interface AdaptedChampion {
+  champion: Champion & { abilities: Record<AbilityKey, Ability & { effects: DraftEffect[] }> };
+  /** Spell contexts by ability key, for overrides and post-checks. */
+  spells: Record<AbilityKey, SpellContext>;
+}
+
+export function spellContext(bin: Record<string, unknown>, path: string, maxRank: number, where: string): SpellContext {
+  const rec = SpellRecord.safeParse(bin[path]);
+  if (!rec.success) throw new AdapterError(`${where}: spell record ${path} missing or malformed: ${z.prettifyError(rec.error)}`);
+  const s = rec.data.mSpell;
+  // DataValues: index 0 is rank 0, then ranks 1..maxRank.
+  const values = Object.fromEntries(s.DataValues.filter((d) => d.values).map((d) => [d.name, d.values!.slice(1, maxRank + 1)]));
+  return { where, maxRank, values, calcs: s.mSpellCalculations, tags: s.mSpellTags };
+}
+
+export function adaptChampion(raw: RawChampion): AdaptedChampion {
+  const rootEntry = Object.values(raw.bin).find((v) => (v as { __type?: string })?.__type === 'CharacterRecord');
+  const rootParse = RootRecord.safeParse(rootEntry);
+  if (!rootParse.success) throw new AdapterError(`${raw.id}: character record malformed: ${z.prettifyError(rootParse.error)}`);
+  const root = rootParse.data;
+  const rcpParse = RcpChampion.safeParse(raw.rcp);
+  if (!rcpParse.success) throw new AdapterError(`${raw.id}: rcp champion JSON malformed: ${z.prettifyError(rcpParse.error)}`);
+  const rcp = rcpParse.data;
+
+  const spells = {} as Record<AbilityKey, SpellContext>;
+  const abilities = {} as AdaptedChampion['champion']['abilities'];
+
+  const keys = ['Q', 'W', 'E', 'R'] as const;
+  keys.forEach((key, i) => {
+    const info = rcp.spells.find((s) => s.spellKey === key.toLowerCase())!;
+    const ctx = spellContext(raw.bin, `Characters/${root.mCharacterName}/Spells/${root.spellNames[i]}`, MAX_RANK[key], `${raw.id} ${key}`);
+    spells[key] = ctx;
+    abilities[key] = {
+      key, name: info.name, maxRank: MAX_RANK[key],
+      ...(ctx.tags.includes('PositiveEffect_EmpowerAttack') && { empoweredAttack: 'next' as const }),
+      effects: effectsFromTooltip(info.dynamicDescription, ctx),
+      values: ctx.values,
+    };
+  });
+
+  // The rcp passive has no tagged tooltip, so passive effects come from overrides.
+  const p = spellContext(raw.bin, root.mCharacterPassiveSpell, 1, `${raw.id} P`);
+  spells.P = p;
+  abilities.P = { key: 'P', name: rcp.passive.name, maxRank: 1, effects: [], values: p.values };
+
+  return {
+    champion: {
+      id: raw.id,
+      name: rcp.name,
+      hp: { base: root.baseHPModifiable, perLevel: root.hpPerLevelModifiable },
+      armor: { base: root.baseArmorModifiable, perLevel: root.armorPerLevelModifiable },
+      mr: { base: root.baseMR, perLevel: root.mrPerLevel },
+      ad: { base: root.baseDamageModifiable, perLevel: root.damagePerLevelModifiable },
+      moveSpeed: root.baseMoveSpeedModifiable,
+      attackRange: root.attackRangeModifiable,
+      attackSpeed: root.attackSpeedModifiable,
+      attackSpeedRatio: root.attackSpeedRatioModifiable,
+      attackSpeedPerLevel: root.attackSpeedPerLevelModifiable / 100,
+      abilities,
+    },
+    spells,
+  };
+}
+
+// ---------- items ----------
+
+const ITEM_FIELDS: Record<string, StatKey> = {
+  mFlatHPPoolMod: 'hp',
+  mFlatArmorMod: 'armor',
+  mFlatSpellBlockMod: 'mr',
+  mFlatPhysicalDamageMod: 'ad',
+  mFlatMagicDamageMod: 'ap',
+  mPercentAttackSpeedMod: 'attackSpeed',
+  mFlatCritChanceMod: 'critChance',
+  mFlatCritDamageMod: 'critDamage',
+  PhysicalLethality: 'lethality',
+  mPercentArmorPenetrationMod: 'armorPenPct',
+  mFlatMagicPenetrationMod: 'magicPenFlat',
+  mPercentMagicPenetrationMod: 'magicPenPct',
+  mAbilityHasteMod: 'abilityHaste',
+  mFlatMovementSpeedMod: 'moveSpeed',
+};
+
+const DDragonItems = z.looseObject({
+  data: z.record(z.string(), z.looseObject({
+    name: z.string(),
+    gold: z.looseObject({ total: z.number(), purchasable: z.boolean() }),
+    maps: z.record(z.string(), z.boolean()),
+    into: z.array(z.string()).optional(),
+    inStore: z.boolean().optional(),
+  })),
+});
+
+const CDragonItem = z.looseObject({ itemID: z.number() });
+
+/** Summoner's Rift items that are in the shop. Logs (never throws) items CDragon lacks. */
+export function adaptItems(cdragonItems: Record<string, unknown>, ddragonItems: unknown, log: (msg: string) => void = console.warn): Item[] {
+  const dd = DDragonItems.parse(ddragonItems).data;
+  const cd = new Map<string, Record<string, unknown>>();
+  for (const v of Object.values(cdragonItems)) {
+    const p = CDragonItem.safeParse(v);
+    if (p.success) cd.set(String(p.data.itemID), v as Record<string, unknown>);
+  }
+  const items: Item[] = [];
+  for (const [id, d] of Object.entries(dd)) {
+    // shortcut: ids longer than 4 digits are mode-specific copies flagged as SR in DDragon; revisit if Riot moves SR items there.
+    if (!d.maps['11'] || !d.gold.purchasable || d.inStore === false || id.length > 4) continue;
+    const c = cd.get(id);
+    if (!c) { log(`item ${id} ${d.name}: not in CommunityDragon, skipped`); continue; }
+    const stats: Item['stats'] = {};
+    for (const [field, key] of Object.entries(ITEM_FIELDS)) {
+      const v = c[field];
+      if (v === undefined) continue;
+      if (typeof v !== 'number' || !Number.isFinite(v)) throw new AdapterError(`item ${id} ${d.name}: ${field} is not a number`);
+      if (v !== 0) stats[key] = v;
+    }
+    items.push({ id, name: d.name, cost: d.gold.total, completed: !d.into?.length, stats });
+  }
+  return items.sort((a, b) => Number(a.id) - Number(b.id));
+}

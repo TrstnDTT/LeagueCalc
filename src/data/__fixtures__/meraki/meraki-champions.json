@@ -1,0 +1,2489 @@
+{
+ "Garen": {
+  "id": 86,
+  "key": "Garen",
+  "name": "Garen",
+  "title": "The Might of Demacia",
+  "fullName": "Garen Crownguard",
+  "icon": "http://ddragon.leagueoflegends.com/cdn/15.15.1/img/champion/Garen.png",
+  "resource": "NONE",
+  "attackType": "MELEE",
+  "adaptiveType": "PHYSICAL_DAMAGE",
+  "stats": {
+   "health": {
+    "flat": 690,
+    "percent": 0,
+    "perLevel": 98,
+    "percentPerLevel": 0
+   },
+   "healthRegen": {
+    "flat": 8,
+    "percent": 0,
+    "perLevel": 0.5,
+    "percentPerLevel": 0
+   },
+   "mana": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "manaRegen": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "armor": {
+    "flat": 38,
+    "percent": 0,
+    "perLevel": 4.2,
+    "percentPerLevel": 0
+   },
+   "magicResistance": {
+    "flat": 32,
+    "percent": 0,
+    "perLevel": 1.55,
+    "percentPerLevel": 0
+   },
+   "attackDamage": {
+    "flat": 69,
+    "percent": 0,
+    "perLevel": 4.5,
+    "percentPerLevel": 0
+   },
+   "movespeed": {
+    "flat": 340,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "acquisitionRadius": {
+    "flat": 600,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "selectionRadius": {
+    "flat": 120,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "pathingRadius": {
+    "flat": 35,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "gameplayRadius": {
+    "flat": 65,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "criticalStrikeDamage": {
+    "flat": 175,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "criticalStrikeDamageModifier": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "attackSpeed": {
+    "flat": 0.625,
+    "percent": 0,
+    "perLevel": 3.65,
+    "percentPerLevel": 0
+   },
+   "attackSpeedRatio": {
+    "flat": 0.625,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "attackCastTime": {
+    "flat": 0.3,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "attackTotalTime": {
+    "flat": 1.6,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "attackDelayOffset": {
+    "flat": -0.11999999731779,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "attackRange": {
+    "flat": 175,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramDamageTaken": {
+    "flat": 0.95,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramDamageDealt": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramHealing": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramShielding": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramTenacity": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramAbilityHaste": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramAttackSpeed": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramEnergyRegen": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "urfDamageTaken": {
+    "flat": 0.95,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "urfDamageDealt": {
+    "flat": 1.1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "urfHealing": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "urfShielding": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   }
+  },
+  "positions": [
+   "TOP"
+  ],
+  "roles": [
+   "FIGHTER",
+   "JUGGERNAUT",
+   "TANK"
+  ],
+  "attributeRatings": {
+   "damage": 2,
+   "toughness": 3,
+   "control": 1,
+   "mobility": 1,
+   "utility": 1,
+   "abilityReliance": 75,
+   "difficulty": 1
+  },
+  "abilities": {
+   "P": [
+    {
+     "name": "Perseverance",
+     "icon": "https://cdn.communitydragon.org/latest/champion/Garen/ability-icon/p",
+     "effects": [
+      {
+       "description": "Innate: Garen regenerates an additional[ 1.5% : 10.1% (based on level) of his maximum health every 5 seconds. ][ 0.15% : 1.01% (based on level) of his maximum health every 0.5 seconds. ]",
+       "leveling": []
+      },
+      {
+       "description": "Perseverance is lost for 8 seconds if Garen takes damage from champions, epic monsters, or turrets, or if he is hit by an enemy ability or affected by an enemy summoner spell, refreshing on subsequent damage and hits taken from them.",
+       "leveling": []
+      }
+     ],
+     "cost": null,
+     "cooldown": null,
+     "targeting": "Passive",
+     "affects": "Self",
+     "spellshieldable": null,
+     "resource": null,
+     "damageType": null,
+     "spellEffects": "Heal",
+     "projectile": null,
+     "onHitEffects": null,
+     "occurrence": null,
+     "notes": "Perseverance does not go on nor refresh its cooldown from damage which was fully prevented by a  shield or  invulnerability.",
+     "blurb": "Innate:  Garen continually  regenerates a portion of his  maximum health.",
+     "missileSpeed": null,
+     "rechargeRate": null,
+     "collisionRadius": null,
+     "tetherRadius": null,
+     "onTargetCdStatic": null,
+     "innerRadius": null,
+     "speed": null,
+     "width": null,
+     "angle": null,
+     "castTime": null,
+     "effectRadius": null,
+     "targetRange": null
+    }
+   ],
+   "Q": [
+    {
+     "name": "Decisive Strike",
+     "icon": "https://cdn.communitydragon.org/latest/champion/Garen/ability-icon/q",
+     "effects": [
+      {
+       "description": "Active: Garen cleanses himself of all slows and gains 35% bonus movement speed for a duration.",
+       "leveling": [
+        {
+         "attribute": "Movement Speed Duration",
+         "modifiers": [
+          {
+           "values": [
+            1,
+            1.65,
+            2.3,
+            2.95,
+            3.6
+           ],
+           "units": [
+            "",
+            "",
+            "",
+            "",
+            ""
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "Additionally, Garen empowers his next basic attack within 4.5 seconds to have an uncancellable windup, lunge at the target, deal bonus physical damage, and silence them for 1.5 seconds.",
+       "leveling": [
+        {
+         "attribute": "Bonus Physical Damage",
+         "modifiers": [
+          {
+           "values": [
+            30,
+            60,
+            90,
+            120,
+            150
+           ],
+           "units": [
+            "",
+            "",
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "values": [
+            50,
+            50,
+            50,
+            50,
+            50
+           ],
+           "units": [
+            "% AD",
+            "% AD",
+            "% AD",
+            "% AD",
+            "% AD"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "Decisive Strike resets Garen's basic attack timer.",
+       "leveling": []
+      }
+     ],
+     "cost": null,
+     "cooldown": {
+      "modifiers": [
+       {
+        "values": [
+         8,
+         8,
+         8,
+         8,
+         8
+        ],
+        "units": [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       }
+      ],
+      "affectedByCdr": true
+     },
+     "targeting": "Auto",
+     "affects": "Self, Enemies",
+     "spellshieldable": "Special",
+     "resource": null,
+     "damageType": "PHYSICAL_DAMAGE",
+     "spellEffects": "spell",
+     "projectile": null,
+     "onHitEffects": null,
+     "occurrence": null,
+     "notes": "The enhanced attack will apply other on-hit effects and can  critically strike as normal (the bonus damage does not).\nThe bonus damage will also apply  life steal.\nThe bonus damage is applied to structures.\nDecisive Strike locks Garen out of using basic attacks for a short period of time. This is shortened with  attack speed.\nThe enhanced attack will still complete and hit the target even if they become  untargetable during the attack's windup.\nDecisive Strike will not prevent the reapplication of  slows (e.g. the persistent slow from  Pillar of Ice will be immediately reapplied after removal if Garen is still within its area of effect).\n Spell shield will only negate the  silence.\nDecisive Strike's  lunge can pass very thin terrain and will otherwise not be able to. In any case, Garen will still hit his target.",
+     "blurb": "Active:  Garen gains  bonus movement speed and  cleanses from  slows.",
+     "missileSpeed": null,
+     "rechargeRate": null,
+     "collisionRadius": null,
+     "tetherRadius": null,
+     "onTargetCdStatic": null,
+     "innerRadius": null,
+     "speed": null,
+     "width": null,
+     "angle": null,
+     "castTime": "none",
+     "effectRadius": null,
+     "targetRange": null
+    }
+   ],
+   "W": [
+    {
+     "name": "Courage",
+     "icon": "https://cdn.communitydragon.org/latest/champion/Garen/ability-icon/w",
+     "effects": [
+      {
+       "description": "Passive: Whenever Garen kills an enemy, he generates a stack of Courage, stacking up to 150 times.",
+       "leveling": []
+      },
+      {
+       "description": "Courage: For each stack, Garen gains 0.2 bonus armor and 0.2 bonus magic resistance, up to a maximum of 30 bonus resistances each.",
+       "leveling": []
+      },
+      {
+       "description": "Active: Garen reduces incoming damage for 4 seconds. For the first 0.75 seconds, Garen additionally grants himself a shield and 60% tenacity.",
+       "leveling": [
+        {
+         "attribute": "Damage Reduction",
+         "modifiers": [
+          {
+           "values": [
+            25,
+            29,
+            33,
+            37,
+            41
+           ],
+           "units": [
+            "%",
+            "%",
+            "%",
+            "%",
+            "%"
+           ]
+          }
+         ]
+        },
+        {
+         "attribute": "Shield Strength",
+         "modifiers": [
+          {
+           "values": [
+            65,
+            85,
+            105,
+            125,
+            145
+           ],
+           "units": [
+            "",
+            "",
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "values": [
+            18,
+            18,
+            18,
+            18,
+            18
+           ],
+           "units": [
+            "% bonus health",
+            "% bonus health",
+            "% bonus health",
+            "% bonus health",
+            "% bonus health"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "cost": null,
+     "cooldown": {
+      "modifiers": [
+       {
+        "values": [
+         22,
+         19.5,
+         17,
+         14.5,
+         12
+        ],
+        "units": [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       }
+      ],
+      "affectedByCdr": true
+     },
+     "targeting": "Auto",
+     "affects": "Self",
+     "spellshieldable": null,
+     "resource": null,
+     "damageType": null,
+     "spellEffects": null,
+     "projectile": null,
+     "onHitEffects": null,
+     "occurrence": null,
+     "notes": "Courage's bonus resistances are only gained when it is ranked up at least once, but Courage's passive is retroactive for units killed before it was learned.\nCourage's bonus resistances can be obtained by any of Garen's damage sources (basic attacks, abilities, summoner spells, runes, item actives).\nThis does not include last hits transferred to Garen artificially.\nThe kills on these enemy unit types count towards Courage stacks:\n Champions (Only kills, assists don't grant stacks)\nAll  minions and  monsters\nChampion summoned units (e.g.  Noxious Trap,  Powder Keg,  Dark Procession)\nAll  pets and  clones.\nThe bonus is equal for all these units; large units do not grant a larger bonus.\nThe kills on these enemy unit types do not count towards Courage stacks:\n Wards.\n Turrets (including  Sun Disk) and other  structures\nJungle plants.\nUnits destroyed by 'trampling' such as  Zyra's  seeds,  Zac's  goo or  Rek'Sai's  tunnels.\nCourage will only grant bonus resistances from units killed by Garen himself.  Eye of the Herald does not count.\nThe  Tenacity increase  stacks additively with the tenacity reduction from  Brittle, but multiplicatively with other sources.",
+     "blurb": "Passive:  Garen permanently gains bonus  armor and  magic resist by killing enemies, up to a cap. Upon reaching the cap, he gains another permanent boost to these defenses.",
+     "missileSpeed": null,
+     "rechargeRate": null,
+     "collisionRadius": null,
+     "tetherRadius": null,
+     "onTargetCdStatic": null,
+     "innerRadius": null,
+     "speed": null,
+     "width": null,
+     "angle": null,
+     "castTime": "none",
+     "effectRadius": null,
+     "targetRange": null
+    }
+   ],
+   "E": [
+    {
+     "name": "Judgment",
+     "icon": "https://cdn.communitydragon.org/latest/champion/Garen/ability-icon/e",
+     "effects": [
+      {
+       "description": "Active: Garen rapidly spins his sword around himself 7 (+ 1 per 25% bonus attack speed) times over 3 seconds, becoming unable to declare basic attacks but gaining ghosting and dealing physical damage to nearby enemies periodically. Judgment can be recast after 1 second while active, and does so automatically after it ends.",
+       "leveling": [
+        {
+         "attribute": "Physical Damage Per Spin",
+         "modifiers": [
+          {
+           "values": [
+            4,
+            7,
+            10,
+            13,
+            16
+           ],
+           "units": [
+            "",
+            "",
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "values": [
+            36,
+            39,
+            42,
+            45,
+            48
+           ],
+           "units": [
+            "% AD",
+            "% AD",
+            "% AD",
+            "% AD",
+            "% AD"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "Enemy champions hit 6 times by Judgment are inflicted with 25% armor reduction for 6 seconds, with the duration refreshing upon the 7th hit and every 6th hit thereafter.",
+       "leveling": []
+      },
+      {
+       "description": "Judgment deals 25% increased damage against the nearest enemy hit.",
+       "leveling": [
+        {
+         "attribute": "Increased Damage Per Spin",
+         "modifiers": [
+          {
+           "values": [
+            5,
+            8.75,
+            12.5,
+            16.25,
+            20
+           ],
+           "units": [
+            "",
+            "",
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "values": [
+            45,
+            48.75,
+            52.5,
+            56.25,
+            60
+           ],
+           "units": [
+            "% AD",
+            "% AD",
+            "% AD",
+            "% AD",
+            "% AD"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "Recast: Garen ends Judgment.",
+       "leveling": []
+      },
+      {
+       "description": "Judgment can critically strike for[ (140% + 32%) damage. ][ 80% total critical damage. ]",
+       "leveling": []
+      }
+     ],
+     "cost": null,
+     "cooldown": {
+      "modifiers": [
+       {
+        "values": [
+         9,
+         8.25,
+         7.5,
+         6.75,
+         6
+        ],
+        "units": [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       }
+      ],
+      "affectedByCdr": true
+     },
+     "targeting": "Auto",
+     "affects": "Enemies",
+     "spellshieldable": null,
+     "resource": null,
+     "damageType": "PHYSICAL_DAMAGE",
+     "spellEffects": "aoedot",
+     "projectile": null,
+     "onHitEffects": null,
+     "occurrence": null,
+     "notes": "Deactivating the ability manually does not count as an ability activation for the purposes of on-cast effects such as  Spellblade and triggering  Force Pulse's passive.\nEach spin triggers a stack of  Conqueror.\nFor the purpose of moving closer to an enemy when right clicking them, Judgment also reduces Garen's  attack range [ to 100 ][ by 75 ] for the duration.\nJudgment cancels Garen's last movement command upon ending.\nEach spin deals damage simultaneously to all enemies within its range when the spin is completed.\nThe spin animation is capped at once per 0.2 seconds, but the amount of ticks will keep on scaling.\nThe armor reduction stacks multiplicatively with other percentage armor penetration effects.\n\n\nAttacking\n\nDisabled\n\n\nAbilities\n\n Decisive Strike and  Courage are usable.  Demacian Justice interrupts.\n\n\nMovement\n\nAllowed\n\n\nItems\n\nUsable\n\nAll items are usable\n\n\nDisabled\n\nN/A\n\n\nInterrupted by\n\nN/A\n\n\nConsumables\n\nUsable\n\n\nSpells\n\nUsable\n\n Barrier  Clarity  Cleanse  Exhaust  Ghost  Heal  Ignite  Smite  Flash  Teleport  Hexflash\n\n\nDisabled\n\n Recall\n\n\nInterrupted by\n\nN/A\n\n\nInterrupted by\n\nDeath",
+     "blurb": "Active:  Garen rapidly spins with his sword for a short time while  ghosted, continually dealing physical damage to nearby enemies. He spins more based on his  bonus attack speed.",
+     "missileSpeed": null,
+     "rechargeRate": null,
+     "collisionRadius": null,
+     "tetherRadius": null,
+     "onTargetCdStatic": null,
+     "innerRadius": null,
+     "speed": null,
+     "width": null,
+     "angle": null,
+     "castTime": "none",
+     "effectRadius": "325",
+     "targetRange": null
+    }
+   ],
+   "R": [
+    {
+     "name": "Demacian Justice",
+     "icon": "https://cdn.communitydragon.org/latest/champion/Garen/ability-icon/r",
+     "effects": [
+      {
+       "description": "Active: Garen calls upon the might of Demacia onto the target enemy champion, dealing them true damage as well as revealing them for 1 second at the start of the cast time.",
+       "leveling": [
+        {
+         "attribute": "True Damage",
+         "modifiers": [
+          {
+           "values": [
+            150,
+            250,
+            350
+           ],
+           "units": [
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "values": [
+            25,
+            30,
+            35
+           ],
+           "units": [
+            "% of target's missing health",
+            "% of target's missing health",
+            "% of target's missing health"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "cost": null,
+     "cooldown": {
+      "modifiers": [
+       {
+        "values": [
+         120,
+         100,
+         80
+        ],
+        "units": [
+         "",
+         "",
+         ""
+        ]
+       }
+      ],
+      "affectedByCdr": true
+     },
+     "targeting": "Unit",
+     "affects": "Enemies",
+     "spellshieldable": "True",
+     "resource": null,
+     "damageType": "TRUE_DAMAGE",
+     "spellEffects": "spell",
+     "projectile": null,
+     "onHitEffects": null,
+     "occurrence": null,
+     "notes": "The target will die if they're at least under 20 / 21.57 / 23.08 / 24.53 / 25.93% maximum health + 120 / 156.86 / 192.31 / 226.42 / 259.26 flat health on top of that. This does not count effects that mitigate true damage, such as  shields.\nIf the target becomes  untargetable,  dies, or is too far away or no longer in  sight during the cast time, this ability will cancel but does not go on  cooldown nor pay its cost (if applicable).",
+     "blurb": "Active:  Garen strikes a lethal blow to an enemy champion that deals true damage based on the target's missing health.",
+     "missileSpeed": null,
+     "rechargeRate": null,
+     "collisionRadius": null,
+     "tetherRadius": null,
+     "onTargetCdStatic": null,
+     "innerRadius": null,
+     "speed": null,
+     "width": null,
+     "angle": null,
+     "castTime": "0.435",
+     "effectRadius": null,
+     "targetRange": "400"
+    }
+   ]
+  },
+  "releaseDate": "2010-04-27",
+  "releasePatch": "1.0.0.83",
+  "patchLastChanged": "25.12",
+  "price": {
+   "blueEssence": 225,
+   "rp": 260,
+   "saleRp": 0
+  },
+  "faction": "demacia"
+ },
+ "Lux": {
+  "id": 99,
+  "key": "Lux",
+  "name": "Lux",
+  "title": "the Lady of Luminosity",
+  "fullName": "Luxanna Crownguard",
+  "icon": "http://ddragon.leagueoflegends.com/cdn/15.15.1/img/champion/Lux.png",
+  "resource": "MANA",
+  "attackType": "RANGED",
+  "adaptiveType": "MAGIC_DAMAGE",
+  "stats": {
+   "health": {
+    "flat": 580,
+    "percent": 0,
+    "perLevel": 99,
+    "percentPerLevel": 0
+   },
+   "healthRegen": {
+    "flat": 5.5,
+    "percent": 0,
+    "perLevel": 0.55,
+    "percentPerLevel": 0
+   },
+   "mana": {
+    "flat": 480,
+    "percent": 0,
+    "perLevel": 23.5,
+    "percentPerLevel": 0
+   },
+   "manaRegen": {
+    "flat": 7,
+    "percent": 0,
+    "perLevel": 0.8,
+    "percentPerLevel": 0
+   },
+   "armor": {
+    "flat": 21,
+    "percent": 0,
+    "perLevel": 5.2,
+    "percentPerLevel": 0
+   },
+   "magicResistance": {
+    "flat": 30,
+    "percent": 0,
+    "perLevel": 1.3,
+    "percentPerLevel": 0
+   },
+   "attackDamage": {
+    "flat": 54,
+    "percent": 0,
+    "perLevel": 3.3,
+    "percentPerLevel": 0
+   },
+   "movespeed": {
+    "flat": 330,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "acquisitionRadius": {
+    "flat": 625,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "selectionRadius": {
+    "flat": 100,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "pathingRadius": {
+    "flat": 35,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "gameplayRadius": {
+    "flat": 65,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "criticalStrikeDamage": {
+    "flat": 175,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "criticalStrikeDamageModifier": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "attackSpeed": {
+    "flat": 0.669,
+    "percent": 0,
+    "perLevel": 3,
+    "percentPerLevel": 0
+   },
+   "attackSpeedRatio": {
+    "flat": 0.625,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "attackCastTime": {
+    "flat": 0.3,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "attackTotalTime": {
+    "flat": 1.6,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "attackDelayOffset": {
+    "flat": -0.143749997019767,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "attackRange": {
+    "flat": 550,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramDamageTaken": {
+    "flat": 1.1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramDamageDealt": {
+    "flat": 0.9,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramHealing": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramShielding": {
+    "flat": 0.9,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramTenacity": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramAbilityHaste": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramAttackSpeed": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramEnergyRegen": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "urfDamageTaken": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "urfDamageDealt": {
+    "flat": 0.95,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "urfHealing": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "urfShielding": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   }
+  },
+  "positions": [
+   "MIDDLE",
+   "SUPPORT"
+  ],
+  "roles": [
+   "ARTILLERY",
+   "BURST",
+   "MAGE",
+   "SUPPORT"
+  ],
+  "attributeRatings": {
+   "damage": 3,
+   "toughness": 1,
+   "control": 2,
+   "mobility": 1,
+   "utility": 2,
+   "abilityReliance": 90,
+   "difficulty": 1
+  },
+  "abilities": {
+   "P": [
+    {
+     "name": "Illumination",
+     "icon": "https://cdn.communitydragon.org/latest/champion/Lux/ability-icon/p",
+     "effects": [
+      {
+       "description": "Innate: Lux's abilities apply a mark to enemies hit for 6 seconds, refreshing on subsequent hits. Lux's basic attacks and Final Spark consume the mark to deal 30 : 200 (based on level) (+ 30% AP) bonus magic damage.",
+       "leveling": []
+      }
+     ],
+     "cost": null,
+     "cooldown": null,
+     "targeting": "Passive",
+     "affects": "Enemies",
+     "spellshieldable": "special",
+     "resource": null,
+     "damageType": "MAGIC_DAMAGE",
+     "spellEffects": "Proc",
+     "projectile": null,
+     "onHitEffects": null,
+     "occurrence": null,
+     "notes": "Starting an attack windup against a target with a mark that is about to expire refreshes its duration to 0.25 seconds. Casting  Final Spark refreshes the marks of all marked enemies to 1.25 seconds if they are within 5000 units of the ability's casting position and have a mark with a remaining duration of less than 1 second.\n Spell shield prevents  Final Spark from consuming the mark.\nThe on-hit damage from Illumination via basic attack cannot be blocked by spell shield.\nIllumination's trigger from a basic attack can be  blocked (bonus damage is negated and the mark will still be consumed).\nPENDING FOR TEST:: Parry interactions ( dodge,  blind).",
+     "blurb": "Innate:  Lux's abilities apply a mark to enemies hit for a few seconds. Her basic attacks and  Final Spark consume the mark to deal bonus magic damage.",
+     "missileSpeed": null,
+     "rechargeRate": null,
+     "collisionRadius": null,
+     "tetherRadius": null,
+     "onTargetCdStatic": null,
+     "innerRadius": null,
+     "speed": null,
+     "width": null,
+     "angle": null,
+     "castTime": null,
+     "effectRadius": null,
+     "targetRange": null
+    }
+   ],
+   "Q": [
+    {
+     "name": "Light Binding",
+     "icon": "https://cdn.communitydragon.org/latest/champion/Lux/ability-icon/q",
+     "effects": [
+      {
+       "description": "Active: Lux shoots a sphere of light in the target direction that deals magic damage to the first two enemies hit and roots them for 2 seconds.",
+       "leveling": [
+        {
+         "attribute": "Magic Damage",
+         "modifiers": [
+          {
+           "values": [
+            80,
+            120,
+            160,
+            200,
+            240
+           ],
+           "units": [
+            "",
+            "",
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "values": [
+            65,
+            65,
+            65,
+            65,
+            65
+           ],
+           "units": [
+            "% AP",
+            "% AP",
+            "% AP",
+            "% AP",
+            "% AP"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "cost": {
+      "modifiers": [
+       {
+        "values": [
+         50,
+         50,
+         50,
+         50,
+         50
+        ],
+        "units": [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     "cooldown": {
+      "modifiers": [
+       {
+        "values": [
+         11,
+         10.5,
+         10,
+         9.5,
+         9
+        ],
+        "units": [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       }
+      ],
+      "affectedByCdr": true
+     },
+     "targeting": "Direction",
+     "affects": "Enemies",
+     "spellshieldable": "True",
+     "resource": "MANA",
+     "damageType": "MAGIC_DAMAGE",
+     "spellEffects": "Area of effect",
+     "projectile": "TRUE",
+     "onHitEffects": null,
+     "occurrence": null,
+     "notes": "Targets immune to the  root still count towards Light Binding's two-target limit.\nThis ability will cast from wherever the caster is at the end of the cast time.\nLight Binding spawns an additional missile at the same location and vector as the main missile. This additional \"Dummy\" missile has the same visual effects as the main missile and gets destroyed when it hits a single enemy, thereby making the surviving VFX of the single missile weaker in intensity.\nPENDING FOR TEST: This hacky solution also causes Lux Q to count as two skillshots for things such as \"skillshots dodged\" Eternals.",
+     "blurb": "Active:  Lux shoots a sphere of light in the target direction that deals magic damage to the first two enemies hit and  roots them for a short time.",
+     "missileSpeed": null,
+     "rechargeRate": null,
+     "collisionRadius": null,
+     "tetherRadius": null,
+     "onTargetCdStatic": null,
+     "innerRadius": null,
+     "speed": "1200",
+     "width": "140",
+     "angle": null,
+     "castTime": "0.25",
+     "effectRadius": null,
+     "targetRange": null
+    }
+   ],
+   "W": [
+    {
+     "name": "Prismatic Barrier",
+     "icon": "https://cdn.communitydragon.org/latest/champion/Lux/ability-icon/w",
+     "effects": [
+      {
+       "description": "Active: Lux throws her wand in the target direction that homes back to her after reaching maximum range. Allied champions hit by the wand gain a shield for 2.5 seconds, which can stack up to 2 times, stacking with the previous shield and refreshing its duration.",
+       "leveling": [
+        {
+         "attribute": "Shield Strength",
+         "modifiers": [
+          {
+           "values": [
+            40,
+            55,
+            70,
+            85,
+            100
+           ],
+           "units": [
+            "",
+            "",
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "values": [
+            40,
+            40,
+            40,
+            40,
+            40
+           ],
+           "units": [
+            "% AP",
+            "% AP",
+            "% AP",
+            "% AP",
+            "% AP"
+           ]
+          }
+         ]
+        },
+        {
+         "attribute": "Maximum Shield",
+         "modifiers": [
+          {
+           "values": [
+            80,
+            110,
+            140,
+            170,
+            200
+           ],
+           "units": [
+            "",
+            "",
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "values": [
+            80,
+            80,
+            80,
+            80,
+            80
+           ],
+           "units": [
+            "% AP",
+            "% AP",
+            "% AP",
+            "% AP",
+            "% AP"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "Lux gains the shield upon throwing and upon retrieving the wand.",
+       "leveling": []
+      }
+     ],
+     "cost": {
+      "modifiers": [
+       {
+        "values": [
+         60,
+         65,
+         70,
+         75,
+         80
+        ],
+        "units": [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     "cooldown": {
+      "modifiers": [
+       {
+        "values": [
+         14,
+         13,
+         12,
+         11,
+         10
+        ],
+        "units": [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       }
+      ],
+      "affectedByCdr": true
+     },
+     "targeting": "Direction",
+     "affects": "Allies",
+     "spellshieldable": null,
+     "resource": "MANA",
+     "damageType": null,
+     "spellEffects": null,
+     "projectile": "SPECIAL",
+     "onHitEffects": null,
+     "occurrence": null,
+     "notes": "Each pass of the wand grants a shield to each target once.\nPrismatic Barrier may only stack up to 2 times. Subsequent instances of passing through the wand have no effect on the shield's strength nor duration.\nThe shield will also be granted to allies near the wand's return location.\nBoth passes of Prismatic Barrier cannot hit units whose  center is beyond the missile range or behind its origin, even if their  hitbox radius overlaps.\nAt the return location, this behaviour is overridden by an additional center check with the same diameter as the missile width.\nIf Lux  dies before her wand returns it will fizzle upon reaching maximum range.\nThere is an additional circle check at the end of the missile's length that allows it to hit the edge of an ally's radius. This is intended.\nLux's wand decelerates on the way out and accelerates on the way back.\nThis ability will cast from wherever the caster is at the start of the cast time.\nPrismatic Barrier is destroyed by  Wind Wall and  Blade Whirl but not  Unbreakable.",
+     "blurb": "Active:  Lux throws her wand in the target direction that homes back to her after reaching maximum range.",
+     "missileSpeed": null,
+     "rechargeRate": null,
+     "collisionRadius": null,
+     "tetherRadius": null,
+     "onTargetCdStatic": null,
+     "innerRadius": null,
+     "speed": "2400",
+     "width": "220",
+     "angle": null,
+     "castTime": "0.25",
+     "effectRadius": "110",
+     "targetRange": null
+    }
+   ],
+   "E": [
+    {
+     "name": "Lucent Singularity",
+     "icon": "https://cdn.communitydragon.org/latest/champion/Lux/ability-icon/e",
+     "effects": [
+      {
+       "description": "Active: Lux sends a lucent singularity to the target location, remaining there for 5 seconds to grant sight of the area and slow nearby enemies.",
+       "leveling": [
+        {
+         "attribute": "Slow",
+         "modifiers": [
+          {
+           "values": [
+            25,
+            30,
+            35,
+            40,
+            45
+           ],
+           "units": [
+            "%",
+            "%",
+            "%",
+            "%",
+            "%"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "Lucent Singularity can be recast at any time while it is in flight or within the duration, and does so automatically after the duration.",
+       "leveling": []
+      },
+      {
+       "description": "Recast: Lux detonates the singularity, dealing magic damage to enemies within. If Lucent Singularity was recast while in flight, it will detonate upon arrival.",
+       "leveling": [
+        {
+         "attribute": "Magic Damage",
+         "modifiers": [
+          {
+           "values": [
+            65,
+            115,
+            165,
+            215,
+            265
+           ],
+           "units": [
+            "",
+            "",
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "values": [
+            80,
+            80,
+            80,
+            80,
+            80
+           ],
+           "units": [
+            "% AP",
+            "% AP",
+            "% AP",
+            "% AP",
+            "% AP"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "The slow lingers for 1 second after leaving the area. Enemies hit by Lucent Singularity's detonation are also slowed by the same amount for 1 second.",
+       "leveling": []
+      }
+     ],
+     "cost": {
+      "modifiers": [
+       {
+        "values": [
+         70,
+         80,
+         90,
+         100,
+         110
+        ],
+        "units": [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     "cooldown": {
+      "modifiers": [
+       {
+        "values": [
+         10,
+         9.5,
+         9,
+         8.5,
+         8
+        ],
+        "units": [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       }
+      ],
+      "affectedByCdr": true
+     },
+     "targeting": "Location / Auto",
+     "affects": "Enemies",
+     "spellshieldable": "True",
+     "resource": "MANA",
+     "damageType": "MAGIC_DAMAGE",
+     "spellEffects": "Area of effect",
+     "projectile": "TRUE",
+     "onHitEffects": null,
+     "occurrence": null,
+     "notes": "The initial cast counts as an ability activation for the purposes of on-cast effects such as  Spellblade and triggering  Force Pulse's passive.\nThe manual recast does not.\nLucent Singularity grants  sight while also in flight.\nThe ability will not preserve the caster's facing direction when using  Flash and similar effects.",
+     "blurb": "Active:  Lux sends a lucent singularity to the target location that lasts for a few seconds and slows enemies within.",
+     "missileSpeed": null,
+     "rechargeRate": null,
+     "collisionRadius": null,
+     "tetherRadius": null,
+     "onTargetCdStatic": null,
+     "innerRadius": null,
+     "speed": "1200",
+     "width": null,
+     "angle": null,
+     "castTime": "0.25",
+     "effectRadius": "310 / 650",
+     "targetRange": "1100"
+    }
+   ],
+   "R": [
+    {
+     "name": "Final Spark",
+     "icon": "https://cdn.communitydragon.org/latest/champion/Lux/ability-icon/r",
+     "effects": [
+      {
+       "description": "Active: Lux fires a massive light beam in a line in the target direction that deals magic damage to enemies hit and reveals them for 1.5 seconds, as well as grants sight of the surrounding area.",
+       "leveling": [
+        {
+         "attribute": "Magic Damage",
+         "modifiers": [
+          {
+           "values": [
+            300,
+            400,
+            500
+           ],
+           "units": [
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "values": [
+            120,
+            120,
+            120
+           ],
+           "units": [
+            "% AP",
+            "% AP",
+            "% AP"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "cost": {
+      "modifiers": [
+       {
+        "values": [
+         100,
+         100,
+         100
+        ],
+        "units": [
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     "cooldown": {
+      "modifiers": [
+       {
+        "values": [
+         60,
+         50,
+         40
+        ],
+        "units": [
+         "",
+         "",
+         ""
+        ]
+       }
+      ],
+      "affectedByCdr": true
+     },
+     "targeting": "Direction",
+     "affects": "Enemies",
+     "spellshieldable": "True",
+     "resource": "MANA",
+     "damageType": "MAGIC_DAMAGE",
+     "spellEffects": "Area of effect",
+     "projectile": "FALSE",
+     "onHitEffects": null,
+     "occurrence": null,
+     "notes": "Final Spark grants sight of its surroundings during the cast time and for 0.5 seconds afterwards.\nThis ability will cast from wherever the caster is at the start of the cast time.\nThe ability will not preserve the caster's facing direction when using  Flash and similar effects.\n\n\nType\n\nCast time\n\n\nAttacking\n\nDisabled\n\n\nAbilities\n\n Lucent Singularity can only be recast if it is present.  Light Binding and  Prismatic Barrier are disabled.\n\n\nMovement\n\nDisabled\n\n\nItems\n\nUsable\n\n Shurelya's Battlesong  Youmuu's Ghostblade  Randuin's Omen\n\n\nDisabled\n\nAll the other item-actives are disabled\n\n\nInterrupted by\n\nN/A\n\n\nConsumables\n\nUsable\n\n\nSpells\n\nUsable\n\n Barrier  Clarity  Cleanse  Exhaust  Ghost  Heal  Ignite  Smite  Flash\n\n\nDisabled\n\n Teleport  Recall  Hexflash\n\n\nInterrupted by\n\nN/A\n\n\nInterrupted by\n\nDeath, unless protected by  Resurrection",
+     "blurb": null,
+     "missileSpeed": null,
+     "rechargeRate": null,
+     "collisionRadius": null,
+     "tetherRadius": null,
+     "onTargetCdStatic": null,
+     "innerRadius": null,
+     "speed": null,
+     "width": "200",
+     "angle": null,
+     "castTime": "1",
+     "effectRadius": null,
+     "targetRange": null
+    }
+   ]
+  },
+  "releaseDate": "2010-10-19",
+  "releasePatch": "1.0.0.103",
+  "patchLastChanged": "14.10",
+  "price": {
+   "blueEssence": 225,
+   "rp": 260,
+   "saleRp": 0
+  },
+  "faction": "demacia"
+ },
+ "Jinx": {
+  "id": 222,
+  "key": "Jinx",
+  "name": "Jinx",
+  "title": "the Loose Cannon",
+  "fullName": "Powder",
+  "icon": "http://ddragon.leagueoflegends.com/cdn/15.15.1/img/champion/Jinx.png",
+  "resource": "MANA",
+  "attackType": "RANGED",
+  "adaptiveType": "PHYSICAL_DAMAGE",
+  "stats": {
+   "health": {
+    "flat": 630,
+    "percent": 0,
+    "perLevel": 105,
+    "percentPerLevel": 0
+   },
+   "healthRegen": {
+    "flat": 3.75,
+    "percent": 0,
+    "perLevel": 0.5,
+    "percentPerLevel": 0
+   },
+   "mana": {
+    "flat": 260,
+    "percent": 0,
+    "perLevel": 50,
+    "percentPerLevel": 0
+   },
+   "manaRegen": {
+    "flat": 6.7,
+    "percent": 0,
+    "perLevel": 1,
+    "percentPerLevel": 0
+   },
+   "armor": {
+    "flat": 26,
+    "percent": 0,
+    "perLevel": 4.7,
+    "percentPerLevel": 0
+   },
+   "magicResistance": {
+    "flat": 30,
+    "percent": 0,
+    "perLevel": 1.3,
+    "percentPerLevel": 0
+   },
+   "attackDamage": {
+    "flat": 59,
+    "percent": 0,
+    "perLevel": 3.25,
+    "percentPerLevel": 0
+   },
+   "movespeed": {
+    "flat": 325,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "acquisitionRadius": {
+    "flat": 550,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "selectionRadius": {
+    "flat": 120,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "pathingRadius": {
+    "flat": 35,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "gameplayRadius": {
+    "flat": 65,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "criticalStrikeDamage": {
+    "flat": 175,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "criticalStrikeDamageModifier": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "attackSpeed": {
+    "flat": 0.625,
+    "percent": 0,
+    "perLevel": 1.4,
+    "percentPerLevel": 0
+   },
+   "attackSpeedRatio": {
+    "flat": 0.625,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "attackCastTime": {
+    "flat": 0.270000010728836,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "attackTotalTime": {
+    "flat": 1.60000002384185,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "attackDelayOffset": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "attackRange": {
+    "flat": 525,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramDamageTaken": {
+    "flat": 1.05,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramDamageDealt": {
+    "flat": 0.9,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramHealing": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramShielding": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramTenacity": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramAbilityHaste": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramAttackSpeed": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "aramEnergyRegen": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "urfDamageTaken": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "urfDamageDealt": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "urfHealing": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   },
+   "urfShielding": {
+    "flat": 1,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0
+   }
+  },
+  "positions": [
+   "BOTTOM"
+  ],
+  "roles": [
+   "MARKSMAN"
+  ],
+  "attributeRatings": {
+   "damage": 3,
+   "toughness": 1,
+   "control": 2,
+   "mobility": 1,
+   "utility": 1,
+   "abilityReliance": 10,
+   "difficulty": 2
+  },
+  "abilities": {
+   "P": [
+    {
+     "name": "Get Excited!",
+     "icon": "https://cdn.communitydragon.org/latest/champion/Jinx/ability-icon/p",
+     "effects": [
+      {
+       "description": "Innate: Whenever Jinx scores a takedown against an enemy champion, epic monster, turret, or inhibitor within 3 seconds of damaging them, she gains 175% bonus movement speed decaying over 6 seconds.",
+       "leveling": []
+      },
+      {
+       "description": "Additionally, she is allowed to exceed the attack speed cap and gains a stack of Get Excited! for the same duration, stacking up to 5 times. Only takedowns against enemy champions can grant stacks beyond the first.",
+       "leveling": []
+      },
+      {
+       "description": "Get Excited!: For each stack, Jinx gains 25% total attack speed, up to a maximum of 125%.",
+       "leveling": []
+      }
+     ],
+     "cost": null,
+     "cooldown": null,
+     "targeting": "Passive",
+     "affects": "Self",
+     "spellshieldable": null,
+     "resource": null,
+     "damageType": null,
+     "spellEffects": null,
+     "projectile": null,
+     "onHitEffects": null,
+     "occurrence": null,
+     "notes": "Jinx's attack speed cap is increased to 90.0 for the duration, however this value is already beyond the technical limit for attack speed.\nJinx will still trigger Get Excited from killing a summoned  Rift Herald.\nJinx will fail to trigger Get Excited in the specific circumstance of killing  Baron Nashor while more than ~2500 distance away.(bug)",
+     "blurb": "Innate: Whenever  Jinx scores a  takedown against an enemy  champion, epic  monster,  turret, or inhibitor shortly after damaging them, she gains a burst of  movement speed for a few seconds.",
+     "missileSpeed": null,
+     "rechargeRate": null,
+     "collisionRadius": null,
+     "tetherRadius": null,
+     "onTargetCdStatic": null,
+     "innerRadius": null,
+     "speed": null,
+     "width": null,
+     "angle": null,
+     "castTime": null,
+     "effectRadius": null,
+     "targetRange": null
+    }
+   ],
+   "Q": [
+    {
+     "name": "Switcheroo!",
+     "icon": "https://cdn.communitydragon.org/latest/champion/Jinx/ability-icon/q",
+     "effects": [
+      {
+       "description": "Toggle: Jinx switches between Pow-Pow, her minigun, and Fishbones, her rocket launcher.",
+       "leveling": []
+      },
+      {
+       "description": "Pow-Pow: Basic attacks with Pow-Pow generate a stack of Rev'd up for 2.5 seconds, refreshing on subsequent attacks with Pow-Pow and stacking up to 3 times. Each stack of Rev'd up grants bonus attack speed, with all stacks beyond the first one being 50% effective. Stacks expire by one when the duration ends.",
+       "leveling": [
+        {
+         "attribute": "Bonus Attack Speed",
+         "modifiers": [
+          {
+           "values": [
+            15,
+            27.5,
+            40,
+            52.5,
+            65
+           ],
+           "units": [
+            "%",
+            "%",
+            "%",
+            "%",
+            "%"
+           ]
+          }
+         ]
+        },
+        {
+         "attribute": "Attack Speed per Subsequent Stack",
+         "modifiers": [
+          {
+           "values": [
+            7.5,
+            13.75,
+            20,
+            26.25,
+            32.5
+           ],
+           "units": [
+            "%",
+            "%",
+            "%",
+            "%",
+            "%"
+           ]
+          }
+         ]
+        },
+        {
+         "attribute": "Maximum Attack Speed",
+         "modifiers": [
+          {
+           "values": [
+            30,
+            55,
+            80,
+            105,
+            130
+           ],
+           "units": [
+            "%",
+            "%",
+            "%",
+            "%",
+            "%"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "Fishbones: Basic attacks with Fishbones cost mana on-attack to deal 110% AD modified physical damage to the target and nearby enemies. The damage is affected by critical strike modifiers. While Fishbones is equipped, Jinx gains bonus range but loses 10% of her bonus attack speed.",
+       "leveling": [
+        {
+         "attribute": "Bonus Range",
+         "modifiers": [
+          {
+           "values": [
+            80,
+            110,
+            140,
+            170,
+            200
+           ],
+           "units": [
+            "",
+            "",
+            "",
+            "",
+            ""
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "Only the first attack after switching to Fishbones will benefit from Rev'd up.",
+       "leveling": []
+      }
+     ],
+     "cost": {
+      "modifiers": [
+       {
+        "values": [
+         20,
+         20,
+         20,
+         20,
+         20
+        ],
+        "units": [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     "cooldown": {
+      "modifiers": [
+       {
+        "values": [
+         0.9,
+         0.9,
+         0.9,
+         0.9,
+         0.9
+        ],
+        "units": [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       }
+      ],
+      "affectedByCdr": false
+     },
+     "targeting": "Auto",
+     "affects": "Self",
+     "spellshieldable": "False",
+     "resource": "OTHER",
+     "damageType": "PHYSICAL_DAMAGE",
+     "spellEffects": "special",
+     "projectile": null,
+     "onHitEffects": null,
+     "occurrence": null,
+     "notes": "Toggle abilities do not count as ability activations for the purposes of on-cast effects such as  Spellblade and triggering  Force Pulse's passive.\nDespite Jinx starting the game using  Pow-Pow she doesn't receive any bonus attack speed until Switcheroo! has been learned.\n Fishbones splash damage affects structures (minions will target Jinx) but does not affect targets if Jinx's attacks are  blocked,  dodged, or  missed.\nWith  Runaan's Hurricane  Pow-Pow generates one stack per enemy hit.\nEach of  Runaan's Hurricane's additional bolts apply  Fishbones' splash damage, which stacks with each other.\nBoth weapons deal  basic damage to their primary target (this includes the increased damage of  Fishbones), which applies  life steal based on the damage dealt (post-mitigation) as usual.\nThe splash damage of  Fishbones is based on the pre-mitigation damage done to the primary target (which includes critical strikes), and is not considered modified physical damage. It deals  default damage: It doesn't apply  life steal or  on-hit effects.\n Fishbones damage: 110% AD (100% + 10%).\n Fishbones critical strike damage: 192.5% AD ((100% + 10%) × 1.75).\n Fishbones critical strike damage with  Infinity Edge: 236.5% AD ((100% + 10%) × 2.15).\n Fishbones  bolt damage: 60.5% AD ((100% + 10%) ×  0.55).\n Fishbones  bolt critical strike damage: 105.875% AD ((100% + 10%) ×  0.55 × 1.75).\n Fishbones  bolt critical strike damage with  Infinity Edge: 130.075% AD ((100% + 10%) ×  0.55 × 2.15).\n Fishbones potential damage on stacked enemies with  Runaan's Hurricane: 231% AD (110% + 60,5% + 60,5%).\n Fishbones potential critical strike damage on stacked enemies with  Runaan's Hurricane: 404.25% AD ((110% + 60,5% + 60,5%) × 1.75).\n Fishbones potential critical strike damage on stacked enemies with  Runaan's Hurricane and  Infinity Edge: 496.65% AD ((110% + 60,5% + 60,5%) × 2.15).",
+     "blurb": "Toggle:  Jinx switches between Pow-Pow, her minigun, and Fishbones, her rocket launcher.",
+     "missileSpeed": null,
+     "rechargeRate": null,
+     "collisionRadius": null,
+     "tetherRadius": null,
+     "onTargetCdStatic": null,
+     "innerRadius": null,
+     "speed": null,
+     "width": null,
+     "angle": null,
+     "castTime": "none",
+     "effectRadius": "250",
+     "targetRange": null
+    }
+   ],
+   "W": [
+    {
+     "name": "Zap!",
+     "icon": "https://cdn.communitydragon.org/latest/champion/Jinx/ability-icon/w",
+     "effects": [
+      {
+       "description": "Active: Jinx fires a shock blast in the target direction that deals physical damage to the first enemy it hits and reveals and slows them for 2 seconds.",
+       "leveling": [
+        {
+         "attribute": "Physical Damage",
+         "modifiers": [
+          {
+           "values": [
+            10,
+            60,
+            110,
+            160,
+            210
+           ],
+           "units": [
+            "",
+            "",
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "values": [
+            140,
+            140,
+            140,
+            140,
+            140
+           ],
+           "units": [
+            "% AD",
+            "% AD",
+            "% AD",
+            "% AD",
+            "% AD"
+           ]
+          }
+         ]
+        },
+        {
+         "attribute": "Slow",
+         "modifiers": [
+          {
+           "values": [
+            40,
+            50,
+            60,
+            70,
+            80
+           ],
+           "units": [
+            "%",
+            "%",
+            "%",
+            "%",
+            "%"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "cost": {
+      "modifiers": [
+       {
+        "values": [
+         40,
+         45,
+         50,
+         55,
+         60
+        ],
+        "units": [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     "cooldown": {
+      "modifiers": [
+       {
+        "values": [
+         8,
+         7,
+         6,
+         5,
+         4
+        ],
+        "units": [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       }
+      ],
+      "affectedByCdr": true
+     },
+     "targeting": "Direction",
+     "affects": "Enemies",
+     "spellshieldable": "True",
+     "resource": "MANA",
+     "damageType": "PHYSICAL_DAMAGE",
+     "spellEffects": "Single target",
+     "projectile": "TRUE",
+     "onHitEffects": null,
+     "occurrence": null,
+     "notes": "This ability will cast from wherever the caster is at the start of the cast time.",
+     "blurb": "Active:  Jinx fires a shock bolt in the target direction that deals physical damage to the first enemy hit,  slowing and  revealing them for a short time.",
+     "missileSpeed": null,
+     "rechargeRate": null,
+     "collisionRadius": null,
+     "tetherRadius": null,
+     "onTargetCdStatic": null,
+     "innerRadius": null,
+     "speed": "3300",
+     "width": "120",
+     "angle": null,
+     "castTime": "0.6 : 0.4 (based on bonus attack speed)",
+     "effectRadius": null,
+     "targetRange": null
+    }
+   ],
+   "E": [
+    {
+     "name": "Flame Chompers!",
+     "icon": "https://cdn.communitydragon.org/latest/champion/Jinx/ability-icon/e",
+     "effects": [
+      {
+       "description": "Active: Jinx tosses out 3 Chompers centered at the target location, landing after 0.4 seconds, arming after 0.75 seconds, and exploding after 5 seconds to deal magic damage to nearby enemies.",
+       "leveling": [
+        {
+         "attribute": "Magic Damage",
+         "modifiers": [
+          {
+           "values": [
+            70,
+            120,
+            170,
+            220,
+            270
+           ],
+           "units": [
+            "",
+            "",
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "values": [
+            100,
+            100,
+            100,
+            100,
+            100
+           ],
+           "units": [
+            "% AP",
+            "% AP",
+            "% AP",
+            "% AP",
+            "% AP"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "Each Chomper explodes on contact with an enemy champion, knocking them down and rooting them for 1.5 seconds. Enemy champions can be affected by only one Chomper.",
+       "leveling": []
+      }
+     ],
+     "cost": {
+      "modifiers": [
+       {
+        "values": [
+         90,
+         90,
+         90,
+         90,
+         90
+        ],
+        "units": [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     "cooldown": {
+      "modifiers": [
+       {
+        "values": [
+         24,
+         20.5,
+         17,
+         13.5,
+         10
+        ],
+        "units": [
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       }
+      ],
+      "affectedByCdr": true
+     },
+     "targeting": "Location",
+     "affects": "Enemies",
+     "spellshieldable": "special",
+     "resource": "MANA",
+     "damageType": "MAGIC_DAMAGE",
+     "spellEffects": "spellaoe",
+     "projectile": "SPECIAL",
+     "onHitEffects": null,
+     "occurrence": null,
+     "notes": "Chompers will halt when encountering  Wind Wall and  Unbreakable.\n Spell shield does not negate the explosion.\nEach Chomper gives vision of its surrounding area.",
+     "blurb": "Active:  Jinx tosses a line of Chompers at the target location that explode after a few seconds, dealing magic damage.",
+     "missileSpeed": null,
+     "rechargeRate": null,
+     "collisionRadius": "115",
+     "tetherRadius": null,
+     "onTargetCdStatic": null,
+     "innerRadius": null,
+     "speed": null,
+     "width": null,
+     "angle": null,
+     "castTime": "none",
+     "effectRadius": "225",
+     "targetRange": "925"
+    }
+   ],
+   "R": [
+    {
+     "name": "Super Mega Death Rocket!",
+     "icon": "https://cdn.communitydragon.org/latest/champion/Jinx/ability-icon/r",
+     "effects": [
+      {
+       "description": "Active: Jinx fires a massive rocket in the target direction, briefly granting sight of its surroundings and exploding upon colliding with an enemy champion. The explosion deals physical damage to nearby enemies and grants sight of the area for 2 seconds.",
+       "leveling": []
+      },
+      {
+       "description": "Super Mega Death Rocket! deals 10% : 100% (based on distance traveled) damage. This does not affect the bonus damage based on the target's missing health.",
+       "leveling": [
+        {
+         "attribute": "Maximum Physical Damage",
+         "modifiers": [
+          {
+           "values": [
+            300,
+            450,
+            600
+           ],
+           "units": [
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "values": [
+            155,
+            155,
+            155
+           ],
+           "units": [
+            "% bonus AD",
+            "% bonus AD",
+            "% bonus AD"
+           ]
+          },
+          {
+           "values": [
+            25,
+            30,
+            35
+           ],
+           "units": [
+            "% of target's missing health",
+            "% of target's missing health",
+            "% of target's missing health"
+           ]
+          }
+         ]
+        },
+        {
+         "attribute": "Minimum Physical Damage",
+         "modifiers": [
+          {
+           "values": [
+            30,
+            45,
+            60
+           ],
+           "units": [
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "values": [
+            15.5,
+            15.5,
+            15.5
+           ],
+           "units": [
+            "% bonus AD",
+            "% bonus AD",
+            "% bonus AD"
+           ]
+          },
+          {
+           "values": [
+            25,
+            30,
+            35
+           ],
+           "units": [
+            "% of target's missing health",
+            "% of target's missing health",
+            "% of target's missing health"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "description": "Enemies surrounding the primary target take 80% damage. The bonus damage based on the target's missing health is capped at 1200 against monsters.",
+       "leveling": [
+        {
+         "attribute": "Maximum Secondary Damage",
+         "modifiers": [
+          {
+           "values": [
+            240,
+            360,
+            480
+           ],
+           "units": [
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "values": [
+            124,
+            124,
+            124
+           ],
+           "units": [
+            "% bonus AD",
+            "% bonus AD",
+            "% bonus AD"
+           ]
+          },
+          {
+           "values": [
+            20,
+            24,
+            28
+           ],
+           "units": [
+            "% of target's missing health",
+            "% of target's missing health",
+            "% of target's missing health"
+           ]
+          }
+         ]
+        },
+        {
+         "attribute": "Minimum Secondary Damage",
+         "modifiers": [
+          {
+           "values": [
+            24,
+            36,
+            48
+           ],
+           "units": [
+            "",
+            "",
+            ""
+           ]
+          },
+          {
+           "values": [
+            12.4,
+            12.4,
+            12.4
+           ],
+           "units": [
+            "% bonus AD",
+            "% bonus AD",
+            "% bonus AD"
+           ]
+          },
+          {
+           "values": [
+            20,
+            24,
+            28
+           ],
+           "units": [
+            "% of target's missing health",
+            "% of target's missing health",
+            "% of target's missing health"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "cost": {
+      "modifiers": [
+       {
+        "values": [
+         100,
+         100,
+         100
+        ],
+        "units": [
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     "cooldown": {
+      "modifiers": [
+       {
+        "values": [
+         85,
+         65,
+         45
+        ],
+        "units": [
+         "",
+         "",
+         ""
+        ]
+       }
+      ],
+      "affectedByCdr": true
+     },
+     "targeting": "Direction",
+     "affects": "Enemies",
+     "spellshieldable": "special",
+     "resource": "MANA",
+     "damageType": "PHYSICAL_DAMAGE",
+     "spellEffects": "Area of effect",
+     "projectile": "TRUE",
+     "onHitEffects": null,
+     "occurrence": null,
+     "notes": "Spell shield will not prevent the explosion.\nSuper Mega Death Rocket's projectile has an  icon on the mini-map while it is in flight. It can be seen by only Jinx and her allies.\nThe bonus damage based on missing health is based on each unit's own missing health and not the primary target's.\nUnlike similar spells, Super Mega Death Rocket will not increase it's damage when ranked up while the missile is in flight.(note)\nThis is because the base damage is fixed at a multiple of the damage the rocket initially started with.\nThe bonus AD ratio will still update when AD is gained or lost between the cast and hit of the missile.\nThis ability will cast from wherever the caster is at the start of the cast time.",
+     "blurb": "Active:  Jinx fires a rocket in the target direction that explodes upon the first enemy champion hit, dealing physical damage to the target and surrounding enemies.",
+     "missileSpeed": null,
+     "rechargeRate": null,
+     "collisionRadius": null,
+     "tetherRadius": null,
+     "onTargetCdStatic": null,
+     "innerRadius": null,
+     "speed": "1700 / 2200",
+     "width": "280",
+     "angle": null,
+     "castTime": "0.6",
+     "effectRadius": "400 /  1000 / 1000",
+     "targetRange": "Global"
+    }
+   ]
+  },
+  "releaseDate": "2013-10-10",
+  "releasePatch": "3.12",
+  "patchLastChanged": "25.06",
+  "price": {
+   "blueEssence": 1575,
+   "rp": 790,
+   "saleRp": 0
+  },
+  "faction": "zaun"
+ }
+}

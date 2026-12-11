@@ -1,0 +1,1175 @@
+{
+ "Items/3071": {
+  "mDisplayName": "Item_3071_Name",
+  "itemID": 3071,
+  "maxStack": 1,
+  "mItemGroups": [
+   "Items/ItemGroups/Default",
+   "{24adb712}",
+   "Items/ItemGroups/LastWhisper"
+  ],
+  "mItemAdviceAttributes": [
+   "{72256343}",
+   "{e625a35a}"
+  ],
+  "price": 225,
+  "mItemCalloutSpectator": true,
+  "mCanBeSold": true,
+  "epicness": 5,
+  "recipeItemLinks": [
+   "Items/3044",
+   "Items/3067",
+   "Items/1037"
+  ],
+  "mDataValues": [
+   {
+    "mName": "DebuffDuration",
+    "mValue": 6,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "MoveSpeedBonus",
+    "mValue": 20,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "MoveSpeedDuration",
+    "mValue": 2,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "InternalCD",
+    "mValue": 0.009999999776482582,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "MaxStacks",
+    "mValue": 5,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "ShredPerStack",
+    "mValue": 0.05999999865889549,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "RangedMod",
+    "mValue": 0.5,
+    "__type": "ItemDataValue"
+   }
+  ],
+  "mItemCalculations": {
+   "MSBonusSplit": {
+    "mExpandedTooltipCalculationDisplay": 5,
+    "mFormulaParts": [
+     {
+      "mDataValue": "MoveSpeedBonus",
+      "__type": "NamedDataValueCalculationPart"
+     }
+    ],
+    "mRangedMultiplier": {
+     "mDataValue": "RangedMod",
+     "__type": "NamedDataValueCalculationPart"
+    },
+    "__type": "{e9a3c91d}"
+   }
+  },
+  "mAbilityHasteMod": 20,
+  "mFlatHPPoolMod": 400,
+  "mFlatPhysicalDamageMod": 45,
+  "mCategories": [
+   "Health",
+   "Damage",
+   "CooldownReduction",
+   "OnHit",
+   "NonbootsMovement",
+   "ArmorPenetration",
+   "AbilityHaste"
+  ],
+  "mItemDataAvailability": {
+   "mInStore": true,
+   "__type": "ItemDataAvailability"
+  },
+  "mItemAttributes": [
+   1
+  ],
+  "mItemDataClient": {
+   "mTooltipData": {
+    "mObjectName": "3071",
+    "mFormat": "{32559c50}",
+    "mLocKeys": {
+     "keyName": "Item_3071_Name",
+     "keyBrief": "Item_3071_Brief",
+     "keyTooltip": "Item_3071_Tooltip",
+     "keyColloquialism": "Item_3071_Colloquialism",
+     "keySecondaryBrief": "Item_Unique_Fatality"
+    },
+    "mLists": {
+     "Stats": {
+      "Elements": [
+       {
+        "type": "AttackDamage",
+        "__type": "TooltipInstanceListElement"
+       },
+       {
+        "type": "Health",
+        "__type": "TooltipInstanceListElement"
+       },
+       {
+        "type": "AbilityHaste",
+        "__type": "TooltipInstanceListElement"
+       }
+      ],
+      "__type": "TooltipInstanceList"
+     }
+    },
+    "__type": "TooltipInstanceItem"
+   },
+   "mDescription": "GeneratedTip_Item_3071_Description",
+   "mDynamicTooltip": "GeneratedTip_Item_3071_TooltipInventory",
+   "mShopTooltip": "GeneratedTip_Item_3071_TooltipShop",
+   "inventoryIcon": "assets/items/icons2d/3071_fighter_t3_blackcleaver.dds",
+   "InventoryIconSmall": "ASSETS/Items/Icons2D/AutoAtlas/SmallIcons/3071_Fighter_T3_BlackCleaver.png",
+   "InventoryIconLarge": "ASSETS/Items/Icons2D/AutoAtlas/LargeIcons/3071_Fighter_T3_BlackCleaver.png",
+   "epicness": 5,
+   "__type": "ItemDataClient"
+  },
+  "mVFXResourceResolver": {
+   "resourceMap": {
+    "BlackCleaver_Armor_shred_small": "Items/3071/Particles/BlackCleaver_Armor_shred_small",
+    "BlackCleaver_Armor_shred_full": "Items/3071/Particles/BlackCleaver_Armor_shred_full",
+    "BlackCleaver_Full_stack_hit_effect": "Items/3071/Particles/BlackCleaver_Full_stack_hit_effect"
+   },
+   "__type": "ResourceResolver"
+  },
+  "__type": "ItemData"
+ },
+ "Items/1029": {
+  "mDisplayName": "Item_1029_Name",
+  "itemID": 1029,
+  "maxStack": 1,
+  "mItemGroups": [
+   "Items/ItemGroups/Default"
+  ],
+  "price": 300,
+  "mCanBeSold": true,
+  "mFlatArmorMod": 15,
+  "mCategories": [
+   "Armor"
+  ],
+  "mItemDataAvailability": {
+   "mInStore": true,
+   "__type": "ItemDataAvailability"
+  },
+  "mItemAttributes": [
+   8,
+   1,
+   2,
+   16,
+   32,
+   4
+  ],
+  "mItemDataClient": {
+   "mTooltipData": {
+    "mObjectName": "1029",
+    "mFormat": "{32559c50}",
+    "mLocKeys": {
+     "keyName": "Item_1029_Name",
+     "keyColloquialism": "Item_1029_Colloquialism"
+    },
+    "mLists": {
+     "Stats": {
+      "Elements": [
+       {
+        "type": "Armor",
+        "__type": "TooltipInstanceListElement"
+       }
+      ],
+      "__type": "TooltipInstanceList"
+     }
+    },
+    "__type": "TooltipInstanceItem"
+   },
+   "mDescription": "GeneratedTip_Item_1029_Description",
+   "mDynamicTooltip": "GeneratedTip_Item_1029_TooltipInventory",
+   "mShopTooltip": "GeneratedTip_Item_1029_TooltipShop",
+   "inventoryIcon": "assets/items/icons2d/1029_base_t1_clotharmor.dds",
+   "InventoryIconSmall": "ASSETS/Items/Icons2D/AutoAtlas/SmallIcons/1029_Base_T1_ClothArmor.png",
+   "__type": "ItemDataClient"
+  },
+  "__type": "ItemData"
+ },
+ "Items/1028": {
+  "mDisplayName": "Item_1028_Name",
+  "itemID": 1028,
+  "maxStack": 1,
+  "mItemGroups": [
+   "Items/ItemGroups/Default"
+  ],
+  "price": 400,
+  "mCanBeSold": true,
+  "mFlatHPPoolMod": 150,
+  "mCategories": [
+   "Health"
+  ],
+  "mItemDataAvailability": {
+   "mInStore": true,
+   "__type": "ItemDataAvailability"
+  },
+  "mItemAttributes": [
+   1,
+   8,
+   4,
+   32,
+   2,
+   16
+  ],
+  "mItemDataClient": {
+   "mTooltipData": {
+    "mObjectName": "1028",
+    "mFormat": "{32559c50}",
+    "mLocKeys": {
+     "keyName": "Item_1028_Name",
+     "keyColloquialism": "Item_1028_Colloquialism"
+    },
+    "mLists": {
+     "Stats": {
+      "Elements": [
+       {
+        "type": "Health",
+        "__type": "TooltipInstanceListElement"
+       }
+      ],
+      "__type": "TooltipInstanceList"
+     }
+    },
+    "__type": "TooltipInstanceItem"
+   },
+   "mDescription": "GeneratedTip_Item_1028_Description",
+   "mDynamicTooltip": "GeneratedTip_Item_1028_TooltipInventory",
+   "mShopTooltip": "GeneratedTip_Item_1028_TooltipShop",
+   "inventoryIcon": "assets/items/icons2d/1028_base_t1_rubycrystal.dds",
+   "InventoryIconSmall": "ASSETS/Items/Icons2D/AutoAtlas/SmallIcons/1028_Base_T1_RubyCrystal.png",
+   "__type": "ItemDataClient"
+  },
+  "__type": "ItemData"
+ },
+ "Items/1058": {
+  "mDisplayName": "Item_1058_Name",
+  "itemID": 1058,
+  "maxStack": 1,
+  "mItemGroups": [
+   "Items/ItemGroups/Default"
+  ],
+  "price": 1200,
+  "mCanBeSold": true,
+  "mFlatMagicDamageMod": 65,
+  "mCategories": [
+   "SpellDamage"
+  ],
+  "mItemDataAvailability": {
+   "mInStore": true,
+   "__type": "ItemDataAvailability"
+  },
+  "mItemAttributes": [
+   16
+  ],
+  "mItemDataClient": {
+   "mTooltipData": {
+    "mObjectName": "1058",
+    "mFormat": "{32559c50}",
+    "mLocKeys": {
+     "keyName": "Item_1058_Name",
+     "keyColloquialism": "Item_1058_Colloquialism"
+    },
+    "mLists": {
+     "Stats": {
+      "Elements": [
+       {
+        "type": "AbilityPower",
+        "__type": "TooltipInstanceListElement"
+       }
+      ],
+      "__type": "TooltipInstanceList"
+     }
+    },
+    "__type": "TooltipInstanceItem"
+   },
+   "mDescription": "GeneratedTip_Item_1058_Description",
+   "mDynamicTooltip": "GeneratedTip_Item_1058_TooltipInventory",
+   "mShopTooltip": "GeneratedTip_Item_1058_TooltipShop",
+   "inventoryIcon": "assets/items/icons2d/1058_mage_t1_largerod.dds",
+   "InventoryIconSmall": "ASSETS/Items/Icons2D/AutoAtlas/SmallIcons/1058_Mage_T1_LargeRod.png",
+   "__type": "ItemDataClient"
+  },
+  "__type": "ItemData"
+ },
+ "Items/3142": {
+  "spellName": "YoumusBlade",
+  "mDisplayName": "Item_3142_Name",
+  "itemID": 3142,
+  "maxStack": 1,
+  "mItemGroups": [
+   "Items/ItemGroups/Default",
+   "{9833c2cb}"
+  ],
+  "mItemAdviceAttributes": [
+   "{0fe5f3f2}",
+   "{705ee247}"
+  ],
+  "price": 675,
+  "clickable": true,
+  "mItemCalloutSpectator": true,
+  "mCanBeSold": true,
+  "epicness": 5,
+  "recipeItemLinks": [
+   "Items/3134",
+   "Items/6690",
+   "Items/1036"
+  ],
+  "mDataValues": [
+   {
+    "mName": "LethalityAmount",
+    "mValue": 18,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "CombatTimer",
+    "mValue": 3,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "Cooldown",
+    "mValue": 45,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "MeleeItemCalcValueB",
+    "mValue": 20,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "RangedItemCalcValueB",
+    "mValue": 15,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "DurationNDV",
+    "mValue": 6,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "Cooldown",
+    "mValue": 45,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "OOCMSndv",
+    "mValue": 20,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "BaseOOCMS",
+    "mValue": 20,
+    "__type": "ItemDataValue"
+   }
+  ],
+  "DataValuesModeOverride": {
+   "ARAM": {
+    "DataValues": [
+     {
+      "mName": "MeleeItemCalcValueB",
+      "mValue": 45,
+      "__type": "ItemDataValue"
+     },
+     {
+      "mName": "RangedItemCalcValueB",
+      "mValue": 30,
+      "__type": "ItemDataValue"
+     },
+     {
+      "mName": "BaseOOCMS",
+      "mValue": 30,
+      "__type": "ItemDataValue"
+     }
+    ],
+    "__type": "ItemDataValues"
+   },
+   "Kiwi": {
+    "DataValues": [
+     {
+      "mName": "MeleeItemCalcValueB",
+      "mValue": 45,
+      "__type": "ItemDataValue"
+     },
+     {
+      "mName": "RangedItemCalcValueB",
+      "mValue": 30,
+      "__type": "ItemDataValue"
+     },
+     {
+      "mName": "BaseOOCMS",
+      "mValue": 30,
+      "__type": "ItemDataValue"
+     }
+    ],
+    "__type": "ItemDataValues"
+   }
+  },
+  "mItemCalculations": {
+   "{792cf56b}": {
+    "mFormulaParts": [
+     {
+      "mNumber": 1,
+      "__type": "NumberCalculationPart"
+     }
+    ],
+    "__type": "GameCalculation"
+   },
+   "{06387172}": {
+    "mFormulaParts": [
+     {
+      "mNumber": 2,
+      "__type": "NumberCalculationPart"
+     }
+    ],
+    "__type": "GameCalculation"
+   },
+   "ChampRange": {
+    "mSimpleTooltipCalculationDisplay": 5,
+    "mExpandedTooltipCalculationDisplay": 5,
+    "mDefaultGameCalculation": "{792cf56b}",
+    "mConditionalGameCalculation": "{06387172}",
+    "mConditionalCalculationRequirements": {
+     "__type": "IsRangedCastRequirement"
+    },
+    "__type": "GameCalculationConditional"
+   },
+   "Duration": {
+    "mFormulaParts": [
+     {
+      "mNumber": 6,
+      "__type": "NumberCalculationPart"
+     }
+    ],
+    "mRangedMultiplier": {
+     "mNumber": 0.6669999957084656,
+     "__type": "NumberCalculationPart"
+    },
+    "__type": "{e9a3c91d}"
+   },
+   "OOCMS": {
+    "mFormulaParts": [
+     {
+      "mDataValue": "{74ac7847}",
+      "__type": "NamedDataValueCalculationPart"
+     }
+    ],
+    "mRangedMultiplier": {
+     "mNumber": 0.5,
+     "__type": "NumberCalculationPart"
+    },
+    "__type": "{e9a3c91d}"
+   }
+  },
+  "mPercentMovementSpeedMod": 0.03999999910593033,
+  "mFlatPhysicalDamageMod": 55,
+  "PhysicalLethality": 18,
+  "mCategories": [
+   "Damage",
+   "Active",
+   "NonbootsMovement",
+   "ArmorPenetration"
+  ],
+  "mItemDataAvailability": {
+   "mInStore": true,
+   "__type": "ItemDataAvailability"
+  },
+  "mItemAttributes": [
+   4
+  ],
+  "mItemDataClient": {
+   "mTooltipData": {
+    "mObjectName": "3142",
+    "mFormat": "{32559c50}",
+    "mLocKeys": {
+     "keyName": "Item_3142_Name",
+     "keyBrief": "Item_3142_Brief",
+     "keyActive": "Item_3142_Active",
+     "keyTooltip": "Item_3142_Tooltip",
+     "keyActiveExternal": "Item_3142_ActiveExternal",
+     "keyColloquialism": "Item_3142_Colloquialism",
+     "keyKeywordDefinitions": "Item_3142_KeywordDefinitions",
+     "keyTooltipExternal": "Item_3142_TooltipExternal"
+    },
+    "mLists": {
+     "Stats": {
+      "Elements": [
+       {
+        "type": "AttackDamage",
+        "__type": "TooltipInstanceListElement"
+       },
+       {
+        "type": "Lethality",
+        "__type": "TooltipInstanceListElement"
+       },
+       {
+        "type": "MoveSpeedPercent",
+        "__type": "TooltipInstanceListElement"
+       }
+      ],
+      "__type": "TooltipInstanceList"
+     }
+    },
+    "__type": "TooltipInstanceItem"
+   },
+   "mDescription": "GeneratedTip_Item_3142_Description",
+   "mDynamicTooltip": "GeneratedTip_Item_3142_TooltipInventory",
+   "mShopTooltip": "GeneratedTip_Item_3142_TooltipShop",
+   "inventoryIcon": "assets/items/icons2d/3142_assassin_t3_youmuusghostblade.dds",
+   "InventoryIconSmall": "ASSETS/Items/Icons2D/AutoAtlas/SmallIcons/3142_Assassin_T3_YoumuusGhostblade.png",
+   "InventoryIconLarge": "ASSETS/Items/Icons2D/AutoAtlas/LargeIcons/3142_Assassin_T3_YoumuusGhostblade.png",
+   "epicness": 5,
+   "__type": "ItemDataClient"
+  },
+  "mVFXResourceResolver": {
+   "resourceMap": {
+    "{c36daf22}": "Items/3142/Particles/3142_trail_Max",
+    "{cd5a3728}": "Items/3142/Particles/3142_trail_min",
+    "{f0323311}": "Items/3142/Particles/3142_flower_trail",
+    "Activate": "Items/3142/Particles/3142_Activate",
+    "{a3a0edcc}": "Items/3142/Particles/3142_SpeedTrail",
+    "{729891d5}": "Items/3142/Particles/3142_Activate_Child"
+   },
+   "__type": "ResourceResolver"
+  },
+  "__type": "ItemData"
+ },
+ "Items/1038": {
+  "mDisplayName": "Item_1038_Name",
+  "itemID": 1038,
+  "maxStack": 1,
+  "mItemGroups": [
+   "Items/ItemGroups/Default"
+  ],
+  "price": 1300,
+  "mCanBeSold": true,
+  "mFlatPhysicalDamageMod": 40,
+  "mCategories": [
+   "Damage"
+  ],
+  "mItemDataAvailability": {
+   "mInStore": true,
+   "__type": "ItemDataAvailability"
+  },
+  "mItemAttributes": [
+   1,
+   2,
+   4
+  ],
+  "mItemDataClient": {
+   "mTooltipData": {
+    "mObjectName": "1038",
+    "mFormat": "{32559c50}",
+    "mLocKeys": {
+     "keyName": "Item_1038_Name",
+     "keyColloquialism": "Item_1038_Colloquialism"
+    },
+    "mLists": {
+     "Stats": {
+      "Elements": [
+       {
+        "type": "AttackDamage",
+        "__type": "TooltipInstanceListElement"
+       }
+      ],
+      "__type": "TooltipInstanceList"
+     }
+    },
+    "__type": "TooltipInstanceItem"
+   },
+   "mDescription": "GeneratedTip_Item_1038_Description",
+   "mDynamicTooltip": "GeneratedTip_Item_1038_TooltipInventory",
+   "mShopTooltip": "GeneratedTip_Item_1038_TooltipShop",
+   "inventoryIcon": "assets/items/icons2d/1038_marksman_t1_bfsword.dds",
+   "InventoryIconSmall": "ASSETS/Items/Icons2D/AutoAtlas/SmallIcons/1038_Marksman_T1_BFSword.png",
+   "__type": "ItemDataClient"
+  },
+  "__type": "ItemData"
+ },
+ "Items/1037": {
+  "mDisplayName": "Item_1037_Name",
+  "itemID": 1037,
+  "maxStack": 1,
+  "mItemGroups": [
+   "Items/ItemGroups/Default"
+  ],
+  "price": 875,
+  "mCanBeSold": true,
+  "mFlatPhysicalDamageMod": 25,
+  "mCategories": [
+   "Damage"
+  ],
+  "mItemDataAvailability": {
+   "mInStore": true,
+   "__type": "ItemDataAvailability"
+  },
+  "mItemAttributes": [
+   2,
+   1,
+   4
+  ],
+  "mItemDataClient": {
+   "mTooltipData": {
+    "mObjectName": "1037",
+    "mFormat": "{32559c50}",
+    "mLocKeys": {
+     "keyName": "Item_1037_Name",
+     "keyColloquialism": "Item_1037_Colloquialism"
+    },
+    "mLists": {
+     "Stats": {
+      "Elements": [
+       {
+        "type": "AttackDamage",
+        "__type": "TooltipInstanceListElement"
+       }
+      ],
+      "__type": "TooltipInstanceList"
+     }
+    },
+    "__type": "TooltipInstanceItem"
+   },
+   "mDescription": "GeneratedTip_Item_1037_Description",
+   "mDynamicTooltip": "GeneratedTip_Item_1037_TooltipInventory",
+   "mShopTooltip": "GeneratedTip_Item_1037_TooltipShop",
+   "inventoryIcon": "assets/items/icons2d/1037_class_t1_pickaxe.dds",
+   "InventoryIconSmall": "ASSETS/Items/Icons2D/AutoAtlas/SmallIcons/1037_Class_T1_Pickaxe.png",
+   "__type": "ItemDataClient"
+  },
+  "__type": "ItemData"
+ },
+ "Items/1033": {
+  "mDisplayName": "Item_1033_Name",
+  "itemID": 1033,
+  "maxStack": 1,
+  "mItemGroups": [
+   "Items/ItemGroups/Default"
+  ],
+  "price": 400,
+  "mCanBeSold": true,
+  "mFlatSpellBlockMod": 20,
+  "mCategories": [
+   "SpellBlock"
+  ],
+  "mItemDataAvailability": {
+   "mInStore": true,
+   "__type": "ItemDataAvailability"
+  },
+  "mItemAttributes": [
+   8,
+   16,
+   1,
+   2,
+   4,
+   32
+  ],
+  "mItemDataClient": {
+   "mTooltipData": {
+    "mObjectName": "1033",
+    "mFormat": "{32559c50}",
+    "mLocKeys": {
+     "keyName": "Item_1033_Name",
+     "keyColloquialism": "Item_1033_Colloquialism"
+    },
+    "mLists": {
+     "Stats": {
+      "Elements": [
+       {
+        "type": "MagicResist",
+        "__type": "TooltipInstanceListElement"
+       }
+      ],
+      "__type": "TooltipInstanceList"
+     }
+    },
+    "__type": "TooltipInstanceItem"
+   },
+   "mDescription": "GeneratedTip_Item_1033_Description",
+   "mDynamicTooltip": "GeneratedTip_Item_1033_TooltipInventory",
+   "mShopTooltip": "GeneratedTip_Item_1033_TooltipShop",
+   "inventoryIcon": "assets/items/icons2d/1033_base_t1_magicmantle.dds",
+   "InventoryIconSmall": "ASSETS/Items/Icons2D/AutoAtlas/SmallIcons/1033_Base_T1_MagicMantle.png",
+   "InventoryIconLarge": "ASSETS/Items/Icons2D/AutoAtlas/LargeIcons/1033_Base_T1_MagicMantle.png",
+   "__type": "ItemDataClient"
+  },
+  "__type": "ItemData"
+ },
+ "Items/3031": {
+  "mDisplayName": "Item_3031_Name",
+  "mDeathRecapName": "InfinityEdge",
+  "itemID": 3031,
+  "maxStack": 1,
+  "mItemGroups": [
+   "Items/ItemGroups/Default",
+   "{aca3ffce}",
+   "{0321bdeb}"
+  ],
+  "price": 725,
+  "mItemCalloutSpectator": true,
+  "mCanBeSold": true,
+  "epicness": 5,
+  "recipeItemLinks": [
+   "Items/1038",
+   "Items/1037",
+   "Items/1018"
+  ],
+  "mFlatCritChanceMod": 0.25,
+  "mFlatCritDamageMod": 0.30000001192092896,
+  "mFlatPhysicalDamageMod": 75,
+  "mCategories": [
+   "CriticalStrike",
+   "Damage"
+  ],
+  "mItemDataAvailability": {
+   "mInStore": true,
+   "__type": "ItemDataAvailability"
+  },
+  "mItemAttributes": [
+   2
+  ],
+  "ShopOrderPriority": 2,
+  "mItemDataClient": {
+   "mTooltipData": {
+    "mObjectName": "3031",
+    "mFormat": "{32559c50}",
+    "mLocKeys": {
+     "keyName": "Item_3031_Name",
+     "keyBrief": "Item_3031_Brief",
+     "keyColloquialism": "Item_3031_Colloquialism"
+    },
+    "mLists": {
+     "Stats": {
+      "Elements": [
+       {
+        "type": "AttackDamage",
+        "__type": "TooltipInstanceListElement"
+       },
+       {
+        "type": "CritChance",
+        "__type": "TooltipInstanceListElement"
+       },
+       {
+        "type": "CritDamageFlat",
+        "__type": "TooltipInstanceListElement"
+       }
+      ],
+      "__type": "TooltipInstanceList"
+     }
+    },
+    "__type": "TooltipInstanceItem"
+   },
+   "mDescription": "GeneratedTip_Item_3031_Description",
+   "mDynamicTooltip": "GeneratedTip_Item_3031_TooltipInventory",
+   "mShopTooltip": "GeneratedTip_Item_3031_TooltipShop",
+   "inventoryIcon": "assets/items/icons2d/3031_marksman_t3_infinityedge.dds",
+   "InventoryIconSmall": "ASSETS/Items/Icons2D/AutoAtlas/SmallIcons/3031_Marksman_T3_InfinityEdge.png",
+   "InventoryIconLarge": "ASSETS/Items/Icons2D/AutoAtlas/LargeIcons/3031_Marksman_T3_InfinityEdge.png",
+   "epicness": 5,
+   "__type": "ItemDataClient"
+  },
+  "__type": "ItemData"
+ },
+ "Items/1042": {
+  "mDisplayName": "Item_1042_Name",
+  "itemID": 1042,
+  "maxStack": 1,
+  "mItemGroups": [
+   "Items/ItemGroups/Default"
+  ],
+  "price": 250,
+  "mCanBeSold": true,
+  "mPercentAttackSpeedMod": 0.10000000149011612,
+  "mCategories": [
+   "AttackSpeed"
+  ],
+  "mItemDataAvailability": {
+   "mInStore": true,
+   "__type": "ItemDataAvailability"
+  },
+  "mItemAttributes": [
+   2,
+   1,
+   4
+  ],
+  "mItemDataClient": {
+   "mTooltipData": {
+    "mObjectName": "1042",
+    "mFormat": "{32559c50}",
+    "mLocKeys": {
+     "keyName": "Item_1042_Name",
+     "keyColloquialism": "Item_1042_Colloquialism"
+    },
+    "mLists": {
+     "Stats": {
+      "Elements": [
+       {
+        "type": "AttackSpeed",
+        "__type": "TooltipInstanceListElement"
+       }
+      ],
+      "__type": "TooltipInstanceList"
+     }
+    },
+    "__type": "TooltipInstanceItem"
+   },
+   "mDescription": "GeneratedTip_Item_1042_Description",
+   "mDynamicTooltip": "GeneratedTip_Item_1042_TooltipInventory",
+   "mShopTooltip": "GeneratedTip_Item_1042_TooltipShop",
+   "inventoryIcon": "assets/items/icons2d/1042_base_t1_dagger.dds",
+   "InventoryIconSmall": "ASSETS/Items/Icons2D/AutoAtlas/SmallIcons/1042_Base_T1_Dagger.png",
+   "__type": "ItemDataClient"
+  },
+  "__type": "ItemData"
+ },
+ "Items/3089": {
+  "spellName": "",
+  "mDisplayName": "Item_3089_Name",
+  "itemID": 3089,
+  "maxStack": 1,
+  "mItemGroups": [
+   "Items/ItemGroups/Default",
+   "{ac92b6ad}",
+   "Items/ItemGroups/APMultiplier"
+  ],
+  "price": 1100,
+  "mItemCalloutSpectator": true,
+  "mCanBeSold": true,
+  "epicness": 5,
+  "recipeItemLinks": [
+   "Items/1058",
+   "Items/1058"
+  ],
+  "mEffectAmount": [
+   0
+  ],
+  "mDataValues": [
+   {
+    "mName": "APAmp",
+    "mValue": 0.30000001192092896,
+    "__type": "ItemDataValue"
+   }
+  ],
+  "mFlatMagicDamageMod": 130,
+  "mCategories": [
+   "SpellDamage"
+  ],
+  "mItemDataAvailability": {
+   "mInStore": true,
+   "__type": "ItemDataAvailability"
+  },
+  "mItemAttributes": [
+   16
+  ],
+  "mItemDataClient": {
+   "mTooltipData": {
+    "mObjectName": "3089",
+    "mFormat": "{32559c50}",
+    "EnableExtendedTooltip": false,
+    "mLocKeys": {
+     "keyName": "Item_3089_Name",
+     "keyBrief": "Item_3089_Brief",
+     "keyTooltipInventory": "Item_3089_TooltipDynamic",
+     "keyTooltip": "Item_3089_Tooltip",
+     "keyColloquialism": "Item_3089_Colloquialism"
+    },
+    "mLists": {
+     "Stats": {
+      "Elements": [
+       {
+        "type": "AbilityPower",
+        "__type": "TooltipInstanceListElement"
+       }
+      ],
+      "__type": "TooltipInstanceList"
+     }
+    },
+    "__type": "TooltipInstanceItem"
+   },
+   "mDescription": "GeneratedTip_Item_3089_Description",
+   "mDynamicTooltip": "GeneratedTip_Item_3089_TooltipInventory",
+   "mShopTooltip": "GeneratedTip_Item_3089_TooltipShop",
+   "inventoryIcon": "assets/items/icons2d/3089_mage_t3_deathcap.dds",
+   "InventoryIconSmall": "ASSETS/Items/Icons2D/AutoAtlas/SmallIcons/3089_Mage_T3_Deathcap.png",
+   "InventoryIconLarge": "ASSETS/Items/Icons2D/AutoAtlas/LargeIcons/3089_Mage_T3_Deathcap.png",
+   "epicness": 5,
+   "__type": "ItemDataClient"
+  },
+  "__type": "ItemData"
+ },
+ "Items/3020": {
+  "mDisplayName": "Item_3020_Name",
+  "itemID": 3020,
+  "maxStack": 1,
+  "mItemGroups": [
+   "Items/ItemGroups/Default",
+   "Items/ItemGroups/Boots",
+   "Items/ItemGroups/BootsWithoutActives"
+  ],
+  "mItemAdviceAttributes": [
+   "{8fd6c485}"
+  ],
+  "price": 800,
+  "mCanBeSold": true,
+  "epicness": 4,
+  "recipeItemLinks": [
+   "Items/1001"
+  ],
+  "mDataValues": [
+   {
+    "mName": "FeatsMPen",
+    "mValue": 2,
+    "__type": "ItemDataValue"
+   }
+  ],
+  "mFlatMovementSpeedMod": 45,
+  "mFlatMagicPenetrationMod": 12,
+  "mCategories": [
+   "Boots",
+   "MagicPenetration"
+  ],
+  "mItemDataAvailability": {
+   "mInStore": true,
+   "__type": "ItemDataAvailability"
+  },
+  "mItemAttributes": [
+   16
+  ],
+  "mItemDataClient": {
+   "mTooltipData": {
+    "mObjectName": "3020",
+    "mFormat": "{32559c50}",
+    "mLocKeys": {
+     "keyName": "Item_3020_Name",
+     "keyBrief": "Item_3020_Brief",
+     "keyColloquialism": "Item_3020_Colloquialism"
+    },
+    "mLists": {
+     "Stats": {
+      "Elements": [
+       {
+        "type": "MagicPen",
+        "__type": "TooltipInstanceListElement"
+       },
+       {
+        "type": "MoveSpeed",
+        "__type": "TooltipInstanceListElement"
+       }
+      ],
+      "__type": "TooltipInstanceList"
+     }
+    },
+    "__type": "TooltipInstanceItem"
+   },
+   "mDescription": "GeneratedTip_Item_3020_Description",
+   "mDynamicTooltip": "GeneratedTip_Item_3020_TooltipInventory",
+   "mShopTooltip": "GeneratedTip_Item_3020_TooltipShop",
+   "inventoryIcon": "assets/items/icons2d/3020_class_t2_sorcerersshoes.dds",
+   "InventoryIconSmall": "ASSETS/Items/Icons2D/AutoAtlas/SmallIcons/3020_Class_T2_SorcerersShoes.png",
+   "InventoryIconLarge": "ASSETS/Items/Icons2D/AutoAtlas/LargeIcons/3020_Class_T2_SorcerersShoes.png",
+   "epicness": 4,
+   "__type": "ItemDataClient"
+  },
+  "__type": "ItemData"
+ },
+ "Items/3135": {
+  "mDisplayName": "Item_3135_Name",
+  "itemID": 3135,
+  "maxStack": 1,
+  "mItemGroups": [
+   "Items/ItemGroups/Default",
+   "Items/ItemGroups/VoidPen"
+  ],
+  "mItemAdviceAttributes": [
+   "{6b46d6ab}"
+  ],
+  "price": 1050,
+  "mItemCalloutSpectator": true,
+  "mCanBeSold": true,
+  "epicness": 5,
+  "recipeItemLinks": [
+   "Items/4630",
+   "Items/1026"
+  ],
+  "mEffectAmount": [
+   0
+  ],
+  "mPercentMagicPenetrationMod": 0.4000000059604645,
+  "mFlatMagicDamageMod": 95,
+  "mCategories": [
+   "MagicPenetration",
+   "SpellDamage"
+  ],
+  "mItemDataAvailability": {
+   "mInStore": true,
+   "__type": "ItemDataAvailability"
+  },
+  "mItemAttributes": [
+   16
+  ],
+  "mItemDataClient": {
+   "mTooltipData": {
+    "mObjectName": "3135",
+    "mFormat": "{32559c50}",
+    "mLocKeys": {
+     "keyName": "Item_3135_Name",
+     "keyBrief": "Item_3135_Brief",
+     "keyColloquialism": "Item_3135_Colloquialism",
+     "keySecondaryBrief": "Item_Unique_Blight"
+    },
+    "mLists": {
+     "Stats": {
+      "Elements": [
+       {
+        "type": "AbilityPower",
+        "__type": "TooltipInstanceListElement"
+       },
+       {
+        "type": "MagicPenPercent",
+        "__type": "TooltipInstanceListElement"
+       }
+      ],
+      "__type": "TooltipInstanceList"
+     }
+    },
+    "__type": "TooltipInstanceItem"
+   },
+   "mDescription": "GeneratedTip_Item_3135_Description",
+   "mDynamicTooltip": "GeneratedTip_Item_3135_TooltipInventory",
+   "mShopTooltip": "GeneratedTip_Item_3135_TooltipShop",
+   "inventoryIcon": "assets/items/icons2d/3135_mage_t3_voidstaff.dds",
+   "InventoryIconSmall": "ASSETS/Items/Icons2D/AutoAtlas/SmallIcons/3135_Mage_T3_VoidStaff.png",
+   "InventoryIconLarge": "ASSETS/Items/Icons2D/AutoAtlas/LargeIcons/3135_Mage_T3_VoidStaff.png",
+   "epicness": 5,
+   "__type": "ItemDataClient"
+  },
+  "__type": "ItemData"
+ },
+ "Items/6694": {
+  "mDisplayName": "Item_6694_Name",
+  "itemID": 6694,
+  "maxStack": 1,
+  "mItemGroups": [
+   "Items/ItemGroups/Default",
+   "Items/ItemGroups/LastWhisper"
+  ],
+  "mItemAdviceAttributes": [
+   "{72256343}",
+   "{39b1adc9}",
+   "{3868804c}"
+  ],
+  "price": 500,
+  "mItemCalloutSpectator": true,
+  "mCanBeSold": true,
+  "epicness": 5,
+  "recipeItemLinks": [
+   "Items/3133",
+   "Items/3035"
+  ],
+  "mDataValues": [
+   {
+    "mName": "SlowAmount",
+    "mValue": 0.30000001192092896,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "SlowDuration",
+    "mValue": 1,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "LethalityAmount",
+    "mValue": 15,
+    "__type": "ItemDataValue"
+   },
+   {
+    "mName": "SlowThreshold",
+    "mValue": 0.5,
+    "__type": "ItemDataValue"
+   }
+  ],
+  "mItemCalculations": {
+   "PenCalc": {
+    "mFormulaParts": [
+     {
+      "__type": "NumberCalculationPart"
+     },
+     {
+      "mStat": 29,
+      "__type": "StatByCoefficientCalculationPart"
+     }
+    ],
+    "mDisplayAsPercent": true,
+    "__type": "GameCalculation"
+   }
+  },
+  "mAbilityHasteMod": 15,
+  "mPercentArmorPenetrationMod": 0.3499999940395355,
+  "mFlatPhysicalDamageMod": 45,
+  "mCategories": [
+   "Damage",
+   "CooldownReduction",
+   "ArmorPenetration",
+   "AbilityHaste"
+  ],
+  "mItemDataAvailability": {
+   "mInStore": true,
+   "__type": "ItemDataAvailability"
+  },
+  "mItemAttributes": [
+   4
+  ],
+  "mItemDataClient": {
+   "mTooltipData": {
+    "mObjectName": "6694",
+    "mFormat": "{32559c50}",
+    "mLocKeys": {
+     "keyName": "Item_6694_Name",
+     "keyBrief": "Item_6694_Brief",
+     "keyTooltip": "Item_6694_Tooltip",
+     "keyColloquialism": "Item_6694_Colloquialism",
+     "keySecondaryBrief": "Item_Unique_Fatality"
+    },
+    "mLists": {
+     "Stats": {
+      "Elements": [
+       {
+        "type": "AttackDamage",
+        "__type": "TooltipInstanceListElement"
+       },
+       {
+        "type": "ArmorPenPercent",
+        "__type": "TooltipInstanceListElement"
+       },
+       {
+        "type": "AbilityHaste",
+        "__type": "TooltipInstanceListElement"
+       }
+      ],
+      "__type": "TooltipInstanceList"
+     }
+    },
+    "__type": "TooltipInstanceItem"
+   },
+   "mDescription": "GeneratedTip_Item_6694_Description",
+   "mDynamicTooltip": "GeneratedTip_Item_6694_TooltipInventory",
+   "mShopTooltip": "GeneratedTip_Item_6694_TooltipShop",
+   "inventoryIcon": "assets/items/icons2d/6694_assasin_t3_seryldasgrudge.dds",
+   "InventoryIconSmall": "ASSETS/Items/Icons2D/AutoAtlas/SmallIcons/6694_Assasin_T3_SeryldasGrudge.png",
+   "InventoryIconLarge": "ASSETS/Items/Icons2D/AutoAtlas/LargeIcons/6694_Assasin_T3_SeryldasGrudge.png",
+   "epicness": 6,
+   "__type": "ItemDataClient"
+  },
+  "__type": "ItemData"
+ }
+}

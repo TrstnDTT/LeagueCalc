@@ -1,0 +1,2432 @@
+{
+ "1001": {
+  "name": "Boots",
+  "id": 1001,
+  "tier": 1,
+  "rank": [
+   "BOOTS"
+  ],
+  "buildsFrom": [],
+  "buildsInto": [
+   3117,
+   3158,
+   3047,
+   3111,
+   3006,
+   3005,
+   3009,
+   3010,
+   3020
+  ],
+  "specialRecipe": 0,
+  "noEffects": true,
+  "removed": false,
+  "requiredChampion": "",
+  "requiredAlly": "",
+  "icon": "https://raw.communitydragon.org/16.3/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/1001_class_t1_bootsofspeed.png",
+  "simpleDescription": "Slightly increases Move Speed",
+  "nicknames": [],
+  "passives": [],
+  "active": [],
+  "stats": {
+   "abilityPower": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "armor": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "armorPenetration": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "attackDamage": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "attackSpeed": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "cooldownReduction": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "criticalStrikeChance": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "goldPer10": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "healAndShieldPower": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "health": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "healthRegen": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "lethality": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "lifesteal": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "magicPenetration": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "magicResistance": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "mana": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "manaRegen": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "movespeed": {
+    "flat": 25,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "abilityHaste": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "omnivamp": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "tenacity": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "criticalStrikeDamage": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   }
+  },
+  "shop": {
+   "prices": {
+    "total": 300,
+    "combined": 0,
+    "sell": 120
+   },
+   "purchasable": true,
+   "tags": []
+  },
+  "iconOverlay": false
+ },
+ "3031": {
+  "name": "Infinity Edge",
+  "id": 3031,
+  "tier": 2,
+  "rank": [
+   "LEGENDARY"
+  ],
+  "buildsFrom": [
+   1038,
+   1037,
+   1018
+  ],
+  "buildsInto": [],
+  "specialRecipe": 0,
+  "noEffects": true,
+  "removed": false,
+  "requiredChampion": "",
+  "requiredAlly": "",
+  "icon": "https://raw.communitydragon.org/16.3/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3031_marksman_t3_infinityedge.png",
+  "simpleDescription": "Massively enhances critical strikes",
+  "nicknames": [
+   "ie"
+  ],
+  "passives": [],
+  "active": [],
+  "stats": {
+   "abilityPower": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "armor": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "armorPenetration": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "attackDamage": {
+    "flat": 75,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "attackSpeed": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "cooldownReduction": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "criticalStrikeChance": {
+    "flat": 0,
+    "percent": 25,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "goldPer10": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "healAndShieldPower": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "health": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "healthRegen": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "lethality": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "lifesteal": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "magicPenetration": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "magicResistance": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "mana": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "manaRegen": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "movespeed": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "abilityHaste": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "omnivamp": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "tenacity": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "criticalStrikeDamage": {
+    "flat": 0,
+    "percent": 30,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   }
+  },
+  "shop": {
+   "prices": {
+    "total": 3500,
+    "combined": 0,
+    "sell": 1400
+   },
+   "purchasable": true,
+   "tags": [
+    "MARKSMAN"
+   ]
+  },
+  "iconOverlay": false
+ },
+ "3071": {
+  "name": "Black Cleaver",
+  "id": 3071,
+  "tier": 3,
+  "rank": [
+   "LEGENDARY"
+  ],
+  "buildsFrom": [
+   3044,
+   3067,
+   1037
+  ],
+  "buildsInto": [],
+  "specialRecipe": 0,
+  "noEffects": false,
+  "removed": false,
+  "requiredChampion": "",
+  "requiredAlly": "",
+  "icon": "https://raw.communitydragon.org/16.3/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3071_fighter_t3_blackcleaver.png",
+  "simpleDescription": "Dealing physical damage to enemy champions reduces their Armor",
+  "nicknames": [
+   "bc"
+  ],
+  "passives": [
+   {
+    "unique": true,
+    "mythic": false,
+    "name": "Carve",
+    "effects": "Dealing {{as|physical damage}} to an enemy champion applies a stack of ''Carve'' for 6 seconds, stacking up to 5 times. Each stack inflicts {{as|6% armor reduction}}, up to {{as|30%|armor}} at 5 stacks.",
+    "range": null,
+    "cooldown": null,
+    "stats": {
+     "abilityPower": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "armor": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "armorPenetration": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "attackDamage": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "attackSpeed": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "cooldownReduction": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "criticalStrikeChance": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "goldPer10": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "healAndShieldPower": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "health": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "healthRegen": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "lethality": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "lifesteal": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "magicPenetration": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "magicResistance": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "mana": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "manaRegen": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "movespeed": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "abilityHaste": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "omnivamp": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "tenacity": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "criticalStrikeDamage": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     }
+    }
+   },
+   {
+    "unique": true,
+    "mythic": false,
+    "name": "Fervor",
+    "effects": "Dealing {{as|physical damage}} grants you {{as|20 '''bonus''' movement speed}} for 2 seconds.",
+    "range": null,
+    "cooldown": null,
+    "stats": {
+     "abilityPower": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "armor": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "armorPenetration": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "attackDamage": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "attackSpeed": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "cooldownReduction": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "criticalStrikeChance": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "goldPer10": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "healAndShieldPower": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "health": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "healthRegen": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "lethality": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "lifesteal": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "magicPenetration": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "magicResistance": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "mana": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "manaRegen": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "movespeed": {
+      "flat": 20,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "abilityHaste": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "omnivamp": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "tenacity": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "criticalStrikeDamage": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     }
+    }
+   }
+  ],
+  "active": [],
+  "stats": {
+   "abilityPower": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "armor": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "armorPenetration": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "attackDamage": {
+    "flat": 40,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "attackSpeed": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "cooldownReduction": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "criticalStrikeChance": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "goldPer10": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "healAndShieldPower": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "health": {
+    "flat": 400,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "healthRegen": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "lethality": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "lifesteal": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "magicPenetration": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "magicResistance": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "mana": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "manaRegen": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "movespeed": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "abilityHaste": {
+    "flat": 20,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "omnivamp": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "tenacity": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "criticalStrikeDamage": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   }
+  },
+  "shop": {
+   "prices": {
+    "total": 3000,
+    "combined": 0,
+    "sell": 1200
+   },
+   "purchasable": true,
+   "tags": [
+    "FIGHTER",
+    "ONHIT_EFFECTS",
+    "ARMOR_PEN",
+    "MOVEMENT"
+   ]
+  },
+  "iconOverlay": false
+ },
+ "3089": {
+  "name": "Rabadon's Deathcap",
+  "id": 3089,
+  "tier": 2,
+  "rank": [
+   "LEGENDARY"
+  ],
+  "buildsFrom": [
+   1058,
+   1058
+  ],
+  "buildsInto": [],
+  "specialRecipe": 0,
+  "noEffects": false,
+  "removed": false,
+  "requiredChampion": "",
+  "requiredAlly": "",
+  "icon": "https://raw.communitydragon.org/16.3/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3089_mage_t3_deathcap.png",
+  "simpleDescription": "Massively increases Ability Power",
+  "nicknames": [
+   "banksys",
+   "dc",
+   "dcap",
+   "hat",
+   "witchcap",
+   "wooglets"
+  ],
+  "passives": [
+   {
+    "unique": true,
+    "mythic": false,
+    "name": "Magical Opus",
+    "effects": "Increase your {{as|ability power}} by 30%.",
+    "range": null,
+    "cooldown": null,
+    "stats": {
+     "abilityPower": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "armor": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "armorPenetration": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "attackDamage": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "attackSpeed": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "cooldownReduction": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "criticalStrikeChance": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "goldPer10": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "healAndShieldPower": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "health": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "healthRegen": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "lethality": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "lifesteal": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "magicPenetration": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "magicResistance": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "mana": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "manaRegen": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "movespeed": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "abilityHaste": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "omnivamp": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "tenacity": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "criticalStrikeDamage": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     }
+    }
+   }
+  ],
+  "active": [],
+  "stats": {
+   "abilityPower": {
+    "flat": 130,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "armor": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "armorPenetration": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "attackDamage": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "attackSpeed": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "cooldownReduction": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "criticalStrikeChance": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "goldPer10": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "healAndShieldPower": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "health": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "healthRegen": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "lethality": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "lifesteal": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "magicPenetration": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "magicResistance": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "mana": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "manaRegen": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "movespeed": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "abilityHaste": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "omnivamp": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "tenacity": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "criticalStrikeDamage": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   }
+  },
+  "shop": {
+   "prices": {
+    "total": 3500,
+    "combined": 0,
+    "sell": 1400
+   },
+   "purchasable": true,
+   "tags": [
+    "MAGE"
+   ]
+  },
+  "iconOverlay": false
+ },
+ "3153": {
+  "name": "Blade of the Ruined King",
+  "id": 3153,
+  "tier": 3,
+  "rank": [
+   "LEGENDARY"
+  ],
+  "buildsFrom": [
+   1053,
+   1043,
+   1037
+  ],
+  "buildsInto": [],
+  "specialRecipe": 0,
+  "noEffects": false,
+  "removed": false,
+  "requiredChampion": "",
+  "requiredAlly": "",
+  "icon": "https://raw.communitydragon.org/16.3/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/3153_fighter_t3_bladeoftheruinedking.png",
+  "simpleDescription": "Deals damage based on target's Health, can steal Move Speed",
+  "nicknames": [
+   "brk",
+   "bork",
+   "botrk",
+   "mist"
+  ],
+  "passives": [
+   {
+    "unique": true,
+    "mythic": false,
+    "name": "Mist's Edge",
+    "effects": "Basic attacks deal {{as|'''bonus''' physical damage}} [[on-hit]] equal to {{as|{{rd|9%|6%}} of the target's '''current''' health}}, with a '''maximum''' of 100 against {{tip|minions}} and {{tip|monsters}}.",
+    "range": null,
+    "cooldown": null,
+    "stats": {
+     "abilityPower": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "armor": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "armorPenetration": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "attackDamage": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "attackSpeed": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "cooldownReduction": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "criticalStrikeChance": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "goldPer10": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "healAndShieldPower": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "health": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "healthRegen": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "lethality": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "lifesteal": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "magicPenetration": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "magicResistance": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "mana": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "manaRegen": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "movespeed": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "abilityHaste": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "omnivamp": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "tenacity": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "criticalStrikeDamage": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     }
+    }
+   },
+   {
+    "unique": true,
+    "mythic": false,
+    "name": "Clawing Shadows",
+    "effects": "Basic attacks on-hit against enemy champions apply a stack for 6 seconds, stacking up to 3 times. The third stack consumes them all to {{tip|slow}} the target by 30% for 1 second.",
+    "range": null,
+    "cooldown": "15",
+    "stats": {
+     "abilityPower": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "armor": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "armorPenetration": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "attackDamage": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "attackSpeed": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "cooldownReduction": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "criticalStrikeChance": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "goldPer10": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "healAndShieldPower": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "health": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "healthRegen": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "lethality": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "lifesteal": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "magicPenetration": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "magicResistance": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "mana": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "manaRegen": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "movespeed": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "abilityHaste": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "omnivamp": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "tenacity": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "criticalStrikeDamage": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     }
+    }
+   }
+  ],
+  "active": [],
+  "stats": {
+   "abilityPower": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "armor": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "armorPenetration": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "attackDamage": {
+    "flat": 40,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "attackSpeed": {
+    "flat": 25,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "cooldownReduction": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "criticalStrikeChance": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "goldPer10": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "healAndShieldPower": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "health": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "healthRegen": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "lethality": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "lifesteal": {
+    "flat": 0,
+    "percent": 10,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "magicPenetration": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "magicResistance": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "mana": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "manaRegen": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "movespeed": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "abilityHaste": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "omnivamp": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "tenacity": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "criticalStrikeDamage": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   }
+  },
+  "shop": {
+   "prices": {
+    "total": 3200,
+    "combined": 0,
+    "sell": 1280
+   },
+   "purchasable": true,
+   "tags": [
+    "FIGHTER",
+    "MARKSMAN",
+    "ONHIT_EFFECTS"
+   ]
+  },
+  "iconOverlay": false
+ },
+ "6672": {
+  "name": "Kraken Slayer",
+  "id": 6672,
+  "tier": 3,
+  "rank": [
+   "LEGENDARY"
+  ],
+  "buildsFrom": [
+   6690,
+   3051,
+   1043
+  ],
+  "buildsInto": [],
+  "specialRecipe": 0,
+  "noEffects": false,
+  "removed": false,
+  "requiredChampion": "",
+  "requiredAlly": "",
+  "icon": "https://raw.communitydragon.org/16.3/plugins/rcp-be-lol-game-data/global/default/assets/items/icons2d/6672_marksman_t4_behemothslayer.png",
+  "simpleDescription": null,
+  "nicknames": [
+   "Kraken Slayer"
+  ],
+  "passives": [
+   {
+    "unique": true,
+    "mythic": false,
+    "name": "Bring It Down",
+    "effects": "Basic attacks [[on-hit]] grant a stack for 3 seconds, up to 2 stacks. At 2 stacks, the next basic attack consumes all stacks to deal {{as|{{rd|150 + (200-150)/10*(x-1) for 13|150*0.8 + (200*0.8-150*0.8)/10*(x-1) for 13|levels=1;9 to 20|pp=true}} '''bonus''' physical damage|physical damage}} on-hit, increased by {{pp|0 to 75 by 5|0 to 100|key=%|color=health|type=target's '''missing''' health|key1=%}}, for up to {{as|{{rd|150*1.75 + (200*1.75-150*1.75)/10*(x-1) for 13|150*0.8*1.75 + (200*0.8*1.75-150*0.8*1.75)/10*(x-1) for 13|levels=1;9 to 20|pp=true}} '''bonus''' physical damage|physical damage}}.",
+    "range": null,
+    "cooldown": null,
+    "stats": {
+     "abilityPower": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "armor": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "armorPenetration": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "attackDamage": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "attackSpeed": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "cooldownReduction": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "criticalStrikeChance": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "goldPer10": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "healAndShieldPower": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "health": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "healthRegen": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "lethality": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "lifesteal": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "magicPenetration": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "magicResistance": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "mana": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "manaRegen": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "movespeed": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "abilityHaste": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "omnivamp": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "tenacity": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     },
+     "criticalStrikeDamage": {
+      "flat": 0,
+      "percent": 0,
+      "perLevel": 0,
+      "percentPerLevel": 0,
+      "percentBase": 0,
+      "percentBonus": 0
+     }
+    }
+   }
+  ],
+  "active": [],
+  "stats": {
+   "abilityPower": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "armor": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "armorPenetration": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "attackDamage": {
+    "flat": 45,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "attackSpeed": {
+    "flat": 40,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "cooldownReduction": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "criticalStrikeChance": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "goldPer10": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "healAndShieldPower": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "health": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "healthRegen": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "lethality": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "lifesteal": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "magicPenetration": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "magicResistance": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "mana": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "manaRegen": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "movespeed": {
+    "flat": 0,
+    "percent": 4,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "abilityHaste": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "omnivamp": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "tenacity": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   },
+   "criticalStrikeDamage": {
+    "flat": 0,
+    "percent": 0,
+    "perLevel": 0,
+    "percentPerLevel": 0,
+    "percentBase": 0,
+    "percentBonus": 0
+   }
+  },
+  "shop": {
+   "prices": {
+    "total": 3000,
+    "combined": 0,
+    "sell": 1200
+   },
+   "purchasable": true,
+   "tags": [
+    "MARKSMAN"
+   ]
+  },
+  "iconOverlay": false
+ }
+}

@@ -1,0 +1,69 @@
+import type { ChampionStats } from '../stats.ts';
+import type { Ability, AbilityKey, Champion, DamageType, Item } from '../types.ts';
+
+export type Ranks = Record<'Q' | 'W' | 'E' | 'R', number>;
+
+/** One damage instance on the target. */
+export interface Hit {
+  /** Index of the combo step that caused it. */
+  step: number;
+  /** 'auto', an ability key ('Q'), or 'item:<id>'. */
+  source: string;
+  type: DamageType;
+  /** Before mitigation. */
+  raw: number;
+  /** After mitigation. */
+  dealt: number;
+}
+
+/** Mutable combo state. Durations are ignored: the whole combo is assumed to land within every buff/debuff window. */
+export interface ComboState {
+  targetHp: number;
+  /** % armor / MR reductions by source; re-applying from the same source refreshes instead of stacking. */
+  armorReductions: Map<string, number>;
+  mrReductions: Map<string, number>;
+  /** Handler-owned counters and flags, keyed by the handler (e.g. 'lux:illuminated'). */
+  flags: Map<string, number>;
+}
+
+export interface HookContext {
+  champion: Champion;
+  level: number;
+  ranks: Ranks;
+  stats: ChampionStats;
+  state: ComboState;
+  /** Set for item hooks. */
+  item?: Item;
+  /** Deal a damage instance now. Not available inside onDamage (to avoid loops). */
+  deal(source: string, type: DamageType, raw: number): void;
+}
+
+/** Event hooks shared by champion and item handlers. All optional. */
+export interface Hooks {
+  /** After an ability step has dealt all its hits. */
+  onAbility?(key: AbilityKey, ctx: HookContext): void;
+  /** After a basic attack (including empowered ones like Garen Q) has dealt its damage. */
+  onAttack?(ctx: HookContext): void;
+  /** After any damage instance. Only mutate state here. */
+  onDamage?(hit: Hit, ctx: HookContext): void;
+}
+
+export interface AbilityContext {
+  ability: Ability;
+  rank: number;
+  stats: ChampionStats;
+}
+
+export interface ChampionHandler extends Hooks {
+  /** How many times the ability's effects hit one target per cast (default 1). */
+  hits?: Partial<Record<AbilityKey, (ctx: AbilityContext) => number>>;
+  /** Multiplier on the ability's damage against a single target (default 1). */
+  damageMultiplier?: Partial<Record<AbilityKey, (ctx: AbilityContext) => number>>;
+  /** % armor reduction the ability applies once it has hit `afterHits` times in one cast. */
+  armorReduction?: Partial<Record<AbilityKey, (ctx: AbilityContext) => { fraction: number; afterHits: number; duration: number }>>;
+}
+
+export interface ItemHandler extends Hooks {
+  /** Change stats once, after all item stats are added (e.g. Rabadon's AP amp). */
+  modifyStats?(stats: ChampionStats, item: Item): void;
+}

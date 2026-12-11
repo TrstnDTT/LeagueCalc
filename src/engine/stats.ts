@@ -28,7 +28,12 @@ export function statsAt(champ: Champion, level: number, items: Item[] = []): Cha
 
   const bonus = zero();
   bonus.attackSpeed = growth(champ.attackSpeedPerLevel, level);
-  for (const item of items) for (const [k, v] of Object.entries(item.stats)) bonus[k as keyof Stats] += v;
+  for (const item of items)
+    for (const [k, v] of Object.entries(item.stats)) {
+      // % penetration from several sources stacks multiplicatively: 1 - (1-a)(1-b).
+      if (k === 'armorPenPct' || k === 'magicPenPct') bonus[k] = 1 - (1 - bonus[k]) * (1 - v);
+      else bonus[k as keyof Stats] += v;
+    }
 
   const total = zero();
   for (const k of STAT_KEYS) total[k] = base[k] + bonus[k];

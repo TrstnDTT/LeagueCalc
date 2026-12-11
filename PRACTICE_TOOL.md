@@ -59,3 +59,6 @@ These can't be read from tooltips. Note the dummy's max HP and armor first.
 
 1. **Jinx R missing-health part.** Fire R point-blank at a damaged dummy. Is the missing-health damage the full 25%, or is it also cut to 10% like the base damage? The model assumes the full 25%.
 2. **Garen E armor shred.** Do 6 spins on the dummy lower its armor by the tooltip's %?
+3. **Lethality at low level.** Garen level 1 with Youmuu's: does an auto on a dummy with known armor deal `AD * 100 / (100 + armor - 18)`? If it deals less, lethality still scales with level.
+4. **Crit damage.** Jinx with Infinity Edge, autos on a dummy: a crit should deal 205% of a normal hit (175% + 30%).
+5. **Black Cleaver as Jinx.** Do a ranged champion's hits apply full stacks (6% each, up to 30%)?

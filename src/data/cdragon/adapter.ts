@@ -273,15 +273,18 @@ const DDragonItems = z.looseObject({
   })),
 });
 
-const CDragonItem = z.looseObject({ itemID: z.number() });
+const CDragonItem = z.looseObject({
+  itemID: z.number(),
+  mDataValues: z.array(z.looseObject({ mName: z.string(), mValue: z.number().default(0) })).default([]),
+});
 
 /** Summoner's Rift items that are in the shop. Logs (never throws) items CDragon lacks. */
 export function adaptItems(cdragonItems: Record<string, unknown>, ddragonItems: unknown, log: (msg: string) => void = console.warn): Item[] {
   const dd = DDragonItems.parse(ddragonItems).data;
-  const cd = new Map<string, Record<string, unknown>>();
+  const cd = new Map<string, { raw: Record<string, unknown>; values: Record<string, number> }>();
   for (const v of Object.values(cdragonItems)) {
     const p = CDragonItem.safeParse(v);
-    if (p.success) cd.set(String(p.data.itemID), v as Record<string, unknown>);
+    if (p.success) cd.set(String(p.data.itemID), { raw: v as Record<string, unknown>, values: Object.fromEntries(p.data.mDataValues.map((d) => [d.mName, d.mValue])) });
   }
   const items: Item[] = [];
   for (const [id, d] of Object.entries(dd)) {
@@ -291,12 +294,12 @@ export function adaptItems(cdragonItems: Record<string, unknown>, ddragonItems: 
     if (!c) { log(`item ${id} ${d.name}: not in CommunityDragon, skipped`); continue; }
     const stats: Item['stats'] = {};
     for (const [field, key] of Object.entries(ITEM_FIELDS)) {
-      const v = c[field];
+      const v = c.raw[field];
       if (v === undefined) continue;
       if (typeof v !== 'number' || !Number.isFinite(v)) throw new AdapterError(`item ${id} ${d.name}: ${field} is not a number`);
       if (v !== 0) stats[key] = v;
     }
-    items.push({ id, name: d.name, cost: d.gold.total, completed: !d.into?.length, stats });
+    items.push({ id, name: d.name, cost: d.gold.total, completed: !d.into?.length, stats, values: c.values });
   }
   return items.sort((a, b) => Number(a.id) - Number(b.id));
 }

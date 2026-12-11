@@ -76,6 +76,8 @@ export interface Item {
   completed: boolean;
   /** attackSpeed, critChance, armorPenPct, magicPenPct are fractions (0.25 = 25%). */
   stats: Partial<Stats>;
+  /** Passive values by name (e.g. Rabadon's APAmp), for item handlers. */
+  values: Record<string, number>;
 }
 
 export interface Manifest {

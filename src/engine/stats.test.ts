@@ -10,8 +10,8 @@ const garen = {
   abilities: {} as Champion['abilities'],
 } satisfies Champion;
 
-const bf: Item = { id: '1038', name: 'B. F. Sword', cost: 1300, completed: false, stats: { ad: 40 } };
-const dagger: Item = { id: '1042', name: 'Dagger', cost: 250, completed: false, stats: { attackSpeed: 0.1 } };
+const bf: Item = { id: '1038', name: 'B. F. Sword', cost: 1300, completed: false, stats: { ad: 40 }, values: {} };
+const dagger: Item = { id: '1042', name: 'Dagger', cost: 250, completed: false, stats: { attackSpeed: 0.1 }, values: {} };
 
 describe('growth', () => {
   it('follows Riot\'s curve', () => {
@@ -42,5 +42,12 @@ describe('statsAt', () => {
   it('rejects impossible levels', () => {
     expect(() => statsAt(garen, 0)).toThrow();
     expect(() => statsAt(garen, 19)).toThrow();
+  });
+});
+
+describe('penetration stacking', () => {
+  it('% armor pen from two items stacks multiplicatively', () => {
+    const pen: Item = { id: 'x', name: 'pen', cost: 0, completed: true, stats: { armorPenPct: 0.35 }, values: {} };
+    expect(statsAt(garen, 1, [pen, pen]).total.armorPenPct).toBeCloseTo(1 - 0.65 * 0.65, 6);
   });
 });

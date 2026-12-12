@@ -13,8 +13,8 @@ import type { Champion, Manifest } from '../src/engine/types.ts';
 
 /** Champions we ship. Add one at a time once its tests pass. */
 const SUPPORTED = ['Garen', 'Lux', 'Jinx'];
-/** Extra champions used only by tests (stat code pins, GameCalculationModified, hits model). */
-const FIXTURE_ONLY = ['Malphite', 'Galio', 'Veigar', 'Vi', 'Annie', 'Cassiopeia'];
+/** Extra champions used only by tests (stat code pins, GameCalculationModified, hits model, separate-hit overrides). */
+const FIXTURE_ONLY = ['Malphite', 'Galio', 'Veigar', 'Vi', 'Annie', 'Cassiopeia', 'Anivia', 'Ivern', 'Swain', 'Ambessa', 'Malzahar'];
 const FIXTURE_ITEMS = ['1028', '1029', '1033', '1037', '1038', '1042', '1058', '3020', '3031', '3071', '3089', '3135', '3142', '6694'];
 
 const DDRAGON = 'https://ddragon.leagueoflegends.com';

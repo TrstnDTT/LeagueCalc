@@ -1,0 +1,1082 @@
+{
+ "id": "Malzahar",
+ "bin": {
+  "Characters/Malzahar/Spells/MalzaharWAbility/MalzaharW": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "VoidlingDuration",
+      "values": [
+       8,
+       8,
+       8,
+       9,
+       9,
+       10,
+       8
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "VoidlingBaseDamage",
+      "values": [
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "LaneMinionMod",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "EpicMonsterMod",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StackCap",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ADRatio",
+      "values": [
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SummonDelay",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "APRatio",
+      "values": [
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StackDuration",
+      "values": [
+       25000,
+       25000,
+       25000,
+       25000,
+       25000,
+       25000,
+       25000
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxStacks",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "{c2505620}": {
+      "mFormulaParts": [
+       {
+        "mStartValue": 5,
+        "mEndValue": 64.5,
+        "mScaleByStatProgressionMultiplier": true,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "VoidlingBonusDamageTooltip": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mDataValue": "VoidlingBaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStartValue": 5,
+        "mEndValue": 64.5,
+        "mScaleByStatProgressionMultiplier": true,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mDataValue": "ADRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "APRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_Pet",
+     "Trait_Low_Damage",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Malzahar/Spells/MalzaharWAbility/MalzaharWCancel": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "VoidlingDuration",
+      "values": [
+       8,
+       8,
+       8,
+       9,
+       9,
+       10,
+       8
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "VoidlingBaseDamage",
+      "values": [
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "LaneMinionMod",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "EpicMonsterMod",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StackCap",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ADRatio",
+      "values": [
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SummonDelay",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "APRatio",
+      "values": [
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StackDuration",
+      "values": [
+       25000,
+       25000,
+       25000,
+       25000,
+       25000,
+       25000,
+       25000
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxStacks",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "{c2505620}": {
+      "mFormulaParts": [
+       {
+        "mStartValue": 5,
+        "mEndValue": 64.5,
+        "mScaleByStatProgressionMultiplier": true,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "VoidlingBonusDamageTooltip": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mDataValue": "VoidlingBaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStartValue": 5,
+        "mEndValue": 64.5,
+        "mScaleByStatProgressionMultiplier": true,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mDataValue": "ADRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "APRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_Pet",
+     "Trait_Low_Damage",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Malzahar/Spells/MalzaharQAbility/MalzaharQ": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       70,
+       70,
+       105,
+       140,
+       175,
+       210,
+       245
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SilenceDuration",
+      "values": [
+       1,
+       1,
+       1.25,
+       1.5,
+       1.75,
+       2,
+       2.25
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DelayPostCast",
+      "values": [
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamageTooltip": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.550000011920929,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_Low_Damage",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Malzahar/Spells/MalzaharQAbility/MalzaharQMissile": {
+   "mSpell": {}
+  },
+  "Characters/Malzahar/Spells/MalzaharPassiveAbility/MalzaharPassive": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "DRPercent",
+      "values": [
+       90,
+       90,
+       90,
+       90,
+       90,
+       90,
+       90
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "LingerDuration",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "ShieldCooldown": {
+      "mFormulaParts": [
+       {
+        "mLevel1Value": 30,
+        "mBreakpoints": [
+         {
+          "mLevel": 6,
+          "mAdditionalBonusAtThisLevel": -6,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 11,
+          "mAdditionalBonusAtThisLevel": -6,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 16,
+          "mAdditionalBonusAtThisLevel": -6,
+          "__type": "Breakpoint"
+         }
+        ],
+        "__type": "ByCharLevelBreakpointsCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_CCImmune",
+     "Trait_Immune"
+    ]
+   }
+  },
+  "Characters/Malzahar/Spells/MalzaharBasicAttack": {
+   "mSpell": {}
+  },
+  "Characters/Malzahar/Spells/MalzaharRAbility/MalzaharR": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BeamDamage",
+      "values": [
+       50,
+       125,
+       200,
+       275,
+       350,
+       425,
+       500
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BeamAPRatio",
+      "values": [
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BeamDamageTicks",
+      "values": [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SuppressDuration",
+      "values": [
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "NeutralMonsterDamageCap",
+      "values": [
+       120,
+       120,
+       120,
+       120,
+       120,
+       120,
+       120
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ZoneDuration",
+      "values": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxHealthDamage",
+      "values": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxHealthRatio",
+      "values": [
+       0.004999999888241291,
+       0.004999999888241291,
+       0.004999999888241291,
+       0.004999999888241291,
+       0.004999999888241291,
+       0.004999999888241291,
+       0.004999999888241291
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BeamTetherRange",
+      "values": [
+       1250,
+       1250,
+       1250,
+       1250,
+       1250,
+       1250,
+       1250
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PoolDuration",
+      "values": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "CCDuration",
+      "values": [
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "ZoneDamageTooltip": {
+      "mMultiplier": {
+       "mNumber": 0.05000000074505806,
+       "__type": "NumberCalculationPart"
+      },
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mDataValue": "MaxHealthDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "MaxHealthRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "__type": "GameCalculation"
+     },
+     "TotalDamageTooltip": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mDataValue": "BeamDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "BeamAPRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_Ultimate",
+     "Trait_ChannelSpell",
+     "Trait_ImmobilizingCCSpell",
+     "Trait_DamageAbility",
+     "Trait_DoT",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Malzahar/Spells/MalzaharEAbility/MalzaharE": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       45,
+       80,
+       115,
+       150,
+       185,
+       220,
+       255
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SecondsPerTick",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "Duration",
+      "values": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "UnnamedEffectAmount2",
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.800000011920929,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "ManaRestore": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mCoefficient": 0.019999999552965164,
+        "__type": "AbilityResourceByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MinionExecuteThreshold": {
+      "mFormulaParts": [
+       {
+        "mLevel1Value": 10,
+        "mInitialBonusPerLevel": 2,
+        "mBreakpoints": [
+         {
+          "mLevel": 12,
+          "__type": "Breakpoint"
+         }
+        ],
+        "__type": "ByCharLevelBreakpointsCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_DoT",
+     "Trait_SignatureSpell"
+    ]
+   }
+  },
+  "Characters/Malzahar/Spells/MalzaharBasicAttack2": {
+   "mSpell": {}
+  },
+  "Characters/Malzahar/Spells/MalzaharCritAttack": {
+   "mSpell": {}
+  },
+  "Characters/Malzahar/CharacterRecords/Root": {
+   "mCharacterName": "Malzahar",
+   "baseHPModifiable": {
+    "baseValue": 580,
+    "__type": "ModifiableFloat"
+   },
+   "hpPerLevelModifiable": {
+    "baseValue": 101,
+    "__type": "ModifiableFloat"
+   },
+   "baseStaticHPRegenModifiable": {
+    "baseValue": 1.2000000476837158,
+    "__type": "ModifiableFloat"
+   },
+   "hpRegenPerLevelModifiable": {
+    "baseValue": 0.11999999731779099,
+    "__type": "ModifiableFloat"
+   },
+   "healthBarHeight": 115,
+   "primaryAbilityResource": {
+    "arType": 0,
+    "{726ee5cd}": {
+     "baseValue": 375,
+     "__type": "ModifiableFloat"
+    },
+    "{6216bf7b}": {
+     "baseValue": 28,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 1.600000023841858,
+     "__type": "ModifiableFloat"
+    },
+    "{3a509002}": {
+     "baseValue": 0.1599999964237213,
+     "__type": "ModifiableFloat"
+    },
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "baseDamageModifiable": {
+    "baseValue": 55,
+    "__type": "ModifiableFloat"
+   },
+   "damagePerLevelModifiable": {
+    "baseValue": 3,
+    "__type": "ModifiableFloat"
+   },
+   "baseArmorModifiable": {
+    "baseValue": 18,
+    "__type": "ModifiableFloat"
+   },
+   "armorPerLevelModifiable": {
+    "baseValue": 4.699999809265137,
+    "__type": "ModifiableFloat"
+   },
+   "baseMR": {
+    "baseValue": 30,
+    "__type": "ModifiableFloat"
+   },
+   "mrPerLevel": {
+    "baseValue": 1.2999999523162842,
+    "__type": "ModifiableFloat"
+   },
+   "critDamageMultiplier": 2,
+   "baseMoveSpeedModifiable": {
+    "baseValue": 335,
+    "__type": "ModifiableFloat"
+   },
+   "attackRangeModifiable": {
+    "baseValue": 500,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedModifiable": {
+    "baseValue": 0.625,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedRatioModifiable": {
+    "baseValue": 0.625,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedPerLevelModifiable": {
+    "baseValue": 1.5,
+    "__type": "ModifiableFloat"
+   },
+   "mAdaptiveForceToAbilityPowerWeight": 1,
+   "acquisitionRange": 600,
+   "basicAttack": {
+    "mAttackDelayCastOffsetPercent": -0.10999999940395355,
+    "mAttackProbability": 0.75,
+    "__type": "AttackSlotData"
+   },
+   "extraAttacks": [
+    {
+     "mAttackDelayCastOffsetPercent": -0.10999999940395355,
+     "mAttackProbability": 0.25,
+     "mAttackName": "MalzaharBasicAttack2",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "critAttacks": [
+    {
+     "mAttackDelayCastOffsetPercent": -0.10999999940395355,
+     "mAttackName": "MalzaharCritAttack",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "spellNames": [
+    "MalzaharQAbility/MalzaharQ",
+    "MalzaharWAbility/MalzaharW",
+    "MalzaharEAbility/MalzaharE",
+    "MalzaharRAbility/MalzaharR"
+   ],
+   "spells": [
+    "Characters/Malzahar/Spells/MalzaharQAbility/MalzaharQ",
+    "Characters/Malzahar/Spells/MalzaharWAbility/MalzaharW",
+    "Characters/Malzahar/Spells/MalzaharEAbility/MalzaharE",
+    "Characters/Malzahar/Spells/MalzaharRAbility/MalzaharR"
+   ],
+   "extraSpells": [
+    "MalzaharQMissile",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell"
+   ],
+   "extraSpellsList": [
+    "Characters/Malzahar/Spells/MalzaharQAbility/MalzaharQMissile",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell"
+   ],
+   "mAbilities": [
+    "Characters/Malzahar/Spells/MalzaharQAbility",
+    "Characters/Malzahar/Spells/MalzaharWAbility",
+    "Characters/Malzahar/Spells/MalzaharEAbility",
+    "Characters/Malzahar/Spells/MalzaharRAbility",
+    "Characters/Malzahar/Spells/MalzaharPassiveAbility"
+   ],
+   "passiveName": "game_character_passiveName_Malzahar",
+   "passiveLuaName": "MalzaharPassive",
+   "passiveToolTip": "game_character_passiveDescription_Malzahar",
+   "passive1IconName": "assets/characters/malzahar/hud/icons2d/malzahar_passive.dds",
+   "name": "game_character_displayname_Malzahar",
+   "selectionHeight": 302.7778015136719,
+   "selectionRadius": 120,
+   "pathfindingCollisionRadius": 35,
+   "unitTagsString": "Champion",
+   "mEducationToolData": {
+    "firstItem": 1056,
+    "skillOrder": 2,
+    "__type": "ToolEducationData"
+   },
+   "mAbilitySlotCC": [
+    13,
+    0,
+    0,
+    17
+   ],
+   "characterToolData": {
+    "mapAIPresence": {
+     "0": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{e9f30ef6}": true,
+      "__type": "ToolAiPresence"
+     },
+     "3": {
+      "__type": "ToolAiPresence"
+     },
+     "5": {
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     }
+    },
+    "passiveData": [
+     {
+      "name": "game_character_passiveName_Malzahar",
+      "__type": "ToolPassiveData"
+     }
+    ],
+    "searchTags": "mage",
+    "{d1df3c3f}": "mage",
+    "championId": 90,
+    "roles": "MAGE",
+    "magicRank": 9,
+    "difficultyRank": 6,
+    "description": "game_character_description_Malzahar",
+    "defenseRank": 2,
+    "ChasingAttackRangePercent": 0.800000011920929,
+    "botEnabled": true,
+    "botEnabledMM": true,
+    "attackRank": 2,
+    "__type": "CharacterToolData"
+   },
+   "platformEnabled": true,
+   "purchaseIdentities": [
+    "Ranged"
+   ],
+   "mPreferredPerkStyle": "Perks/Styles/Sorcery",
+   "mCharacterPassiveSpell": "Characters/Malzahar/Spells/MalzaharPassiveAbility/MalzaharPassive",
+   "mCharacterPassiveBuffs": [
+    {
+     "mParentPassiveBuff": "Characters/Malzahar/Spells/MalzaharPassiveAbility/MalzaharPassive",
+     "mComponentBuffs": [
+      "Characters/Malzahar/Spells/MalzaharPassiveAbility/MalzaharPassiveShield",
+      "Characters/Malzahar/Spells/MalzaharPassiveAbility/MalzaharPassiveShieldCooldown",
+      "Characters/Malzahar/Spells/MalzaharPassiveAbility/MalzaharPassiveShieldCooldownIndicator",
+      "Characters/Malzahar/Spells/MalzaharPassiveAbility/MalzaharPassiveShieldWinddown",
+      "Characters/Malzahar/Spells/MalzaharPassiveAbility/MalzaharPassiveShieldWindup"
+     ],
+     "__type": "CharacterPassiveData"
+    }
+   ],
+   "{c5c48b41}": 1,
+   "{6854087e}": [
+    {
+     "{e4f7105d}": "Maps/Shipping/Map11/Modes/SWIFTPLAY",
+     "{cf19cb5d}": {
+      "armorPerLevel": -0.5,
+      "__type": "{770f7888}"
+     },
+     "__type": "{47f13ab0}"
+    }
+   ],
+   "__type": "CharacterRecord"
+  }
+ },
+ "rcp": {
+  "id": 90,
+  "name": "Malzahar",
+  "alias": "Malzahar",
+  "passive": {
+   "name": "Void Shift",
+   "description": "When he hasn't recently taken damage or been crowd controlled, Malzahar gains massive damage reduction and crowd control immunity, lingering for a short period after taking damage."
+  },
+  "spells": [
+   {
+    "spellKey": "q",
+    "name": "Call of the Void",
+    "dynamicDescription": "Malzahar opens two portals to the Void that fire projectiles inward, dealing <magicDamage>@TotalDamageTooltip@ magic damage</magicDamage> and <status>Silencing</status> for @SilenceDuration@ second(s).@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "w",
+    "name": "Void Swarm",
+    "dynamicDescription": "<spellPassive>Passive:</spellPassive> Malzahar's other Abilities give him a stack when cast (max @StackCap@).<br><br><spellActive>Active:</spellActive> Malzahar summons a Voidling plus an additional Voidling per stack. Voidlings last @VoidlingDuration@ seconds and deal <magicDamage>@VoidlingBonusDamageTooltip@ magic damage</magicDamage> each hit.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "e",
+    "name": "Malefic Visions",
+    "dynamicDescription": "Malzahar inflicts terrible visions, dealing <magicDamage>@TotalDamage@ magic damage</magicDamage> over @Duration@ seconds. Applying <spellName>Call of the Void</spellName> or <spellName>Nether Grasp</spellName> to the victim during this time refreshes the visions.<br><br>If the victim dies, Malzahar gains <scaleMana>@ManaRestore@ Mana</scaleMana> and the visions spread to the nearest enemy.<br><br><rules>Malefic Visions executes minions below @MinionExecuteThreshold@ Health.</rules>@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "r",
+    "name": "Nether Grasp",
+    "dynamicDescription": "Malzahar <status>Suppresses</status> an enemy champion and deals <magicDamage>@TotalDamageTooltip@ magic damage</magicDamage> over @CCDuration@ seconds. A zone of negative energy is created around his target dealing <magicDamage>@ZoneDamageTooltip@ max Health magic damage</magicDamage> over @PoolDuration@ seconds.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   }
+  ]
+ }
+}

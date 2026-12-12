@@ -229,7 +229,7 @@ export function hitsFromTooltip(tooltip: string, ctx: SpellContext, effects: Dra
 // ---------- champion ----------
 
 export interface AdaptedChampion {
-  champion: Champion & { abilities: Record<AbilityKey, Omit<Ability, 'hits'> & { hits: DraftHit[] }> };
+  champion: Omit<Champion, 'abilities'> & { abilities: Record<AbilityKey, Omit<Ability, 'hits'> & { hits: DraftHit[] }> };
   /** Spell contexts by ability key, for overrides and post-checks. */
   spells: Record<AbilityKey, SpellContext>;
 }

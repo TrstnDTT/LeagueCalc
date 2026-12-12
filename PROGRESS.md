@@ -31,3 +31,15 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: finding 1 of the /ponytail-review: the guard branch was never run by a test.
 - Verified: typecheck clean, lint clean, 105 tests pass.
 - Next / open questions: next formula parts or the "several hits" override shape (user to choose order).
+
+## 2026-12-12 19:10 - Override format for unclear separate hits (uncommitted)
+- Changed: `src/data/overrides.ts`: `separateHits()` with four kinds (always, when, versionOf, ignore) and stale-entry checks; entries for Malphite W, Malzahar R, Anivia Q, Swain R, Ivern W, Ambessa W. `src/data/cdragon/adapter.ts`: `AdaptedChampion.champion` no longer intersects `Champion` (hits were typed as finished hits). `scripts/coverage.ts`: applies a champion's overrides before reporting "several hits". Fixtures for Anivia, Ivern, Swain, Ambessa, Malzahar. Tests: 5 override tests in `src/data/build.test.ts`, an Anivia Q combo test (90 + 130 at Q3).
+- Why: user chose the "several hits" override format before the remaining formula types.
+- Verified: typecheck clean, lint clean, 111 tests pass; coverage 29 automatic / 8 overrides / 136 need work, "several hits" 72 -> 66.
+- Next / open questions: entries for the other 66 blockers; LeBlanc R (alternatives across multi-hit groups) and Zac R (repeated bounces at a different value) need more than the four kinds; Ambessa W's "increases to" could be read by the detector instead of an override.
+
+## 2026-12-12 19:20 - Reviewer fixes for separateHits (uncommitted)
+- Changed: `src/data/overrides.ts`: `versionOf` with `isDefault` now points the default at an existing version id (was the bare hit id, which does not exist when the merged hit has several versions); refuses a merged hit with its own range/repeat/condition and version-id clashes; no longer rewrites the target's default without `isDefault`. `scripts/coverage.ts`: a failed build is reported for champions with overrides too, so a broken override cannot hide. `src/data/build.test.ts`: 4 tests (when default false, versionOf without isDefault, several versions, refusals). `NOTES.md`: stale "Anivia Q, Malphite W need an override" line.
+- Why: reviewer agent findings 1, 2, 4, 5 (user: "fix them").
+- Verified: typecheck clean, lint clean, 119 tests pass (incl. the other session's UI tests); coverage unchanged at 29 / 8 / 136, "several hits" 66.
+- Next / open questions: an Ambessa W combo test needs Ambessa to build (passive still blocked); the coverage build-failure row for overridden champions was not exercised with a deliberately broken override.

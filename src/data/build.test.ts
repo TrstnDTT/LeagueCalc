@@ -6,6 +6,7 @@ import type { AbilityKey, Champion, Item, Part } from '../engine/types.ts';
 import { rawChampion, rawItems } from './__fixtures__/load.ts';
 import { AdapterError, adaptChampion, adaptItems, effectsFromTooltip, resolveCalc, spellContext, type SpellContext } from './cdragon/adapter.ts';
 import { buildChampion } from './build.ts';
+import { OVERRIDES, separateHits } from './overrides.ts';
 
 const { cdragon, ddragon } = rawItems();
 const items = adaptItems(cdragon, ddragon);
@@ -173,8 +174,88 @@ describe('hits from tooltip structure', () => {
     expect(e[1].condition).toEqual({ label: 'the enemy is Poisoned', default: true });
   });
 
-  it('a separate hit with no condition or "per second" wording fails the build (Malphite W splash)', () => {
-    expect(() => built('Malphite')).toThrow(/Malphite W: ThunderclapSplash is a separate hit/);
+  it('a separate hit with no condition or "per second" wording fails the build without an override (Malphite W splash)', () => {
+    expect(() => buildChampion(rawChampion('Malphite'), [])).toThrow(/Malphite W: ThunderclapSplash is a separate hit/);
+  });
+});
+
+describe('separateHits overrides (how an unclear separate hit lands)', () => {
+  const built = (id: string) => buildChampion(rawChampion(id));
+  const shape = (c: { abilities: Record<string, { hits: { id: string; variants: { id: string }[]; defaultVariant?: string; condition?: unknown }[] }> }, key: string) =>
+    c.abilities[key].hits.map((h) => ({ id: h.id, versions: h.variants.map((v) => v.id), ...(h.defaultVariant && { default: h.defaultVariant }), ...(h.condition ? { condition: h.condition } : {}) }));
+
+  it('ignore: Malphite W splash and Ivern W ally damage are dropped', () => {
+    expect(shape(built('Malphite'), 'W')).toEqual([{ id: 'TotalBonusDamage', versions: ['base'] }]);
+    expect(shape(built('Ivern'), 'W')).toEqual([{ id: 'TotalDamage', versions: ['base'] }]);
+  });
+
+  it('always: Malzahar R zone stays a plain second hit', () => {
+    expect(shape(built('Malzahar'), 'R')).toEqual([{ id: 'TotalDamageTooltip', versions: ['base'] }, { id: 'ZoneDamageTooltip', versions: ['base'] }]);
+  });
+
+  it('when: Anivia Q explosion and Swain R Demonflare become conditions, default met', () => {
+    expect(shape(built('Anivia'), 'Q')[1]).toEqual({ id: 'TotalExplosionDamage', versions: ['base'], condition: { label: 'the ice detonates on the target', default: true } });
+    expect(shape(built('Swain'), 'R')[1]).toEqual({ id: 'DemonflareDamageTotal', versions: ['base'], condition: { label: 'Swain casts Demonflare', default: true } });
+  });
+
+  it('versionOf: Ambessa W High becomes the default version of the Low slam (Ambessa itself is still blocked by its passive)', () => {
+    const a = adaptChampion(rawChampion('Ambessa'));
+    for (const o of OVERRIDES.filter((x) => x.champion === 'Ambessa')) o.apply(a);
+    expect(shape(a.champion, 'W')).toEqual([{ id: 'Calc_Damage_Low', versions: ['base', 'Calc_Damage_High'], default: 'Calc_Damage_High' }]);
+  });
+
+  it('when with default false: the condition is assumed not met', () => {
+    const a = adaptChampion(rawChampion('Anivia'));
+    separateHits('Anivia', 'Q', 'test', { TotalExplosionDamage: { when: 'detonates', default: false } }).apply(a);
+    expect(shape(a.champion, 'Q')[1]).toEqual({ id: 'TotalExplosionDamage', versions: ['base'], condition: { label: 'detonates', default: false } });
+  });
+
+  // Ambessa W before overrides: Calc_Damage_Low (one version 'base') and the unclear Calc_Damage_High (one version 'base').
+  const ambessa = () => adaptChampion(rawChampion('Ambessa'));
+  const W = (a: ReturnType<typeof ambessa>) => a.champion.abilities.W.hits;
+  const mergeHigh = (a: ReturnType<typeof ambessa>, isDefault?: boolean) =>
+    separateHits('Ambessa', 'W', 'test', { Calc_Damage_High: { versionOf: 'Calc_Damage_Low', isDefault } }).apply(a);
+
+  it('versionOf without isDefault: the target keeps its own default version', () => {
+    const a = ambessa();
+    const before = W(a)[0].defaultVariant;
+    mergeHigh(a);
+    expect(W(a).map((h) => h.id)).toEqual(['Calc_Damage_Low']);
+    expect(W(a)[0].variants.map((v) => v.id)).toEqual(['base', 'Calc_Damage_High']);
+    expect(W(a)[0].defaultVariant).toBe(before);
+  });
+
+  it('versionOf with several versions: ids are prefixed and the default points at an existing one', () => {
+    const a = ambessa();
+    const high = W(a)[1];
+    high.variants.push({ id: 'Empowered', effects: high.variants[0].effects });
+    high.defaultVariant = 'Empowered';
+    mergeHigh(a, true);
+    expect(W(a)[0].variants.map((v) => v.id)).toEqual(['base', 'Calc_Damage_High.base', 'Calc_Damage_High.Empowered']);
+    expect(W(a)[0].defaultVariant).toBe('Calc_Damage_High.Empowered');
+  });
+
+  it('versionOf refuses merges that would lose or clash', () => {
+    const ranged = ambessa();
+    W(ranged)[0].range = { from: 'base', to: 'base', param: { input: 'charge' } };
+    expect(() => mergeHigh(ranged, true)).toThrow(/Calc_Damage_Low has a range, so a merged version cannot be its default/);
+    const repeats = ambessa();
+    W(repeats)[1].repeat = { ticksPerSecond: 1, tickRateFromData: false };
+    expect(() => mergeHigh(repeats)).toThrow(/hit Calc_Damage_High has its own range, repeat or condition/);
+    const clash = ambessa();
+    W(clash)[0].variants[0].id = 'Calc_Damage_High';
+    expect(() => mergeHigh(clash)).toThrow(/Calc_Damage_Low already has a version Calc_Damage_High/);
+  });
+
+  it('stale or wrong entries fail loudly', () => {
+    const annie = () => adaptChampion(rawChampion('Annie'));
+    expect(() => separateHits('Annie', 'R', 'test', { TibbersAuraDamage: { always: true } }).apply(annie()))
+      .toThrow(/hit TibbersAuraDamage is no longer unclear/);
+    expect(() => separateHits('Annie', 'R', 'test', { Nope: { always: true } }).apply(annie()))
+      .toThrow(/hit Nope not found \(hits: InitialBurstDamage, TibbersAuraDamage\)/);
+    const malphite = adaptChampion(rawChampion('Malphite'));
+    expect(() => separateHits('Malphite', 'W', 'test', { ThunderclapSplash: { versionOf: 'ThunderclapSplash' } }).apply(malphite))
+      .toThrow(/must be another, already classified hit/);
   });
 });
 

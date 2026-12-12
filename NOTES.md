@@ -12,7 +12,8 @@ Read this first in a new session. Details for each item are in the sections belo
 - **Rank validation:** Q+W+E+R <= level, Q/W/E rank n needs level 2n-1, R ranks need level 6/11/16. Invalid ranks throw.
 - **Ability hits model (committed with CLAUDE.md, PROGRESS.md):** an ability is a list of hits (`AbilityHit` in `src/engine/types.ts`). Each hit has versions (min/max, empowered), an optional range (charge/travel set per step, or target missing health), a repeat (damage per second in ticks) and a condition (e.g. target poisoned). The adapter builds them from tooltip wording (`src/data/cdragon/structure.ts`); a separate hit with unclear wording fails the build. Each landing is one damage event. `runCombo` returns `assumptions`: every default it used. A handler repeat (Garen E spins) applies to an ability's first hit only. Coverage counts a champion as automatic only if it actually builds.
 - **`GameCalculationModified`** supported (formula x multiplier).
-- **Coverage report:** `npm run data:coverage` writes `COVERAGE.md` (patch 16.24.1: 29 champions automatic, 3 via overrides, 141 need work; 72 "several hits" blockers).
+- **Separate-hit override format:** `separateHits(champion, key, why, { hitId: how })` in `src/data/overrides.ts`, where how is `{ always: true }`, `{ when: label, default? }`, `{ versionOf: hitId, isDefault? }` or `{ ignore: reason }`. Each entry throws if the hit is gone or no longer unclear, so a reworded tooltip can't leave a stale entry. Applied to Malphite W, Malzahar R, Anivia Q, Swain R, Ivern W, Ambessa W. The coverage report applies overrides before reporting "several hits".
+- **Coverage report:** `npm run data:coverage` writes `COVERAGE.md` (patch 16.24.1: 29 champions automatic, 8 via overrides/handlers, 136 need work; 66 "several hits" blockers left).
 - **Not started:** Phase 3 (build optimizer in a Web Worker), Phase 4 (UI). `src/App.tsx` is still the Vite template.
 - Working agreement: stop after each phase for testing; commit only when asked; tests use hand-computed expected values.
 
@@ -24,7 +25,7 @@ Read this first in a new session. Details for each item are in the sections belo
 - **Durations not modeled:** all buffs/debuffs are assumed active for the whole combo; the combo is an ordered list of steps with no timing.
 - **Cast events not modeled yet:** `onAbility` runs after an ability step's damage, for every ability step. Spellblade items (Sheen, Lich Bane, Trinity Force) will need an `onCast` hook at the start of every ability step, damaging or not.
 - **Overrides read values from the ability's own data** and throw if the data changes shape, so a patch can't silently break them.
-- **Hit defaults (2026-12-12, user-approved):** ranges you control -> max (full charge, max travel); choices -> max/empowered version; conditions -> met; missing-health ranges -> read from the target; minion/monster-only versions dropped. Damage over time counts a 3 s window (`ComboInput.dotWindow`), capped by the duration in the tooltip, in real ticks when the data has a tick value (`TickRate` etc.), else 1 tick/s (marked as assumed). Separate hits are built automatically only for clear wording ("per second", "If …", "an additional …"); others (LeBlanc R, Anivia Q, Malphite W) need an override.
+- **Hit defaults (2026-12-12, user-approved):** ranges you control -> max (full charge, max travel); choices -> max/empowered version; conditions -> met; missing-health ranges -> read from the target; minion/monster-only versions dropped. Damage over time counts a 3 s window (`ComboInput.dotWindow`), capped by the duration in the tooltip, in real ticks when the data has a tick value (`TickRate` etc.), else 1 tick/s (marked as assumed). Separate hits are built automatically only for clear wording ("per second", "If …", "an additional …"); others need a `separateHits` override in `src/data/overrides.ts` (done for Anivia Q, Malphite W, Malzahar R, Swain R, Ivern W, Ambessa W; LeBlanc R and Zac R do not fit its four kinds yet).
 - **One way for ranges:** Jinx R's floor-to-max travel range now comes from the adapter; the old `ramp` field and minFraction check are gone. A range is a straight line between two versions, per damage type.
 
 ### Stat codes (`src/data/cdragon/statCodes.ts`)
@@ -45,7 +46,7 @@ Read this first in a new session. Details for each item are in the sections belo
 ### Next steps, in priority order
 
 1. Next formula parts: `StatBySubPartCalculationPart`, `SumOfSubPartsCalculationPart`, `ProductOfSubPartsCalculationPart`, `EffectValueCalculationPart`.
-2. An override shape for "several hits" (72 blockers): say per hit whether it is sequential, conditional or an alternative.
+2. Write `separateHits` entries for the remaining 66 "several hits" blockers (needs a judgement per hit; LeBlanc R's mimicked spells and Zac R's repeated bounces don't fit the four kinds yet).
 3. Use the string table (`game/en_us/data/menu/en_us/lol.stringtable.json`, 33 MB, fine at build time) to get damage types for passives.
 4. Rerun `npm run data:coverage` after each step and commit the updated `COVERAGE.md`.
 5. Practice-tool verification for Garen, Lux and Jinx (`PRACTICE_TOOL.md`), done by the user; fix expected values in `src/data/build.test.ts` where the game disagrees.
@@ -91,6 +92,7 @@ Read this first in a new session. Details for each item are in the sections belo
 - Garen E spin rule (7 + 1 per 25% bonus attack speed).
 - Jinx R: whether the missing-health part also ramps with travel time (assumed: no).
 - Vi Q grows linearly with charge time; Veigar R linearly with missing health up to 67% missing (tooltip: "below 33% Health").
+- Separate-hit overrides: Malphite W aftershock assumed not to hit the target; Anivia Q explosion and Swain R Demonflare assumed to land.
 - Damage-over-time tick rates where the data has none (Annie R Tibbers, Cassiopeia W assume 1 tick/s).
 - Base crit damage 175% (the CDragon record says 200%).
 - Lethality as full flat pen at every level (older patches scaled it with level).

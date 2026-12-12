@@ -1,7 +1,7 @@
 // Coverage report: how much of each champion the adapter resolves on its own.
 // Used by `npm run data:coverage` (scripts/data-update.ts --coverage). Report only, changes no data.
 import {
-  DAMAGE_TAG_RE, SUPPORTED_PART_TYPES, TOKEN_RE, effectsFromTooltip, resolveCalc, spellContext,
+  DAMAGE_TAG_RE, SUPPORTED_PART_TYPES, TOKEN_RE, adaptChampion, effectsFromTooltip, resolveCalc, spellContext,
   type RawChampion, type SpellContext,
 } from '../src/data/cdragon/adapter.ts';
 import { hitShapes } from '../src/data/cdragon/structure.ts';
@@ -38,6 +38,13 @@ function analyze(raw: RawChampion): ChampionCoverage {
   let buildError = '';
   try { buildChampion(raw); builds = true; } catch (e) { buildError = (e as Error).message; }
   const hasOverrides = OVERRIDES.some((o) => o.champion === raw.id) || !!CHAMPION_HANDLERS[raw.id];
+  // Hit ids still unclear after this champion's overrides (separateHits); undefined if the adapter itself fails.
+  let stillUnclear: Set<string> | undefined;
+  try {
+    const a = adaptChampion(raw);
+    for (const o of OVERRIDES) if (o.champion === raw.id) try { o.apply(a); } catch { /* reported by the build */ }
+    stillUnclear = new Set(Object.values(a.champion.abilities).flatMap((ab) => ab.hits.filter((h) => h.unclear).map((h) => `${ab.key}:${h.id}`)));
+  } catch { /* fall back to the raw tooltip below */ }
   const result = { id: raw.id, issues, hasOverrides, builds };
 
   const root = Object.values(raw.bin).find((v) => (v as Json)?.__type === 'CharacterRecord') as Json | undefined;
@@ -76,7 +83,7 @@ function analyze(raw: RawChampion): ChampionCoverage {
     let ids: string[] = [];
     try { ids = effectsFromTooltip(tooltip, ctx).map((e) => e.id); } catch { /* already reported per token */ }
     const shapes = hitShapes(tooltip, ids);
-    const unclear = shapes.filter((h) => h.unclear);
+    const unclear = shapes.filter((h) => h.unclear && (!stillUnclear || stillUnclear.has(`${key}:${h.id}`)));
     if (unclear.length) add(key, 'several hits', `${unclear.map((h) => h.effects.join(' + ')).join('; ')} after ${shapes[0].effects.join(' + ')}: no condition or "per second" wording`);
     if (!tokens && damageCalcs(ctx).length) add(key, 'no damage type', `formula(s) ${damageCalcs(ctx).join(', ')} but no damage tag in the tooltip`);
     if (tokens && /@f\d+@/.test(tooltip)) add(key, 'runtime value', 'tooltip shows a value the game computes (@fN@), often hit count or stacks', false);
@@ -93,8 +100,8 @@ function analyze(raw: RawChampion): ChampionCoverage {
   } catch {
     add('P', 'blocked', 'passive spell record not found');
   }
-  // "Automatic" must mean it builds: surface any build failure the checks above did not explain.
-  if (!builds && !hasOverrides && !issues.some((i) => i.blocking)) add('-', 'other', `build failed: ${buildError.replace(/\s+/g, ' ').slice(0, 140)}`);
+  // "Automatic" and "covered" must mean it builds: surface any build failure the checks above did not explain (a broken override included).
+  if (!builds && !issues.some((i) => i.blocking)) add('-', 'other', `build failed: ${buildError.replace(/\s+/g, ' ').slice(0, 140)}`);
   return result;
 }
 

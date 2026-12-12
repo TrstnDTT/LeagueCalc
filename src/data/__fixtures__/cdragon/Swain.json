@@ -1,0 +1,1130 @@
+{
+ "id": "Swain",
+ "bin": {
+  "Characters/Swain/Spells/SwainPassiveReturnBirdMissile": {
+   "mSpell": {}
+  },
+  "Characters/Swain/Spells/SwainRAbility/SwainR": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "DamagePerSecond",
+      "values": [
+       5,
+       15,
+       25,
+       35,
+       45,
+       55,
+       65
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DamageAPRatio",
+      "values": [
+       0.03999999910593033,
+       0.03999999910593033,
+       0.03999999910593033,
+       0.03999999910593033,
+       0.03999999910593033,
+       0.03999999910593033,
+       0.03999999910593033
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "HealPerSecond",
+      "values": [
+       0,
+       15,
+       30,
+       45,
+       60,
+       75,
+       90
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "HealAPRatio",
+      "values": [
+       0.05000000074505806,
+       0.05000000074505806,
+       0.05000000074505806,
+       0.05000000074505806,
+       0.05000000074505806,
+       0.05000000074505806,
+       0.05000000074505806
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "HealHPRatio",
+      "values": [
+       0.014999999664723873,
+       0.014999999664723873,
+       0.014999999664723873,
+       0.014999999664723873,
+       0.014999999664723873,
+       0.014999999664723873,
+       0.014999999664723873
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MinionMonsterHealReduction",
+      "values": [
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DemonPowerMax",
+      "values": [
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DemonPowerDegen",
+      "values": [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DemonPowerRegen",
+      "values": [
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DemonflareDamageBase",
+      "values": [
+       50,
+       150,
+       250,
+       350,
+       450,
+       550,
+       650
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DemonflareDamageRatio",
+      "values": [
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DemonflareSlowAmount",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DemonflareSlowDuration",
+      "values": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AmpTime",
+      "values": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DegenAmpAmount",
+      "values": [
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DemonflareCastDelay",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxDemonflareCast",
+      "values": [
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "TimeBetweenTicks",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DemonflareCooldownTooltip",
+      "values": [
+       8,
+       8,
+       8,
+       8,
+       8,
+       8,
+       8
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BasePercentHealthSteal",
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "TicksPerSecond",
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DotDuration",
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MinDamage",
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "DamageCalc": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "DamagePerSecond",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "DamageAPRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "HealingCalc": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "HealPerSecond",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "HealAPRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 12,
+        "mStatFormula": 2,
+        "mDataValue": "HealHPRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "DemonflareDamageTotal": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "DemonflareDamageBase",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "DemonflareDamageRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MinionMonsterHeal": {
+      "mMultiplier": {
+       "mDataValue": "MinionMonsterHealReduction",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      "mModifiedGameCalculation": "HealingCalc",
+      "__type": "GameCalculationModified"
+     }
+    },
+    "mSpellTags": [
+     "Trait_Ultimate",
+     "Trait_DamageAbility",
+     "Trait_RecastOrReplaceSpell",
+     "Trait_ActiveHeal",
+     "Trait_DoT",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Swain/Spells/SwainRAbility/SwainRSoulFlare": {
+   "mSpell": {
+    "mSpellTags": [
+     "Trait_Ultimate"
+    ]
+   }
+  },
+  "Characters/Swain/Spells/SwainQAbility/SwainQ": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       30,
+       60,
+       90,
+       120,
+       150,
+       180,
+       210
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "FirstBoltAPRatio",
+      "values": [
+       0.44999998807907104,
+       0.44999998807907104,
+       0.44999998807907104,
+       0.44999998807907104,
+       0.44999998807907104,
+       0.44999998807907104,
+       0.44999998807907104
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ExtraBoltRatio",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BoundaryCheckRange",
+      "values": [
+       725,
+       725,
+       725,
+       725,
+       725,
+       725,
+       725
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxDamageMultiTOOLTIP",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "InitialDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "FirstBoltAPRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "ExtraBoltDamage": {
+      "mMultiplier": {
+       "mDataValue": "ExtraBoltRatio",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      "mModifiedGameCalculation": "InitialDamage",
+      "__type": "GameCalculationModified"
+     },
+     "MaxDamage": {
+      "mMultiplier": {
+       "mDataValue": "MaxDamageMultiTOOLTIP",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      "mModifiedGameCalculation": "InitialDamage",
+      "__type": "GameCalculationModified"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_SignatureSpell",
+     "Trait_Ranged_Piercing",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Swain/Spells/SwainEAbility/SwainEReturnMissile": {
+   "mSpell": {}
+  },
+  "Characters/Swain/Spells/SwainEAbility/SwainE2": {
+   "mSpell": {
+    "mSpellTags": [
+     "Trait_FreeRecast"
+    ]
+   }
+  },
+  "Characters/Swain/Spells/SwainEAbility/SwainE": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "E2Damage",
+      "values": [
+       50,
+       90,
+       130,
+       170,
+       210,
+       250,
+       290
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "E2Ratio",
+      "values": [
+       0.699999988079071,
+       0.699999988079071,
+       0.699999988079071,
+       0.699999988079071,
+       0.699999988079071,
+       0.699999988079071,
+       0.699999988079071
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RootDuration",
+      "values": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PullDistance",
+      "values": [
+       290,
+       290,
+       290,
+       290,
+       290,
+       290,
+       290
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "CooldownRefund",
+      "values": [
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ExplosionRadius",
+      "values": [
+       205,
+       205,
+       205,
+       205,
+       205,
+       205,
+       205
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "SecondaryDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "E2Damage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "E2Ratio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_ImmobilizingCCSpell",
+     "Trait_DamageAbility",
+     "Trait_Low_Damage",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Swain/Spells/SwainPDummyCast": {
+   "mSpell": {}
+  },
+  "Characters/Swain/Spells/SwainRDamageCounter": {
+   "mSpell": {
+    "mSpellTags": [
+     "Trait_Ultimate"
+    ]
+   }
+  },
+  "Characters/Swain/Spells/SwainRGroundTrail": {
+   "mSpell": {}
+  },
+  "Characters/Swain/Spells/SwainBirdMissileSelfOnly": {
+   "mSpell": {}
+  },
+  "Characters/Swain/Spells/SwainPassiveAbility/SwainPassive": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "SoulCollectionRange",
+      "values": [
+       1100,
+       1100,
+       1100,
+       1100,
+       1100,
+       1100,
+       1100
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "HealthIncrement",
+      "values": [
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "PassiveHealPercent": {
+      "mFormulaParts": [
+       {
+        "mStartValue": 0.05999999865889549,
+        "mEndValue": 0.05999999865889549,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "mPrecision": 1,
+      "__type": "GameCalculation"
+     },
+     "PassiveHealCalculated": {
+      "mMultiplier": {
+       "mStat": 12,
+       "mCoefficient": 1,
+       "__type": "StatByCoefficientCalculationPart"
+      },
+      "mModifiedGameCalculation": "PassiveHealPercent",
+      "__type": "GameCalculationModified"
+     },
+     "MaxHealthGained": {
+      "mExpandedTooltipCalculationDisplay": 5,
+      "mFormulaParts": [
+       {
+        "mBuffName": "{0dc6979e}",
+        "mDataValue": "HealthIncrement",
+        "__type": "BuffCounterByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    }
+   }
+  },
+  "Characters/Swain/Spells/SwainPSoulTrail": {
+   "mSpell": {}
+  },
+  "Characters/Swain/Spells/SwainWAbility/SwainW": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       25,
+       70,
+       115,
+       160,
+       205,
+       250,
+       295
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "APRatio",
+      "values": [
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MinionMod",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "Slow",
+      "values": [
+       -0.5,
+       -0.5,
+       -0.5,
+       -0.5,
+       -0.5,
+       -0.5,
+       -0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SlowDuration",
+      "values": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RevealDuration",
+      "values": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "EffectRadius",
+      "values": [
+       325,
+       325,
+       325,
+       325,
+       325,
+       325,
+       325
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "VisionRadius",
+      "values": [
+       420,
+       420,
+       420,
+       420,
+       420,
+       420,
+       420
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "APRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MinionDamage": {
+      "mMultiplier": {
+       "mDataValue": "MinionMod",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      "mModifiedGameCalculation": "TotalDamage",
+      "__type": "GameCalculationModified"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_Target_Area",
+     "Trait_Ranged_Zone",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Swain/Spells/SwainRMegaNovaMissile": {
+   "mSpell": {}
+  },
+  "Characters/Swain/Spells/SwainBasicAttack2": {
+   "mSpell": {}
+  },
+  "Characters/Swain/Spells/SwainQDummyMissile": {
+   "mSpell": {}
+  },
+  "Characters/Swain/Spells/SwainBasicAttack": {
+   "mSpell": {}
+  },
+  "Characters/Swain/Spells/SwainPassivePullMoveBuff": {
+   "mSpell": {}
+  },
+  "Characters/Swain/CharacterRecords/Root": {
+   "mCharacterName": "Swain",
+   "baseHPModifiable": {
+    "baseValue": 595,
+    "__type": "ModifiableFloat"
+   },
+   "hpPerLevelModifiable": {
+    "baseValue": 99,
+    "__type": "ModifiableFloat"
+   },
+   "baseStaticHPRegenModifiable": {
+    "baseValue": 0.6000000238418579,
+    "__type": "ModifiableFloat"
+   },
+   "hpRegenPerLevelModifiable": {
+    "baseValue": 0.10000000149011612,
+    "__type": "ModifiableFloat"
+   },
+   "healthBarHeight": 105,
+   "primaryAbilityResource": {
+    "arType": 0,
+    "{726ee5cd}": {
+     "baseValue": 400,
+     "__type": "ModifiableFloat"
+    },
+    "{6216bf7b}": {
+     "baseValue": 29,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 2,
+     "__type": "ModifiableFloat"
+    },
+    "{3a509002}": {
+     "baseValue": 0.1599999964237213,
+     "__type": "ModifiableFloat"
+    },
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "secondaryAbilityResource": {
+    "arType": 10,
+    "{726ee5cd}": {
+     "baseValue": 0,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 0,
+     "__type": "ModifiableFloat"
+    },
+    "arHasRegenText": false,
+    "arAllowMaxValueToBeOverridden": true,
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "baseDamageModifiable": {
+    "baseValue": 58,
+    "__type": "ModifiableFloat"
+   },
+   "damagePerLevelModifiable": {
+    "baseValue": 2.700000047683716,
+    "__type": "ModifiableFloat"
+   },
+   "baseArmorModifiable": {
+    "baseValue": 23,
+    "__type": "ModifiableFloat"
+   },
+   "armorPerLevelModifiable": {
+    "baseValue": 4.699999809265137,
+    "__type": "ModifiableFloat"
+   },
+   "baseMR": {
+    "baseValue": 34,
+    "__type": "ModifiableFloat"
+   },
+   "mrPerLevel": {
+    "baseValue": 1.5499999523162842,
+    "__type": "ModifiableFloat"
+   },
+   "critDamageMultiplier": 2,
+   "baseMoveSpeedModifiable": {
+    "baseValue": 330,
+    "__type": "ModifiableFloat"
+   },
+   "attackRangeModifiable": {
+    "baseValue": 525,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedModifiable": {
+    "baseValue": 0.625,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedRatioModifiable": {
+    "baseValue": 0.625,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedPerLevelModifiable": {
+    "baseValue": 2.109999895095825,
+    "__type": "ModifiableFloat"
+   },
+   "mAdaptiveForceToAbilityPowerWeight": 1,
+   "acquisitionRange": 525,
+   "basicAttack": {
+    "mAttackDelayCastOffsetPercent": -0.1599999964237213,
+    "mAttackProbability": 1,
+    "__type": "AttackSlotData"
+   },
+   "critAttacks": [
+    {
+     "mAttackDelayCastOffsetPercent": -0.1733333319425583,
+     "mAttackName": "SwainBasicAttack",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "spellNames": [
+    "SwainQAbility/SwainQ",
+    "SwainWAbility/SwainW",
+    "SwainEAbility/SwainE",
+    "SwainRAbility/SwainR"
+   ],
+   "spells": [
+    "Characters/Swain/Spells/SwainQAbility/SwainQ",
+    "Characters/Swain/Spells/SwainWAbility/SwainW",
+    "Characters/Swain/Spells/SwainEAbility/SwainE",
+    "Characters/Swain/Spells/SwainRAbility/SwainR"
+   ],
+   "extraSpells": [
+    "SwainPDummyCast",
+    "SwainEReturnMissile",
+    "BaseSpell",
+    "BaseSpell",
+    "SwainQDummyMissile",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell"
+   ],
+   "extraSpellsList": [
+    "Characters/Swain/Spells/SwainPDummyCast",
+    "Characters/Swain/Spells/SwainEAbility/SwainEReturnMissile",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Characters/Swain/Spells/SwainQDummyMissile",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell"
+   ],
+   "mAbilities": [
+    "Characters/Swain/Spells/SwainRAbility",
+    "Characters/Swain/Spells/SwainQAbility",
+    "Characters/Swain/Spells/SwainWAbility",
+    "Characters/Swain/Spells/SwainEAbility",
+    "Characters/Swain/Spells/SwainPassiveAbility"
+   ],
+   "passiveName": "game_character_passiveName_Swain",
+   "passiveLuaName": "",
+   "passiveToolTip": "game_character_passiveDescription_Swain",
+   "passiveRange": 1150,
+   "passive1IconName": "assets/characters/swain/hud/icons2d/swain_p.dds",
+   "name": "game_character_displayname_Swain",
+   "mUseCCAnimations": true,
+   "outlineBBoxExpansion": 80,
+   "selectionHeight": 148.88890075683594,
+   "selectionRadius": 100,
+   "pathfindingCollisionRadius": 35,
+   "unitTagsString": "Champion",
+   "mEducationToolData": {
+    "firstItem": 1056,
+    "__type": "ToolEducationData"
+   },
+   "mAbilitySlotCC": [
+    14,
+    15,
+    0,
+    0
+   ],
+   "characterToolData": {
+    "mapAIPresence": {
+     "0": {
+      "easy": true,
+      "medium": true,
+      "hard": true,
+      "intro": true,
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "{e9f30ef6}": true,
+      "__type": "ToolAiPresence"
+     },
+     "3": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "4": {
+      "easy": true,
+      "medium": true,
+      "hard": true,
+      "intro": true,
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "5": {
+      "easy": true,
+      "medium": true,
+      "hard": true,
+      "intro": true,
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     }
+    },
+    "passiveData": [
+     {
+      "name": "game_character_passiveName_Swain",
+      "effect": [
+       "15"
+      ],
+      "__type": "ToolPassiveData"
+     }
+    ],
+    "searchTags": "mage",
+    "searchTagsSecondary": "support",
+    "{d1df3c3f}": "mage",
+    "{f693457b}": "support",
+    "championId": 50,
+    "roles": "MAGE",
+    "magicRank": 9,
+    "difficultyRank": 8,
+    "description": "game_character_description_Swain",
+    "defenseRank": 6,
+    "botEnabled": true,
+    "botEnabledMM": true,
+    "attackRank": 2,
+    "__type": "CharacterToolData"
+   },
+   "platformEnabled": true,
+   "useRiotRelationships": true,
+   "flags": 8414464,
+   "purchaseIdentities": [
+    "Ranged"
+   ],
+   "mPreferredPerkStyle": "Perks/Styles/Sorcery",
+   "mCharacterPassiveSpell": "Characters/Swain/Spells/SwainPassiveAbility/SwainPassive",
+   "mCharacterPassiveBuffs": [
+    {
+     "mParentPassiveBuff": "Characters/Swain/Spells/SwainPassiveAbility/SwainPassive",
+     "mComponentBuffs": [
+      "Characters/Swain/Spells/SwainPSoulDropListener"
+     ],
+     "__type": "CharacterPassiveData"
+    },
+    {
+     "mParentPassiveBuff": "Characters/Swain/Spells/SwainRSoulProgression",
+     "__type": "CharacterPassiveData"
+    },
+    {
+     "mParentPassiveBuff": "Characters/Swain/Spells/SwainSoulCounter",
+     "mDisplayFlags": 3,
+     "__type": "CharacterPassiveData"
+    }
+   ],
+   "{c5c48b41}": 1,
+   "__type": "CharacterRecord"
+  }
+ },
+ "rcp": {
+  "id": 50,
+  "name": "Swain",
+  "alias": "Swain",
+  "passive": {
+   "name": "Ravenous Flock",
+   "description": "Swain's ravens collect <i>Soul Fragments</i> that heal him and permanently increase his maximum health."
+  },
+  "spells": [
+   {
+    "spellKey": "q",
+    "name": "Death's Hand",
+    "dynamicDescription": "Swain unleashes 5 eldritch bolts, dealing <magicDamage>@InitialDamage@ magic damage</magicDamage> plus <magicDamage>@ExtraBoltDamage@ magic damage</magicDamage> per bolt past the first (max <magicDamage>@MaxDamage@ magic damage</magicDamage>).@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "w",
+    "name": "Vision of Empire",
+    "dynamicDescription": "Swain opens a demon eye, revealing a location for 1.5 seconds, then deals <magicDamage>@TotalDamage@ magic damage</magicDamage> and <status>Slows</status> by @Slow*-100@% for @SlowDuration@ seconds.<br><br>Champions hit grant Swain a <font color='#FF3F3F' size='18'>Soul Fragment</font> and are revealed for @RevealDuration@ seconds.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "e",
+    "name": "Nevermove",
+    "dynamicDescription": "Swain launches a wave of demonic power that returns, detonating on the first enemy hit to deal <magicDamage>@SecondaryDamage@ magic damage</magicDamage> and <status>Root</status> enemies in the area for @RootDuration@ seconds.<br><br><status>Rooting</status> a champion allows Swain to reactivate this ability to pull all champions <status>Rooted</status> by <spellName>Nevermove</spellName> toward him, gaining a <font color='#FF3F3F' size='18'>Soul Fragment</font> for each.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "r",
+    "name": "Demonic Ascension",
+    "dynamicDescription": "Swain frees the demon, which deals <magicDamage>@DamageCalc@ magic damage</magicDamage> and drains <healing>@HealingCalc@ Health</healing> per second from nearby enemies. His Demonic Energy depletes over time but can be recharged indefinitely by draining enemy Champions and is fully restored on Champion takedowns.<br><br>After @DemonflareCastDelay@ seconds and every @DemonflareCooldownTooltip@ seconds thereafter, Swain can cast <spellName>Demonflare</spellName> while transformed, which deals <magicDamage>@DemonflareDamageTotal@ magic damage</magicDamage> and <status>Slows</status> enemies by @DemonflareSlowAmount*100@%, decaying over @DemonflareSlowDuration@s.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   }
+  ]
+ }
+}

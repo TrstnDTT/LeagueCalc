@@ -1,0 +1,830 @@
+{
+ "id": "Anivia",
+ "bin": {
+  "Characters/Anivia/Spells/GlacialStormAbility/GlacialStormSpell": {
+   "mSpell": {}
+  },
+  "Characters/Anivia/Spells/GlacialStormAbility/GlacialStorm": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "DamagePerSecond",
+      "values": [
+       15,
+       30,
+       45,
+       60,
+       75,
+       90,
+       105
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BonusMultiplier",
+      "values": [
+       300,
+       300,
+       300,
+       300,
+       300,
+       300,
+       300
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ManaCostPerSecond",
+      "values": [
+       25,
+       35,
+       45,
+       55,
+       65,
+       75,
+       85
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "TickRate",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SlowAmount",
+      "values": [
+       20,
+       20,
+       30,
+       40,
+       50,
+       60,
+       70
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ChillDuration",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "GrowthTime",
+      "values": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AdditionalSlowPercentAtMax",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SlowDurationAtMaxMultiplier",
+      "values": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "LeashWarning",
+      "values": [
+       1000,
+       1000,
+       1000,
+       1000,
+       1000,
+       1000,
+       1000
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "LeashBreak",
+      "values": [
+       1000,
+       1000,
+       1000,
+       1000,
+       1000,
+       1000,
+       1000
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SlowPercentEmpoweredTT",
+      "values": [
+       15,
+       30,
+       45,
+       60,
+       75,
+       90,
+       105
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MinCooldown",
+      "values": [
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamagePerSecond": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mDataValue": "DamagePerSecond",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.125,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "EnhancedSlow": {
+      "mMultiplier": {
+       "mSubparts": [
+        {
+         "mSubparts": [
+          {
+           "mDataValue": "AdditionalSlowPercentAtMax",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          {
+           "mNumber": 1,
+           "__type": "NumberCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "SumOfSubPartsCalculationPart"
+      },
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mDataValue": "SlowAmount",
+        "__type": "NamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "EmpoweredDamagePerSecondTooltipOnly": {
+      "mMultiplier": {
+       "mNumber": 3,
+       "__type": "NumberCalculationPart"
+      },
+      "mSimpleTooltipCalculationDisplay": 6,
+      "tooltipOnly": true,
+      "mModifiedGameCalculation": "TotalDamagePerSecond",
+      "__type": "GameCalculationModified"
+     }
+    },
+    "mSpellTags": [
+     "Trait_Ultimate",
+     "Trait_DamageAbility",
+     "Trait_DoT",
+     "Trait_Toggle",
+     "Trait_Toggle",
+     "Trait_Target_Area",
+     "Trait_Ranged_Zone",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Anivia/Spells/RebirthMarkerAbility/RebirthMarker": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "Cooldown",
+      "values": [
+       240,
+       240,
+       240,
+       240,
+       240,
+       240,
+       240
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "BonusResists": {
+      "mFormulaParts": [
+       {
+        "mLevel1Value": -40,
+        "mBreakpoints": [
+         {
+          "mLevel": 5,
+          "mAdditionalBonusAtThisLevel": 15,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 8,
+          "mAdditionalBonusAtThisLevel": 15,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 12,
+          "mAdditionalBonusAtThisLevel": 15,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 15,
+          "mAdditionalBonusAtThisLevel": 15,
+          "__type": "Breakpoint"
+         }
+        ],
+        "__type": "ByCharLevelBreakpointsCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "BonusResistsTooltip": {
+      "mMultiplier": {
+       "mNumber": -1,
+       "__type": "NumberCalculationPart"
+      },
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mExpandedTooltipCalculationDisplay": 1,
+      "mModifiedGameCalculation": "BonusResists",
+      "__type": "GameCalculationModified"
+     }
+    }
+   }
+  },
+  "Characters/Anivia/Spells/FlashFrostAbility/FlashFrostSpell": {
+   "mSpell": {}
+  },
+  "Characters/Anivia/Spells/FlashFrostAbility/FlashFrost": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "PassthroughBaseDamage",
+      "values": [
+       30,
+       50,
+       70,
+       90,
+       110,
+       130,
+       150
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ExplosionBaseDamage",
+      "values": [
+       25,
+       60,
+       95,
+       130,
+       165,
+       200,
+       235
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StunDuration",
+      "values": [
+       1,
+       1.100000023841858,
+       1.2000000476837158,
+       1.2999999523162842,
+       1.399999976158142,
+       1.5,
+       1.600000023841858
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SlowDuration",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalPassthroughDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "PassthroughBaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.25,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "TotalExplosionDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "ExplosionBaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.44999998807907104,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_ImmobilizingCCSpell",
+     "Trait_DamageAbility",
+     "Trait_RecastOrReplaceSpell",
+     "Trait_Ranged_StopsFirstHit",
+     "Trait_Low_Damage",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Anivia/Spells/AniviaBasicAttack": {
+   "mSpell": {}
+  },
+  "Characters/Anivia/Spells/AniviaBasicAttack2": {
+   "mSpell": {}
+  },
+  "Characters/Anivia/Spells/FrostbiteAbility/Frostbite": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       30,
+       55,
+       80,
+       105,
+       130,
+       155,
+       180
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.550000011920929,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "EmpoweredDamage": {
+      "mMultiplier": {
+       "mNumber": 2,
+       "__type": "NumberCalculationPart"
+      },
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mModifiedGameCalculation": "TotalDamage",
+      "__type": "GameCalculationModified"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_SignatureSpell"
+    ]
+   }
+  },
+  "Characters/Anivia/Spells/AniviaCritAttack": {
+   "mSpell": {}
+  },
+  "Characters/Anivia/Spells/CrystallizeAbility/Crystallize": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "WallDuration",
+      "values": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "WallWidth",
+      "values": [
+       300,
+       400,
+       500,
+       600,
+       700,
+       800,
+       900
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "WallChunks",
+      "values": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ChampPushDistance",
+      "values": [
+       120,
+       120,
+       120,
+       120,
+       120,
+       120,
+       120
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "NonChampPushDistance",
+      "values": [
+       250,
+       250,
+       250,
+       250,
+       250,
+       250,
+       250
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellTags": [
+     "Trait_CreateTerrain"
+    ]
+   }
+  },
+  "Characters/Anivia/CharacterRecords/Root": {
+   "mCharacterName": "Anivia",
+   "baseHPModifiable": {
+    "baseValue": 550,
+    "__type": "ModifiableFloat"
+   },
+   "hpPerLevelModifiable": {
+    "baseValue": 92,
+    "__type": "ModifiableFloat"
+   },
+   "baseStaticHPRegenModifiable": {
+    "baseValue": 1.100000023841858,
+    "__type": "ModifiableFloat"
+   },
+   "hpRegenPerLevelModifiable": {
+    "baseValue": 0.10999999940395355,
+    "__type": "ModifiableFloat"
+   },
+   "healthBarHeight": 120,
+   "primaryAbilityResource": {
+    "arType": 0,
+    "{726ee5cd}": {
+     "baseValue": 495,
+     "__type": "ModifiableFloat"
+    },
+    "{6216bf7b}": {
+     "baseValue": 45,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 1.600000023841858,
+     "__type": "ModifiableFloat"
+    },
+    "{3a509002}": {
+     "baseValue": 0.1599999964237213,
+     "__type": "ModifiableFloat"
+    },
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "baseDamageModifiable": {
+    "baseValue": 51,
+    "__type": "ModifiableFloat"
+   },
+   "damagePerLevelModifiable": {
+    "baseValue": 3.200000047683716,
+    "__type": "ModifiableFloat"
+   },
+   "baseArmorModifiable": {
+    "baseValue": 19,
+    "__type": "ModifiableFloat"
+   },
+   "armorPerLevelModifiable": {
+    "baseValue": 4.099999904632568,
+    "__type": "ModifiableFloat"
+   },
+   "baseMR": {
+    "baseValue": 30,
+    "__type": "ModifiableFloat"
+   },
+   "mrPerLevel": {
+    "baseValue": 1.2999999523162842,
+    "__type": "ModifiableFloat"
+   },
+   "critDamageMultiplier": 2,
+   "baseMoveSpeedModifiable": {
+    "baseValue": 325,
+    "__type": "ModifiableFloat"
+   },
+   "attackRangeModifiable": {
+    "baseValue": 600,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedModifiable": {
+    "baseValue": 0.6579999923706055,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedRatioModifiable": {
+    "baseValue": 0.625,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedPerLevelModifiable": {
+    "baseValue": 1.6799999475479126,
+    "__type": "ModifiableFloat"
+   },
+   "mAdaptiveForceToAbilityPowerWeight": 1,
+   "acquisitionRange": 600,
+   "basicAttack": {
+    "mAttackDelayCastOffsetPercent": -0.10000000149011612,
+    "mAttackProbability": 0.6000000238418579,
+    "__type": "AttackSlotData"
+   },
+   "extraAttacks": [
+    {
+     "mAttackProbability": 0.4000000059604645,
+     "mAttackName": "AniviaBasicAttack2",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "critAttacks": [
+    {
+     "mAttackDelayCastOffsetPercent": -0.10000000149011612,
+     "mAttackName": "AniviaCritAttack",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "spellNames": [
+    "FlashFrostAbility/FlashFrost",
+    "CrystallizeAbility/Crystallize",
+    "FrostbiteAbility/Frostbite",
+    "GlacialStormAbility/GlacialStorm"
+   ],
+   "spells": [
+    "Characters/Anivia/Spells/FlashFrostAbility/FlashFrost",
+    "Characters/Anivia/Spells/CrystallizeAbility/Crystallize",
+    "Characters/Anivia/Spells/FrostbiteAbility/Frostbite",
+    "Characters/Anivia/Spells/GlacialStormAbility/GlacialStorm"
+   ],
+   "extraSpells": [
+    "FlashFrostSpell",
+    "GlacialStormSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell"
+   ],
+   "extraSpellsList": [
+    "Characters/Anivia/Spells/FlashFrostAbility/FlashFrostSpell",
+    "Characters/Anivia/Spells/GlacialStormAbility/GlacialStormSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell"
+   ],
+   "mAbilities": [
+    "Characters/Anivia/Spells/GlacialStormAbility",
+    "Characters/Anivia/Spells/FlashFrostAbility",
+    "Characters/Anivia/Spells/CrystallizeAbility",
+    "Characters/Anivia/Spells/FrostbiteAbility",
+    "Characters/Anivia/Spells/RebirthMarkerAbility"
+   ],
+   "passiveName": "game_character_passiveName_Anivia",
+   "passiveLuaName": "RebirthMarker",
+   "passiveToolTip": "game_character_passiveDescription_Anivia",
+   "passiveSpell": "RebirthMarker",
+   "passive1IconName": "assets/characters/anivia/hud/icons2d/anivia_p.dds",
+   "name": "game_character_displayname_Anivia",
+   "selectionHeight": 140,
+   "selectionRadius": 140,
+   "pathfindingCollisionRadius": 35,
+   "unitTagsString": "Champion",
+   "mEducationToolData": {
+    "firstItem": 1056,
+    "__type": "ToolEducationData"
+   },
+   "mAbilitySlotCC": [
+    14,
+    0,
+    0,
+    14
+   ],
+   "characterToolData": {
+    "spellData": [
+     {
+      "desc": "Anivia calls forth a gale of snow and ice that damages and chills units in a large area.  The storm may be called forth and cancelled at will.",
+      "displayName": "Glacial Storm",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "Anivia calls forth a gale of snow and ice that damages and chills units in a large area.  The storm may be called forth and cancelled at will.",
+      "displayName": "Glacial Storm",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "Anivia calls forth a gale of snow and ice that damages and chills units in a large area.  The storm may be called forth and cancelled at will.",
+      "displayName": "Glacial Storm",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "Anivia calls forth a gale of snow and ice that damages and chills units in a large area.  The storm may be called forth and cancelled at will.",
+      "displayName": "Glacial Storm",
+      "__type": "ToolSpellDesc"
+     }
+    ],
+    "mapAIPresence": {
+     "0": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "3": {
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "5": {
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     }
+    },
+    "passiveData": [
+     {
+      "name": "game_character_passiveName_Anivia",
+      "__type": "ToolPassiveData"
+     }
+    ],
+    "searchTags": "mage",
+    "{d1df3c3f}": "mage",
+    "championId": 34,
+    "roles": "MAGE",
+    "magicRank": 10,
+    "difficultyRank": 10,
+    "description": "game_character_description_Anivia",
+    "defenseRank": 4,
+    "botEnabled": true,
+    "botEnabledMM": true,
+    "attackRank": 1,
+    "__type": "CharacterToolData"
+   },
+   "platformEnabled": true,
+   "purchaseIdentities": [
+    "Ranged"
+   ],
+   "mPreferredPerkStyle": "Perks/Styles/Sorcery",
+   "mCharacterPassiveSpell": "Characters/Anivia/Spells/RebirthMarkerAbility/RebirthMarker",
+   "mCharacterPassiveBuffs": [
+    {
+     "mParentPassiveBuff": "Characters/Anivia/Spells/RebirthMarkerAbility/RebirthMarker",
+     "mComponentBuffs": [
+      "Characters/Anivia/Spells/RebirthMarkerAbility/RebirthCooldown",
+      "Characters/Anivia/Spells/RebirthMarkerAbility/RebirthReady"
+     ],
+     "__type": "CharacterPassiveData"
+    }
+   ],
+   "{c5c48b41}": 1,
+   "__type": "CharacterRecord"
+  }
+ },
+ "rcp": {
+  "id": 34,
+  "name": "Anivia",
+  "alias": "Anivia",
+  "passive": {
+   "name": "Rebirth",
+   "description": "Upon taking fatal damage, Anivia reverts to an egg and is reborn with full health."
+  },
+  "spells": [
+   {
+    "spellKey": "q",
+    "name": "Flash Frost",
+    "dynamicDescription": "Anivia fires a massive chunk of ice, dealing <magicDamage>@TotalPassthroughDamage@ magic damage</magicDamage> and <keywordMajor>Chilling</keywordMajor> enemies for @SlowDuration@ seconds, <status>Slowing</status> them by @Spell.GlacialStorm:SlowAmount@%. At the end of its range, the ice detonates, <status>Stunning</status> enemies for @StunDuration@ seconds and dealing <magicDamage>@TotalExplosionDamage@ magic damage</magicDamage>.<br><br>Anivia can <recast>Recast</recast> this ability while the ice flies to detonate it early.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "w",
+    "name": "Crystallize",
+    "dynamicDescription": "Anivia summons a wall of ice @WallWidth@ units wide. The wall lasts for @WallDuration@ seconds before it melts.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "e",
+    "name": "Frostbite",
+    "dynamicDescription": "Anivia blasts an enemy with a freezing wind, dealing <magicDamage>@TotalDamage@ magic damage</magicDamage>. Against <keywordMajor>Chilled</keywordMajor> enemies, Anivia deals <magicDamage>@EmpoweredDamage@ magic damage</magicDamage> instead.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "r",
+    "name": "Glacial Storm",
+    "dynamicDescription": "<toggle>Toggle:</toggle> Anivia calls forth a driving rain of ice and hail that <status>Slows</status> enemies by @SlowAmount@% and deals <magicDamage>@TotalDamagePerSecond@ magic damage per second</magicDamage>. The storm increases in size over @GrowthTime@ seconds.<br><br>When the storm is fully formed, it <keywordMajor>Chills</keywordMajor>, <status>Slows</status> by @SlowPercentEmpoweredTT@%, and does <magicDamage>@EmpoweredDamagePerSecondTooltipOnly@ magic damage per second</magicDamage> instead.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   }
+  ]
+ }
+}

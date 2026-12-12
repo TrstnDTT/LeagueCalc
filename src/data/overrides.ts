@@ -40,6 +40,54 @@ function value(a: AdaptedChampion, key: AbilityKey, name: string): number[] {
   return v;
 }
 
+/** How a separate hit lands when its tooltip wording does not say (see separateHits). */
+export type HowItLands =
+  /** Also hits the main target on every cast (Malzahar R zone around his target). */
+  | { always: true }
+  /** Lands only if this holds; default assumed met unless default is false (Swain R Demonflare). */
+  | { when: string; default?: boolean }
+  /** An alternative version of another hit, not extra damage (Ambessa W braced). isDefault: the combo uses it unless the step says otherwise. */
+  | { versionOf: string; isDefault?: boolean }
+  /** Never hits the main target: splash on others, ally damage, monster-only. The reason is required. */
+  | { ignore: string };
+
+/**
+ * Override for the separate hits the adapter could not classify in one ability ("several hits" in COVERAGE.md).
+ * One entry per unclear hit id. Throws if a hit is missing or is no longer unclear, so a reworded tooltip
+ * cannot leave a stale entry behind.
+ */
+export function separateHits(champion: string, key: AbilityKey, why: string, how: Record<string, HowItLands>): Override {
+  return {
+    champion,
+    why: `${key}: ${why}`,
+    apply(a) {
+      const ab = a.champion.abilities[key];
+      const fail = (msg: string) => new AdapterError(`override ${champion} ${key}: ${msg}; revisit src/data/overrides.ts`);
+      for (const [id, h] of Object.entries(how)) {
+        const hit = ab.hits.find((x) => x.id === id);
+        if (!hit) throw fail(`hit ${id} not found (hits: ${ab.hits.map((x) => x.id).join(', ')})`);
+        if (!hit.unclear) throw fail(`hit ${id} is no longer unclear, the adapter classifies it now; remove this entry`);
+        delete hit.unclear;
+        if ('when' in h) hit.condition = { label: h.when, default: h.default ?? true };
+        else if ('ignore' in h) ab.hits = ab.hits.filter((x) => x !== hit);
+        else if ('versionOf' in h) {
+          const target = ab.hits.find((x) => x.id === h.versionOf);
+          if (!target || target === hit || target.unclear) throw fail(`versionOf ${h.versionOf} must be another, already classified hit`);
+          if (target.range && h.isDefault) throw fail(`${h.versionOf} has a range, so a merged version cannot be its default`);
+          if (hit.range || hit.repeat || hit.condition) throw fail(`hit ${id} has its own range, repeat or condition, which a merged version would lose`);
+          const rename = (v: string) => (hit.variants.length === 1 ? hit.id : `${hit.id}.${v}`);
+          const merged = hit.variants.map((v) => ({ ...v, id: rename(v.id) }));
+          const clash = merged.find((v) => target.variants.some((t) => t.id === v.id));
+          if (clash) throw fail(`${h.versionOf} already has a version ${clash.id}`);
+          target.variants.push(...merged);
+          if (h.isDefault) target.defaultVariant = rename(hit.defaultVariant ?? hit.variants[0].id);
+          ab.hits = ab.hits.filter((x) => x !== hit);
+        }
+      }
+    },
+  };
+}
+
 export const OVERRIDES: Override[] = [
   {
     champion: 'Garen',
@@ -84,4 +132,24 @@ export const OVERRIDES: Override[] = [
       a.champion.abilities.P.hits.push({ id: 'TotalDamage', variants: [{ id: 'base', effects: [{ id: 'TotalDamage', damageType: 'magic', parts: resolveCalc(a.spells.P, 'TotalDamage') }] }] });
     },
   },
+
+  // Separate hits the tooltip wording does not classify. Unverified in game unless noted.
+  separateHits('Malphite', 'W', 'the aftershock hits enemies in a cone behind the target, not the target (unverified).', {
+    ThunderclapSplash: { ignore: 'splash on other enemies' },
+  }),
+  separateHits('Malzahar', 'R', 'the zone is created around his target, so it always hits it.', {
+    ZoneDamageTooltip: { always: true },
+  }),
+  separateHits('Anivia', 'Q', 'the ice detonates at the end of its range or on recast; the target is in the blast only if it is still near.', {
+    TotalExplosionDamage: { when: 'the ice detonates on the target' },
+  }),
+  separateHits('Swain', 'R', 'Demonflare is a later recast while transformed, not part of the first cast.', {
+    DemonflareDamageTotal: { when: 'Swain casts Demonflare' },
+  }),
+  separateHits('Ivern', 'W', 'allies get the empowered attacks; their damage is not Ivern\'s.', {
+    TotalAllyDamage: { ignore: 'ally damage' },
+  }),
+  separateHits('Ambessa', 'W', '"increases to" High if she braced against an enemy champion: the same slam, stronger.', {
+    Calc_Damage_High: { versionOf: 'Calc_Damage_Low', isDefault: true },
+  }),
 ];

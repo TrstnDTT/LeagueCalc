@@ -167,6 +167,14 @@ describe('hits: versions, ranges, repeats, conditions', () => {
     expect(notPoisoned.assumptions).toEqual([]);
   });
 
+  it('Anivia Q (override "when"): 90 pass-through + 130 explosion at Q3, explosion assumed; 90 when it does not detonate on the target', () => {
+    const anivia = buildChampion(rawChampion('Anivia'));
+    const r = early({ champion: anivia, steps: ['Q'] });
+    expect(r.hits.map((h) => h.total)).toEqual([90, 130]);
+    expect(r.assumptions).toEqual([{ step: 0, ability: 'Q', hit: 'TotalExplosionDamage', text: 'assumed: the ice detonates on the target' }]);
+    expect(early({ champion: anivia, steps: [{ ability: 'Q', hits: { TotalExplosionDamage: { when: false } } }] }).total).toBe(90);
+  });
+
   it('assumptions are collected across steps, with the step index', () => {
     const r = early({ champion: Cassiopeia, steps: ['E', 'E'] });
     expect(r.assumptions.map((a) => a.step)).toEqual([0, 1]);

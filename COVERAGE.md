@@ -11,8 +11,8 @@ Each ability is split into hits from its tooltip wording (src/data/cdragon/struc
 | | Champions |
 |---|---|
 | Resolve automatically | 29 |
-| Already covered with overrides/handlers | 3 (Garen, Jinx, Lux) |
-| Need overrides or handlers | 141 |
+| Already covered with overrides/handlers | 8 (Anivia, Garen, Ivern, Jinx, Lux, Malphite, Malzahar, Swain) |
+| Need overrides or handlers | 136 |
 | Total | 173 |
 
 Blocking issues by kind, across champions that need work:
@@ -21,7 +21,7 @@ Blocking issues by kind, across champions that need work:
 |---|---|
 | no damage type | 103 |
 | formula part | 84 |
-| several hits | 72 |
+| several hits | 66 |
 | percent value | 33 |
 | ranks | 11 |
 | missing value | 9 |
@@ -88,15 +88,15 @@ Blocking issues by kind, across champions that need work:
 | 29 | **unknown** | 1: Pyke | 6 | Pyke |
 | 31 | **unknown** | – | 3 | Urgot |
 
-## Champions that need work (141, least work first)
+## Champions that need work (136, least work first)
 
 Blocking = must be fixed before the champion can be shipped. Hints = likely needs a handler but does not stop the build.
 
 | Champion | Blocking | Hints | What is missing |
 |---|---|---|---|
 | Ahri | 1 | 0 | **R** missing value: rAPCoefficient |
+| Ambessa | 1 | 0 | **P** no damage type: passive formula(s) Calc_OnHit_Damage_Flat (rcp passive text is untagged) |
 | Amumu | 1 | 0 | **W** percent value: @TotalHealthDamage@% in "@BaseDamage@ plus @TotalHealthDamage@% max Health magic dama" |
-| Anivia | 1 | 0 | **Q** several hits: TotalExplosionDamage after TotalPassthroughDamage: no condition or "per second" wording |
 | Aurora | 1 | 0 | **P** no damage type: passive formula(s) ProcDamage (rcp passive text is untagged) |
 | Azir | 1 | 0 | **P** no damage type: passive formula(s) TowerDamage (rcp passive text is untagged) |
 | Bard | 1 | 0 | **P** no damage type: passive formula(s) MeepDamageNoChime, ChimesForSplashDamageUpgrade (rcp passive text is untagged) |
@@ -106,7 +106,6 @@ Blocking = must be fixed before the champion can be shipped. Hints = likely need
 | Gragas | 1 | 0 | **W** percent value: @MaxHPPercentDamage@% in "@MaxHPPercentDamage@% max Health magic damage" |
 | Illaoi | 1 | 0 | **Q** no damage type: formula(s) TentacleDamageTotal, DamageIncreaseTooltip but no damage tag in the tooltip |
 | Irelia | 1 | 0 | **R** several hits: ZoneDamage after MissileDamage: no condition or "per second" wording |
-| Ivern | 1 | 0 | **W** several hits: TotalAllyDamage after TotalDamage: no condition or "per second" wording |
 | JarvanIV | 1 | 0 | **E** formula part: EffectValueCalculationPart |
 | Jhin | 1 | 0 | **R** formula part: SumOfSubPartsCalculationPart |
 | Kalista | 1 | 0 | **W** percent value: @MaxHealthDamage*100@% in "@MaxHealthDamage*100@% max Health magic damage" |
@@ -116,7 +115,6 @@ Blocking = must be fixed before the champion can be shipped. Hints = likely need
 | Kennen | 1 | 0 | **W** formula part: StatBySubPartCalculationPart |
 | Leona | 1 | 0 | **P** no damage type: passive formula(s) TotalDamage (rcp passive text is untagged) |
 | Lillia | 1 | 0 | **P** no damage type: passive formula(s) MonsterDamageCap (rcp passive text is untagged) |
-| Malzahar | 1 | 0 | **R** several hits: ZoneDamageTooltip after TotalDamageTooltip: no condition or "per second" wording |
 | Morgana | 1 | 0 | **W** missing value: BaseApRatio |
 | Nunu | 1 | 0 | **P** no damage type: passive formula(s) CleaveDamage (rcp passive text is untagged) |
 | Ornn | 1 | 0 | **W** percent value: @MaxPercentHPPerTickTooltip@% in "@MaxPercentHPPerTickTooltip@% max Health magic damage" |
@@ -127,7 +125,6 @@ Blocking = must be fixed before the champion can be shipped. Hints = likely need
 | Singed | 1 | 0 | **E** percent value: @MaxHPDamage@% in "@BaseDamage@ plus @MaxHPDamage@% max Health magic damage" |
 | Sion | 1 | 0 | **W** percent value: @MaxHPDamageRatio@% in "@TotalDamage@ plus @MaxHPDamageRatio@% max Health magic dama" |
 | Sivir | 1 | 0 | **Q** formula part: SumOfSubPartsCalculationPart |
-| Swain | 1 | 0 | **R** several hits: DemonflareDamageTotal after DamageCalc: no condition or "per second" wording |
 | Taliyah | 1 | 0 | **E** several hits: DetonationDamage after ScatterDamage: no condition or "per second" wording |
 | Thresh | 1 | 0 | **E** formula part: BuffCounterByCoefficientCalculationPart |
 | Tristana | 1 | 0 | **E** formula part: StatBySubPartCalculationPart |
@@ -135,10 +132,8 @@ Blocking = must be fixed before the champion can be shipped. Hints = likely need
 | Vex | 1 | 0 | **R** no damage type: formula(s) RDamageCalc, RecastDamageCalc but no damage tag in the tooltip |
 | Zac | 1 | 0 | **R** several hits: DamagePerSubsequentBounce after DamagePerBounce: no condition or "per second" wording |
 | Zyra | 1 | 0 | **P** no damage type: passive formula(s) PlantDamage (rcp passive text is untagged) |
-| Malphite | 1 | 1 | **W** several hits: ThunderclapSplash after TotalBonusDamage: no condition or "per second" wording<br>**W** runtime value: tooltip shows a value the game computes (@fN@), often hit count or stacks |
 | Aatrox | 2 | 0 | **Q** formula part: SumOfSubPartsCalculationPart<br>**P** no damage type: passive formula(s) PDamage, MonsterDamageCap (rcp passive text is untagged) |
 | Akali | 2 | 0 | **E** several hits: E2DamageCalc after E1Damage: no condition or "per second" wording<br>**P** no damage type: passive formula(s) Damage (rcp passive text is untagged) |
-| Ambessa | 2 | 0 | **W** several hits: Calc_Damage_High after Calc_Damage_Low: no condition or "per second" wording<br>**P** no damage type: passive formula(s) Calc_OnHit_Damage_Flat (rcp passive text is untagged) |
 | Ashe | 2 | 0 | **P** no damage type: passive formula(s) DamageBonus (rcp passive text is untagged)<br>**P** formula part: StatBySubPartCalculationPart |
 | AurelionSol | 2 | 0 | **Q** formula part: BuffCounterByNamedDataValueCalculationPart<br>**R** several hits: R2Damage; ShockwaveDamage after MaxDamageTooltip: no condition or "per second" wording |
 | Camille | 2 | 0 | **Q** missing value: tADRatio<br>**R** percent value: @RPercentCurrentHPDamage@% in "@RPercentCurrentHPDamage@% current Health magic damage" |

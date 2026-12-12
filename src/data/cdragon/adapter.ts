@@ -113,6 +113,7 @@ function breakpoints(raw: Record<string, unknown>, where: string): number[] {
 export const SUPPORTED_PART_TYPES = [
   'NamedDataValueCalculationPart', 'NumberCalculationPart', 'StatByNamedDataValueCalculationPart', 'StatByCoefficientCalculationPart',
   'ByCharLevelFormulaCalculationPart', 'ByCharLevelBreakpointsCalculationPart', 'ByCharLevelInterpolationCalculationPart',
+  'GameCalculationModified', // a whole formula, handled in resolveCalc
 ];
 
 function resolvePart(raw: unknown, ctx: SpellContext, where: string): Part {
@@ -144,11 +145,19 @@ function resolvePart(raw: unknown, ctx: SpellContext, where: string): Part {
 }
 
 /** Resolve a named spell calculation into additive parts. */
-export function resolveCalc(ctx: SpellContext, name: string): Part[] {
+export function resolveCalc(ctx: SpellContext, name: string, seen: string[] = []): Part[] {
   const where = `${ctx.where} ${name}`;
-  const calc = z.looseObject({ __type: z.string(), mFormulaParts: z.array(z.unknown()).default([]), mMultiplier: z.unknown().optional() }).parse(ctx.calcs[name]);
-  if (calc.__type !== 'GameCalculation') throw new AdapterError(`${where}: ${calc.__type} is not supported. Add an override.`);
-  const parts = calc.mFormulaParts.map((p) => resolvePart(p, ctx, where));
+  if (!(name in ctx.calcs)) throw new AdapterError(`${where}: formula not found`);
+  if (seen.includes(name)) throw new AdapterError(`${where}: formula refers to itself (${[...seen, name].join(' -> ')})`);
+  const calc = z.looseObject({
+    __type: z.string(), mFormulaParts: z.array(z.unknown()).default([]), mMultiplier: z.unknown().optional(), mModifiedGameCalculation: z.string().optional(),
+  }).parse(ctx.calcs[name]);
+  let parts: Part[];
+  if (calc.__type === 'GameCalculation') parts = calc.mFormulaParts.map((p) => resolvePart(p, ctx, where));
+  // Another formula of the same spell times mMultiplier, e.g. Veigar R MaxDamage = 2 x MinDamage.
+  else if (calc.__type === 'GameCalculationModified' && calc.mModifiedGameCalculation && calc.mMultiplier !== undefined)
+    parts = resolveCalc(ctx, calc.mModifiedGameCalculation, [...seen, name]);
+  else throw new AdapterError(`${where}: ${calc.__type} is not supported. Add an override.`);
   if (calc.mMultiplier === undefined) return parts;
   const m = resolvePart(calc.mMultiplier, ctx, `${where} multiplier`);
   if (m.kind !== 'rank') throw new AdapterError(`${where}: multiplier must be a number or per-rank value`);

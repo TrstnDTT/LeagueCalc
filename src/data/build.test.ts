@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { CHAMPION_HANDLERS } from '../engine/handlers/champions.ts';
 import { effectValue } from '../engine/formula.ts';
 import { statsAt } from '../engine/stats.ts';
-import type { AbilityKey, Champion, Item } from '../engine/types.ts';
+import type { AbilityKey, Champion, Item, Part } from '../engine/types.ts';
 import { rawChampion, rawItems } from './__fixtures__/load.ts';
-import { AdapterError, adaptChampion, adaptItems, resolveCalc, spellContext, type SpellContext } from './cdragon/adapter.ts';
+import { AdapterError, adaptChampion, adaptItems, effectsFromTooltip, resolveCalc, spellContext, type SpellContext } from './cdragon/adapter.ts';
 import { buildChampion } from './build.ts';
 
 const { cdragon, ddragon } = rawItems();
@@ -142,6 +142,39 @@ describe('model shape', () => {
     expect(g.abilities.E.effects.map((e) => e.id)).toEqual(['TotalDamage']);
     const m = CHAMPION_HANDLERS.Garen.damageMultiplier!.E!({ ability: g.abilities.E, rank: 1, stats: statsAt(g, 1) });
     expect(m).toBeGreaterThan(1);
+  });
+});
+
+describe('GameCalculationModified (another formula x multiplier)', () => {
+  const spell = (id: string, key: 'Q' | 'R', path: string) =>
+    spellContext(rawChampion(id).bin, `Characters/${id}/Spells/${path}`, key === 'R' ? 3 : 5, `${id} ${key}`);
+  const tooltipOf = (id: string, key: string) =>
+    (rawChampion(id).rcp as { spells: { spellKey: string; dynamicDescription: string }[] }).spells.find((s) => s.spellKey === key)!.dynamicDescription;
+  const vals = (parts: Part[]) => parts.map((p) => ({ ...p, values: p.values.map((v) => +v.toFixed(4)) }));
+
+  it('Veigar R: MaxDamage = MinDamage x 2 (NumberCalculationPart multiplier)', () => {
+    const ctx = spell('Veigar', 'R', 'VeigarRAbility/VeigarR');
+    expect(vals(resolveCalc(ctx, 'MaxDamage'))).toEqual([
+      { kind: 'rank', values: [350, 500, 650] }, // BaseDamage 175/250/325 x 2
+      { kind: 'stat', stat: 'ap', scope: 'total', values: [1.3, 1.4, 1.5] }, // APRatio 0.65/0.7/0.75 x 2
+    ]);
+    expect(effectsFromTooltip(tooltipOf('Veigar', 'r'), ctx).map((e) => [e.id, e.damageType])).toEqual([['MinDamage', 'magic'], ['MaxDamage', 'magic']]);
+  });
+
+  it('Vi Q: MaxDamageTooltip = TotalDamage x MaxDamageMult (data value multiplier, 2.5)', () => {
+    const ctx = spell('Vi', 'Q', 'ViQAbility/ViQ');
+    expect(vals(resolveCalc(ctx, 'MaxDamageTooltip'))).toEqual([
+      { kind: 'rank', values: [100, 150, 200, 250, 300] }, // MinDamage 40..120 x 2.5
+      { kind: 'stat', stat: 'ad', scope: 'bonus', values: [1.5, 1.5, 1.5, 1.5, 1.5] }, // ADRatio 0.6 x 2.5
+    ]);
+    expect(effectsFromTooltip(tooltipOf('Vi', 'q'), ctx).map((e) => [e.id, e.damageType])).toEqual([['TotalDamage', 'physical'], ['MaxDamageTooltip', 'physical']]);
+  });
+
+  it('missing or self-referencing base formula throws', () => {
+    const ctx = (calcs: Record<string, unknown>): SpellContext => ({ where: 'Test X', maxRank: 1, values: {}, tags: [], calcs });
+    const mod = (of: string) => ({ __type: 'GameCalculationModified', mModifiedGameCalculation: of, mMultiplier: { __type: 'NumberCalculationPart', mNumber: 2 } });
+    expect(() => resolveCalc(ctx({ A: mod('Gone') }), 'A')).toThrow(/Gone: formula not found/);
+    expect(() => resolveCalc(ctx({ A: mod('B'), B: mod('A') }), 'A')).toThrow(/A -> B -> A/);
   });
 });
 

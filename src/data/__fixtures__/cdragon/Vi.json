@@ -1,0 +1,1076 @@
+{
+ "id": "Vi",
+ "bin": {
+  "Characters/Vi/Spells/ViRAbility/ViR": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "RBaseSpeed",
+      "values": [
+       800,
+       800,
+       800,
+       800,
+       800,
+       800,
+       800
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RStunDuration",
+      "values": [
+       1.2999999523162842,
+       1.2999999523162842,
+       1.2999999523162842,
+       1.2999999523162842,
+       1.2999999523162842,
+       1.2999999523162842,
+       1.2999999523162842
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RBaseDamage",
+      "values": [
+       50,
+       150,
+       250,
+       350,
+       450,
+       550,
+       650
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SecondaryTargetDamageMultiplier",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SecondaryTargetKnockbackDistance",
+      "values": [
+       350,
+       350,
+       350,
+       350,
+       350,
+       350,
+       350
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SecondaryTargetStunDuration",
+      "values": [
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SecondaryTargetKnockbackDuration",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RBonusADRatio",
+      "values": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "Damage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "RBaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mDataValue": "RBonusADRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "SecondaryTargetDamage": {
+      "mMultiplier": {
+       "mDataValue": "SecondaryTargetDamageMultiplier",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      "mModifiedGameCalculation": "Damage",
+      "__type": "GameCalculationModified"
+     }
+    },
+    "mSpellTags": [
+     "Trait_Ultimate",
+     "PositiveEffect_MoveBlock",
+     "Trait_ChannelSpell",
+     "Trait_ImmobilizingCCSpell",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Vi/Spells/ViEFx": {
+   "mSpell": {}
+  },
+  "Characters/Vi/Spells/ViRHit": {
+   "mSpell": {}
+  },
+  "Characters/Vi/Spells/ViQAbility/ViQ": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "KnockbackDuration",
+      "values": [
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MinDamage",
+      "values": [
+       20,
+       40,
+       60,
+       80,
+       100,
+       120,
+       140
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxDamageMult",
+      "values": [
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MinionDamageMult",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MinDashRange",
+      "values": [
+       250,
+       250,
+       250,
+       250,
+       250,
+       250,
+       250
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ExtraDashRangeAtMaxCharge",
+      "values": [
+       475,
+       475,
+       475,
+       475,
+       475,
+       475,
+       475
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DashWallCheating",
+      "values": [
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ADRatio",
+      "values": [
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "CanceledRefundTime",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ManaRefundPercent",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SelfSlow",
+      "values": [
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ChargeDuration",
+      "values": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "VFXChargeDuration",
+      "values": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "MinDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mDataValue": "ADRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MaxDamageTooltip": {
+      "mMultiplier": {
+       "mDataValue": "MaxDamageMult",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      "mModifiedGameCalculation": "TotalDamage",
+      "__type": "GameCalculationModified"
+     }
+    },
+    "mSpellTags": [
+     "PositiveEffect_MoveBlock",
+     "Trait_ChannelSpell",
+     "Trait_ImmobilizingCCSpell",
+     "Trait_DamageAbility",
+     "Trait_KnockBack",
+     "Trait_RecastOrReplaceSpell",
+     "Trait_SignatureSpell",
+     "Trait_Strike",
+     "Trait_Melee_BigWindup"
+    ]
+   }
+  },
+  "Characters/Vi/Spells/ViEAbility/ViE": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "ADRatio",
+      "values": [
+       1.100000023841858,
+       1.100000023841858,
+       1.100000023841858,
+       1.100000023841858,
+       1.100000023841858,
+       1.100000023841858,
+       1.100000023841858
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BaseDamage",
+      "values": [
+       -15,
+       10,
+       35,
+       60,
+       85,
+       110,
+       135
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "UnnamedEffectAmount0",
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BonusRange",
+      "values": [
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AttackBuffDuration",
+      "values": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StaticCooldown",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamageTooltip": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mDataValue": "ADRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 1,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "{36ebd3cf}": {
+      "mFormulaParts": [
+       {
+        "mStat": 9,
+        "mCoefficient": 1,
+        "__type": "StatByCoefficientCalculationPart"
+       },
+       {
+        "mNumber": -1,
+        "__type": "NumberCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_AttackReset",
+     "Trait_DamageAbility",
+     "Trait_Strike",
+     "Trait_Ammo",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Vi/Spells/ViPassiveAbility/ViPassive": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "ShieldDuration",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "CDReductionOn3Hit",
+      "values": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalShield": {
+      "mFormulaParts": [
+       {
+        "mStat": 12,
+        "mCoefficient": 0.10000000149011612,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "ShieldCooldown": {
+      "mFormulaParts": [
+       {
+        "mLevel1Value": 16,
+        "mInitialBonusPerLevel": -0.5,
+        "mBreakpoints": [
+         {
+          "mLevel": 10,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 19,
+          "mAdditionalBonusAtThisLevel": -6,
+          "__type": "Breakpoint"
+         }
+        ],
+        "__type": "ByCharLevelBreakpointsCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    }
+   }
+  },
+  "Characters/Vi/Spells/ViRMissile": {
+   "mSpell": {}
+  },
+  "Characters/Vi/Spells/ViQDash": {
+   "mSpell": {}
+  },
+  "Characters/Vi/Spells/ViQLaunch": {
+   "mSpell": {}
+  },
+  "Characters/Vi/Spells/ViRDunk": {
+   "mSpell": {}
+  },
+  "Characters/Vi/Spells/ViEArea": {
+   "mSpell": {}
+  },
+  "Characters/Vi/Spells/ViQMissile": {
+   "mSpell": {}
+  },
+  "Characters/Vi/Spells/ViCritAttack": {
+   "mSpell": {}
+  },
+  "Characters/Vi/Spells/ViEAttack": {
+   "mSpell": {}
+  },
+  "Characters/Vi/Spells/ViBasicAttack3": {
+   "mSpell": {}
+  },
+  "Characters/Vi/Spells/ViBasicAttack2": {
+   "mSpell": {}
+  },
+  "Characters/Vi/Spells/ViWAbility/ViW": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "ADCoefficient",
+      "values": [
+       0.03500000014901161,
+       0.03500000014901161,
+       0.03500000014901161,
+       0.03500000014901161,
+       0.03500000014901161,
+       0.03500000014901161,
+       0.03500000014901161
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxHealthDamage",
+      "values": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SharedBuffsDuration",
+      "values": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AttackSpeed",
+      "values": [
+       25,
+       30,
+       35,
+       40,
+       45,
+       50,
+       55
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ShredAmount",
+      "values": [
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MonsterDamageCap",
+      "values": [
+       300,
+       300,
+       300,
+       300,
+       300,
+       300,
+       300
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MarkerBuffDuration",
+      "values": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StacksBeforeEffect",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamageTooltip": {
+      "mMultiplier": {
+       "mNumber": 0.009999999776482582,
+       "__type": "NumberCalculationPart"
+      },
+      "mFormulaParts": [
+       {
+        "mDataValue": "MaxHealthDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mDataValue": "ADCoefficient",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_PassiveSlot",
+     "Trait_NoCooldown",
+     "Trait_Low_Damage"
+    ]
+   }
+  },
+  "Characters/Vi/Spells/ViBasicAttack": {
+   "mSpell": {}
+  },
+  "{1cbfc886}": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BonusDamagePerc",
+      "values": [
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "Distance",
+      "values": [
+       1000,
+       1000,
+       1000,
+       1000,
+       1000,
+       1000,
+       1000
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "HealthThreshold",
+      "values": [
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BonusMS",
+      "values": [
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224
+      ],
+      "__type": "SpellDataValue"
+     }
+    ]
+   }
+  },
+  "{437a3f4d}": {
+   "mSpell": {}
+  },
+  "{5e47c1bb}": {
+   "mSpell": {}
+  },
+  "{6d7dc027}": {
+   "mSpell": {}
+  },
+  "Characters/Vi/CharacterRecords/Root": {
+   "mCharacterName": "Vi",
+   "baseHPModifiable": {
+    "baseValue": 655,
+    "__type": "ModifiableFloat"
+   },
+   "hpPerLevelModifiable": {
+    "baseValue": 105,
+    "__type": "ModifiableFloat"
+   },
+   "baseStaticHPRegenModifiable": {
+    "baseValue": 2,
+    "__type": "ModifiableFloat"
+   },
+   "hpRegenPerLevelModifiable": {
+    "baseValue": 0.20000000298023224,
+    "__type": "ModifiableFloat"
+   },
+   "healthBarHeight": 110,
+   "primaryAbilityResource": {
+    "arType": 0,
+    "{726ee5cd}": {
+     "baseValue": 295,
+     "__type": "ModifiableFloat"
+    },
+    "{6216bf7b}": {
+     "baseValue": 65,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 1.600000023841858,
+     "__type": "ModifiableFloat"
+    },
+    "{3a509002}": {
+     "baseValue": 0.12999999523162842,
+     "__type": "ModifiableFloat"
+    },
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "baseDamageModifiable": {
+    "baseValue": 61,
+    "__type": "ModifiableFloat"
+   },
+   "damagePerLevelModifiable": {
+    "baseValue": 3.9000000953674316,
+    "__type": "ModifiableFloat"
+   },
+   "baseArmorModifiable": {
+    "baseValue": 30,
+    "__type": "ModifiableFloat"
+   },
+   "armorPerLevelModifiable": {
+    "baseValue": 4.699999809265137,
+    "__type": "ModifiableFloat"
+   },
+   "baseMR": {
+    "baseValue": 32,
+    "__type": "ModifiableFloat"
+   },
+   "mrPerLevel": {
+    "baseValue": 2.049999952316284,
+    "__type": "ModifiableFloat"
+   },
+   "critDamageMultiplier": 2,
+   "baseMoveSpeedModifiable": {
+    "baseValue": 340,
+    "__type": "ModifiableFloat"
+   },
+   "attackRangeModifiable": {
+    "baseValue": 125,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedModifiable": {
+    "baseValue": 0.6439999938011169,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedRatioModifiable": {
+    "baseValue": 0.6439999938011169,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedPerLevelModifiable": {
+    "baseValue": 2,
+    "__type": "ModifiableFloat"
+   },
+   "acquisitionRange": 600,
+   "basicAttack": {
+    "mAttackTotalTime": 1.600000023841858,
+    "mAttackCastTime": 0.36000001430511475,
+    "mAttackProbability": 0.4000000059604645,
+    "__type": "AttackSlotData"
+   },
+   "extraAttacks": [
+    {
+     "mAttackProbability": 0.30000001192092896,
+     "__type": "AttackSlotData"
+    },
+    {
+     "mAttackProbability": 0.30000001192092896,
+     "__type": "AttackSlotData"
+    }
+   ],
+   "critAttacks": [
+    {
+     "__type": "AttackSlotData"
+    }
+   ],
+   "spellNames": [
+    "ViQAbility/ViQ",
+    "ViWAbility/ViW",
+    "ViEAbility/ViE",
+    "ViRAbility/ViR"
+   ],
+   "spells": [
+    "Characters/Vi/Spells/ViQAbility/ViQ",
+    "Characters/Vi/Spells/ViWAbility/ViW",
+    "Characters/Vi/Spells/ViEAbility/ViE",
+    "Characters/Vi/Spells/ViRAbility/ViR"
+   ],
+   "extraSpells": [
+    "BaseSpell",
+    "ViRMissile",
+    "BaseSpell",
+    "ViEArea",
+    "ViRDunk",
+    "ViEAttack",
+    "ViEFx",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell"
+   ],
+   "extraSpellsList": [
+    "Shared/Spells/BaseSpell",
+    "Characters/Vi/Spells/ViRMissile",
+    "Shared/Spells/BaseSpell",
+    "Characters/Vi/Spells/ViEArea",
+    "Characters/Vi/Spells/ViRDunk",
+    "Characters/Vi/Spells/ViEAttack",
+    "Characters/Vi/Spells/ViEFx",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell"
+   ],
+   "mAbilities": [
+    "Characters/Vi/Spells/ViQAbility",
+    "Characters/Vi/Spells/ViWAbility",
+    "Characters/Vi/Spells/ViEAbility",
+    "Characters/Vi/Spells/ViRAbility",
+    "Characters/Vi/Spells/ViPassiveAbility"
+   ],
+   "passiveName": "game_character_passiveName_Vi",
+   "passiveLuaName": "ViPassiveMarker",
+   "passiveToolTip": "game_character_passiveDescription_Vi",
+   "passive1IconName": "assets/characters/vi/hud/icons2d/vipassive.dds",
+   "name": "game_character_displayname_Vi",
+   "mUseCCAnimations": true,
+   "selectionHeight": 100,
+   "selectionRadius": 100,
+   "pathfindingCollisionRadius": 35,
+   "{eb74898c}": 0,
+   "unitTagsString": "Champion",
+   "mEducationToolData": {
+    "firstItem": 1055,
+    "skillOrder": 2,
+    "__type": "ToolEducationData"
+   },
+   "mAbilitySlotCC": [
+    0,
+    0,
+    0,
+    8
+   ],
+   "characterToolData": {
+    "mapAIPresence": {
+     "0": {
+      "medium": true,
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "3": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "4": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "5": {
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     }
+    },
+    "passiveData": [
+     {
+      "name": "game_character_passiveName_Vi",
+      "__type": "ToolPassiveData"
+     }
+    ],
+    "searchTags": "fighter",
+    "searchTagsSecondary": "assassin",
+    "{d1df3c3f}": "fighter",
+    "{f693457b}": "assassin",
+    "championId": 254,
+    "roles": "BRAWLER",
+    "magicRank": 3,
+    "difficultyRank": 4,
+    "description": "game_character_description_Vi",
+    "defenseRank": 5,
+    "classification": "Deadly",
+    "ChasingAttackRangePercent": 0.30000001192092896,
+    "botEnabled": true,
+    "botEnabledMM": true,
+    "attackRank": 8,
+    "__type": "CharacterToolData"
+   },
+   "platformEnabled": true,
+   "flags": 8398088,
+   "purchaseIdentities": [
+    "Melee"
+   ],
+   "mPreferredPerkStyle": "Perks/Styles/Resolve",
+   "mCharacterPassiveSpell": "Characters/Vi/Spells/ViPassiveAbility/ViPassive",
+   "mCharacterPassiveBuffs": [
+    {
+     "mParentPassiveBuff": "Characters/Vi/Spells/ViPassiveAbility/ViPassive",
+     "mComponentBuffs": [
+      "Characters/Vi/Spells/ViPassiveReady"
+     ],
+     "__type": "CharacterPassiveData"
+    },
+    {
+     "mParentPassiveBuff": "Characters/Vi/Spells/ViRunCycleManager",
+     "__type": "CharacterPassiveData"
+    }
+   ],
+   "{c5c48b41}": 1,
+   "__type": "CharacterRecord"
+  }
+ },
+ "rcp": {
+  "id": 254,
+  "name": "Vi",
+  "alias": "Vi",
+  "passive": {
+   "name": "Blast Shield",
+   "description": "Vi charges a shield over time. The shield can be activated by hitting an enemy with an ability."
+  },
+  "spells": [
+   {
+    "spellKey": "q",
+    "name": "Vault Breaker",
+    "dynamicDescription": "<charge>Begin Charging:</charge> Vi begins charging a powerful punch, <status>Slowing</status> herself by @SelfSlow@%.<br><br><release>Release:</release> Vi dashes forward dealing between <physicalDamage>@TotalDamage@ and @MaxDamageTooltip@ physical damage</physicalDamage> based on charge time and applying <spellName>Denting Blows</spellName> to all enemies hit. Vi stops upon colliding with an enemy champion, and <status>Knocks</status> them <status>Back</status>.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "w",
+    "name": "Denting Blows",
+    "dynamicDescription": "<spellPassive>Passive:</spellPassive> Every 3rd Attack on the same target deals an additional <physicalDamage>@TotalDamageTooltip@ max Health physical damage</physicalDamage>, removes <scaleArmor>@ShredAmount@% Armor</scaleArmor> and grants Vi <attackSpeed>@AttackSpeed@% Attack Speed</attackSpeed> for @SharedBuffsDuration@ seconds. It also reduces the remaining Cooldown of <spellName>Blast Shield</spellName> by @spell.ViPassive:CDReductionOn3Hit@ seconds.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "e",
+    "name": "Relentless Force",
+    "dynamicDescription": "Vi's next Attack deals <physicalDamage>@TotalDamageTooltip@ physical damage</physicalDamage> to the target and enemies behind them.<br><br>This Ability has 2 charges (@AmmoRechargeTime@ second refresh).@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "r",
+    "name": "Cease and Desist",
+    "dynamicDescription": "Vi singles out an enemy champion, revealing them and dashing unstoppably towards them. Upon reaching them, Vi <status>Knocks</status> them <status>Up</status> for @RStunDuration@ seconds and deals <physicalDamage>@Damage@ physical damage</physicalDamage>.<br><br>Any other enemies Vi collides with are dealt damage, knocked aside, and <status>Stunned</status> for @SecondaryTargetStunDuration@ seconds.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   }
+  ]
+ }
+}

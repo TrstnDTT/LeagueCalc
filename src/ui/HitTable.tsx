@@ -26,7 +26,7 @@ export function HitTable({ hits, assumptions, label, active, onActive }: {
           return (
             <tr key={i} className={active === i ? 'active' : undefined} onMouseEnter={() => onActive(i)}>
               <td>{h.step + 1}</td>
-              <td>{label(h)}{m.length > 0 && <sup className="mark" aria-label={`assumption ${m.join(', ')}`}>{m.join(',')}</sup>}</td>
+              <td>{label(h)}{m.length > 0 && <sup className="mark"><span className="sr-only">assumption </span>{m.join(',')}</sup>}</td>
               {DAMAGE_TYPES.map((t) => <td key={t}>{h.dealt[t] ? fmt(h.dealt[t]) : ''}</td>)}
               <td className="sum">{fmt(h.total)}</td>
             </tr>

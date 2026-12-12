@@ -28,6 +28,8 @@ describe('toComboInput', () => {
     expect(() => toComboInput(form({ level: 0 }), champion, items)).toThrow('Level must be a number of at least 1');
     expect(() => toComboInput(form({}, { currentHp: 2500 }), champion, items)).toThrow('above max HP');
     expect(() => toComboInput(form({ itemIds: ['nope'] }), champion, items)).toThrow('Unknown item nope');
+    expect(() => toComboInput(form({ ranks: { Q: 5, W: NaN, E: 5, R: 3 } }), champion, items)).toThrow('W rank must be a number of at least 0');
+    expect(() => toComboInput(form({}, { currentHp: 0 }), champion, items)).toThrow('Target current HP must be a number of at least 1');
   });
 });
 

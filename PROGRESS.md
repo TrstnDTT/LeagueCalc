@@ -80,8 +80,26 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Verified: typecheck clean, lint clean, 126 tests pass, `npm run build` ok. Browser pane: live region text "1,357 damage, 643 HP left" (Garen); W rank 9 puts the error in the same live node, back to 5 restores the total in that node; no `role=alert` left; step tool buttons labelled with the right disabled states; clicking "Remove step 1" removes it; Lux and Jinx update the live text; layout unchanged.
 - Next / open questions: user test; commit (public/data goes with the UI); reviewer nice-to-haves 5-10 open. Screen-reader behaviour itself not tested.
 
+## 2026-12-12 22:40 - Commit Phase 4 UI
+- Changed: committed the UI, fonts, regenerated `public/data` champion JSON, template removals, `.claude/launch.json`, NOTES and PROGRESS as fe10bd0; NOTES status now says committed.
+- Why: user asked to commit.
+- Verified: working tree clean after the commit (before this note); checks as in the 22:30 entry.
+- Next / open questions: user test; reviewer nice-to-haves 5-10.
+
+## 2026-12-12 22:55 - Reviewer nice-to-haves 5-10
+- Changed: `src/ui/form.ts` (each rank checked as a number, readable message for an empty field; current HP at least 1); `src/ui/form.test.ts` (both cases); `src/App.tsx` (no result for an empty combo; champion load errors ignored once stale, shown inline after the first champion, cleared on the next successful load); `src/ui/HitTable.tsx` (assumption marker uses visually hidden "assumption" text instead of `aria-label` on `<sup>`); `src/ui/ComboStrip.tsx` (`aria-keyshortcuts` includes Backspace).
+- Why: reviewer agent findings 5-10, user asked to fix them.
+- Verified: typecheck clean, lint clean, 126 tests pass, `npm run build` ok. Browser pane: empty Q rank -> "Q rank must be a number of at least 0"; current HP 0 -> "Target current HP must be a number of at least 1"; Clear -> no summary, empty live region, hint shown; adding Q gives 205; Lux fetch forced to 500 -> inline error, page and focus kept; switching to Jinx clears it; marker reads "assumption 1" to screen readers and still shows "1".
+- Next / open questions: user test; commit when asked. Open: the champion select runs ahead of the loaded champion during a switch or after a failed load.
+
 ## 2026-12-12 22:35 - Formula parts: Sum, Product, StatBySubPart, EffectValue (uncommitted)
 - Changed: `src/data/cdragon/adapter.ts`: `resolvePart` returns a list of parts; `times()`/`product()` multiply parts out; the four part types; `GameCalculationModified` multipliers go through the same product (a per-rank multiplier on a level part now works instead of throwing); missing sub-parts throw an `AdapterError`. `src/engine/types.ts`, `formula.ts`, `src/data/schema.ts`: optional `byLevel` factor on rank/stat/targetHealth parts. `scripts/data-update.ts`: fixtures keep `mEffectAmount`; new fixtures Fizz, JarvanIV, Riven, Aatrox (all fixtures regenerated, same patch). `src/data/build.test.ts`: 9 tests. `COVERAGE.md`, `NOTES.md`.
 - Why: next step 1 in NOTES; user asked for the formula parts plus a reviewer run.
 - Verified: typecheck clean, lint clean, 135 tests pass. Hand-computed: Fizz Q 40 + 55% AP, Jarvan IV E 240 + 80% AP (EffectValue index from 1 matches the game's 80-240), Riven P 30% -> 45% AD by level, Aatrox Q edge x1.75. Coverage 29 -> 31 automatic (JarvanIV, Jhin), "formula part" blockers 84 -> 21; "stat code" 5 -> 29 and "several hits" 66 -> 71 because more formulas resolve. Reviewer agent: code correct; fixed its findings (docs, multiplier test, AdapterError for missing sub-parts, more refusal tests).
 - Next / open questions: stat codes 8 and 9 are now the cheapest unblock; products of two stats (Tahm Kench P, Volibear W) need overrides; Udyr's `NumberCalculationPart` without `mNumber` still gives a raw zod error (pre-existing, Udyr is blocked by ranks anyway). Riven's 30-45% is from the data, not checked in game.
+
+## 2026-12-12 23:10 - Retryable champion pick, both errors shown
+- Changed: `src/App.tsx`: `championId` state replaced by a `pick` object (new object per pick, so the same champion can be retried); the dropdown shows the loaded champion's id; load error and form error are joined instead of the load error hiding the other.
+- Why: ponytail-review findings 1 and 2 on the 5-10 fixes.
+- Verified: typecheck clean, lint clean, 135 tests pass (count includes the other session's new tests), `npm run build` ok. Browser pane: Lux forced to 500 -> dropdown back on Garen, inline error, focus on the select; W rank 9 then shows both messages; picking Lux again fetched it again (2 calls); with fetch restored Lux loads (797), error gone; Jinx 509 and Garen 1,357 still right.
+- Next / open questions: user test; commit when asked (UI files and NOTES/PROGRESS only).

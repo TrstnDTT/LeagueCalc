@@ -14,7 +14,8 @@ import { TargetPanel } from './ui/TargetPanel.tsx';
 export default function App() {
   const [manifest, setManifest] = useState<Manifest>();
   const [items, setItems] = useState<Item[]>([]);
-  const [championId, setChampionId] = useState<string>();
+  // A new object per pick, so picking a champion that failed to load retries it.
+  const [pick, setPick] = useState<{ id: string }>();
   const [champion, setChampion] = useState<Champion>();
   const [loadError, setLoadError] = useState<string>();
   const [form, setForm] = useState<FormState>(initialForm);
@@ -24,23 +25,25 @@ export default function App() {
       .then(async (m) => {
         setItems(await loadItems(m));
         setManifest(m);
-        setChampionId(m.champions[0]?.id);
+        const first = m.champions[0];
+        if (first) setPick({ id: first.id });
       })
       .catch((e: Error) => setLoadError(e.message));
   }, []);
 
   useEffect(() => {
-    if (!manifest || !championId) return;
+    if (!manifest || !pick) return;
     let live = true;
-    loadChampion(manifest, championId)
-      .then((c) => live && setChampion(c))
-      .catch((e: Error) => setLoadError(e.message));
+    loadChampion(manifest, pick.id)
+      .then((c) => { if (live) { setChampion(c); setLoadError(undefined); } })
+      .catch((e: Error) => live && setLoadError(e.message));
     return () => { live = false; };
-  }, [manifest, championId]);
+  }, [manifest, pick]);
 
-  if (loadError) return <main className="page"><p className="error" role="alert">{loadError}</p></main>;
+  // Without a champion there is nothing to show; after that a failed switch shows inline and keeps the last champion.
+  if (loadError && !champion) return <main className="page"><p className="error" role="alert">{loadError}</p></main>;
   // Only before the first champion: later switches keep the form mounted (and focused) while the next one loads.
-  if (!manifest || !champion || !championId) return <main className="page"><p className="muted">Loading game data…</p></main>;
+  if (!manifest || !champion) return <main className="page"><p className="muted">Loading game data…</p></main>;
 
   const set: SetForm = (patch) => setForm((f) => ({ ...f, ...patch }));
   const setTarget = (patch: Partial<FormState['target']>) => setForm((f) => ({ ...f, target: { ...f.target, ...patch } }));
@@ -49,10 +52,12 @@ export default function App() {
   let result: ComboResult | undefined;
   let error: string | undefined;
   try {
-    result = runCombo(toComboInput(form, champion, items));
+    const input = toComboInput(form, champion, items);
+    if (input.steps.length) result = runCombo(input); // empty combo: the strip says to add a step
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
   }
+  error = [loadError, error].filter(Boolean).join(' ') || undefined;
 
   return (
     <main className="page">
@@ -64,7 +69,7 @@ export default function App() {
 
       <div className="layout">
         <section className="inputs" aria-label="Inputs">
-          <AttackerPanel manifest={manifest} championId={championId} onChampion={setChampionId} champion={champion} form={form} set={set} />
+          <AttackerPanel manifest={manifest} championId={champion.id} onChampion={(id) => setPick({ id })} champion={champion} form={form} set={set} />
           <ItemsPanel items={items} itemIds={form.itemIds} set={set} />
           <TargetPanel target={form.target} setTarget={setTarget} />
         </section>

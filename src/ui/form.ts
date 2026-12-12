@@ -32,7 +32,7 @@ export function toComboInput(form: FormState, champion: Champion, allItems: Item
   if (!Number.isInteger(level) || level > 18) throw new Error('Level must be a whole number from 1 to 18');
   const t = form.target;
   const maxHp = num('Target max HP', t.maxHp, 1);
-  const currentHp = t.currentHp === null ? undefined : num('Target current HP', t.currentHp);
+  const currentHp = t.currentHp === null ? undefined : num('Target current HP', t.currentHp, 1);
   if (currentHp !== undefined && currentHp > maxHp) throw new Error('Target current HP is above max HP');
   const items = form.itemIds.map((id) => {
     const item = allItems.find((i) => i.id === id);
@@ -42,7 +42,8 @@ export function toComboInput(form: FormState, champion: Champion, allItems: Item
   return {
     champion,
     level,
-    ranks: form.ranks,
+    // The engine checks rank limits; an empty field (NaN) gets a readable message here.
+    ranks: { Q: num('Q rank', form.ranks.Q), W: num('W rank', form.ranks.W), E: num('E rank', form.ranks.E), R: num('R rank', form.ranks.R) },
     items,
     target: { maxHp, currentHp, armor: num('Target armor', t.armor), mr: num('Target MR', t.mr) },
     steps: form.steps,

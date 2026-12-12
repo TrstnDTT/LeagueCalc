@@ -59,7 +59,7 @@ export function ComboStrip({ champion, steps, onChange }: { champion: Champion; 
             return (
               <li key={i} className="step">
                 <button type="button" className="key" title={name(k)} ref={(el) => { keys.current[i] = el; }}
-                  aria-label={`Step ${i + 1}: ${name(k)}`} aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight Delete" onKeyDown={onKey(i)}>
+                  aria-label={`Step ${i + 1}: ${name(k)}`} aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight Delete Backspace" onKeyDown={onKey(i)}>
                   {letter(k)}
                 </button>
                 {/* Out of the Tab order (keyboards use the shortcuts on the key) but labelled for touch screen readers. */}

@@ -4,6 +4,7 @@ import {
   DAMAGE_TAG_RE, SUPPORTED_PART_TYPES, TOKEN_RE, effectsFromTooltip, resolveCalc, spellContext,
   type RawChampion, type SpellContext,
 } from '../src/data/cdragon/adapter.ts';
+import { hitShapes } from '../src/data/cdragon/structure.ts';
 import { STAT_CODES } from '../src/data/cdragon/statCodes.ts';
 import { buildChampion } from '../src/data/build.ts';
 import { OVERRIDES } from '../src/data/overrides.ts';
@@ -28,57 +29,14 @@ function classify(msg: string): { kind: string; detail: string } {
   return { kind: 'other', detail: msg.replace(/\s+/g, ' ').slice(0, 140) };
 }
 
-const RANGE_RE = /between ⟨(\w+)⟩[^⟨]*? and ⟨(\w+)⟩|⟨(\w+)⟩[^⟨]{0,40}?\b(?:to|max) ⟨(\w+)⟩/g;
-const ALT_SENTENCE_RE = /\b(?:instead|increased to|reduced to|empowered|Max Ferocity|Fury Bonus)\b/i;
-const ALT_NAME_RE = /(?:Min|Max|Emp|Empowered|Charged|SweetSpot|Big|Crit|SingleTarget)(?![a-z])(?!Health|HP)/;
-const SAME_HIT_RE = /⟨(\w+)⟩[^⟨]{0,30}?(?:\bplus|\+) ⟨(\w+)⟩/g;
-
-/**
- * How an ability's damage effects relate, read from its tooltip. The combo engine sums every effect into one hit,
- * which is only right for parts of the same hit ("X plus Y max Health"). Alternatives (min/max, empowered/normal)
- * and separate hits (explosion, recast, per second) are miscounted.
- * shortcut: wording heuristics over the English tooltip; misses are possible, check flagged and unflagged samples when wording changes.
- */
-export function damageStructure(tooltip: string, ids: string[]) {
-  const dmg = new Set(ids.map((i) => i.toLowerCase()));
-  const id = (t: string) => ids.find((i) => i.toLowerCase() === t.toLowerCase())!;
-  const sentences = tooltip.replace(/<br\s*\/?>/g, '. ').replace(/<[^>]+>/g, '').split(/\.\s+/)
-    .map((s) => s.replace(TOKEN_RE, (_t, name: string) => (dmg.has(name.toLowerCase()) ? `⟨${id(name)}⟩` : '#')));
-  const variants: { base: string; alt: string; why: string }[] = [];
-  const text = sentences.join('. ');
-  // "an additional X" / "X bonus damage" adds to the base instead of replacing it (Cassiopeia E, Vayne E).
-  const additive = (x: string) => new RegExp(`(?:additional|bonus) ⟨${x}⟩|⟨${x}⟩ bonus`, 'i').test(text);
-  const addVariant = (base: string, alt: string, why: string) => {
-    if (base !== alt && !additive(alt) && !variants.some((v) => v.alt === alt)) variants.push({ base, alt, why });
-  };
-  const seen: string[] = [];
-  for (const s of sentences) {
-    const here = [...s.matchAll(/⟨(\w+)⟩/g)].map((m) => m[1]);
-    for (const m of s.matchAll(RANGE_RE)) addVariant(m[1] ?? m[3], m[2] ?? m[4], 'range');
-    if (seen.length && ALT_SENTENCE_RE.test(s)) for (const h of here) if (!seen.includes(h)) addVariant(seen[0], h, 'alternative wording');
-    for (const h of here) if (!seen.includes(h)) seen.push(h);
-  }
-  if (seen.length > 1) for (const h of seen.slice(1)) if (ALT_NAME_RE.test(h)) addVariant(seen.find((x) => !ALT_NAME_RE.test(x)) ?? seen[0], h, 'name');
-
-  // Group into hits: "X plus Y" in one sentence is one hit, and a variant takes its base's place (Jinx R "floor to max + %").
-  const alts = new Set(variants.map((v) => v.alt));
-  const group = new Map(seen.map((s) => [s, s]));
-  const root = (x: string): string => (group.get(x) === x ? x : root(group.get(x)!));
-  const join = (a: string, b: string) => group.set(root(b), root(a));
-  for (const v of variants) join(v.base, v.alt);
-  for (const s of sentences) for (const m of s.matchAll(SAME_HIT_RE)) join(m[1], m[2]);
-  const hits = new Map<string, string[]>();
-  for (const s of seen) if (!alts.has(s)) hits.set(root(s), [...(hits.get(root(s)) ?? []), s]);
-  return { variants, hits: [...hits.values()] };
-}
-
 function analyze(raw: RawChampion): ChampionCoverage {
   const issues: Issue[] = [];
   const add = (key: string, kind: string, detail: string, blocking = true) => {
     if (!issues.some((i) => i.key === key && i.kind === kind && i.detail === detail)) issues.push({ key, kind, detail, blocking });
   };
   let builds = false;
-  try { buildChampion(raw); builds = true; } catch { /* details below */ }
+  let buildError = '';
+  try { buildChampion(raw); builds = true; } catch (e) { buildError = (e as Error).message; }
   const hasOverrides = OVERRIDES.some((o) => o.champion === raw.id) || !!CHAMPION_HANDLERS[raw.id];
   const result = { id: raw.id, issues, hasOverrides, builds };
 
@@ -117,9 +75,9 @@ function analyze(raw: RawChampion): ChampionCoverage {
       }
     let ids: string[] = [];
     try { ids = effectsFromTooltip(tooltip, ctx).map((e) => e.id); } catch { /* already reported per token */ }
-    const s = damageStructure(tooltip, ids);
-    if (s.variants.length) add(key, 'variants', s.variants.map((v) => `${v.base} / ${v.alt} (${v.why})`).join('; '));
-    if (s.hits.length > 1) add(key, 'several hits', s.hits.map((h) => h.join(' + ')).join('; '));
+    const shapes = hitShapes(tooltip, ids);
+    const unclear = shapes.filter((h) => h.unclear);
+    if (unclear.length) add(key, 'several hits', `${unclear.map((h) => h.effects.join(' + ')).join('; ')} after ${shapes[0].effects.join(' + ')}: no condition or "per second" wording`);
     if (!tokens && damageCalcs(ctx).length) add(key, 'no damage type', `formula(s) ${damageCalcs(ctx).join(', ')} but no damage tag in the tooltip`);
     if (tokens && /@f\d+@/.test(tooltip)) add(key, 'runtime value', 'tooltip shows a value the game computes (@fN@), often hit count or stacks', false);
   });
@@ -135,6 +93,8 @@ function analyze(raw: RawChampion): ChampionCoverage {
   } catch {
     add('P', 'blocked', 'passive spell record not found');
   }
+  // "Automatic" must mean it builds: surface any build failure the checks above did not explain.
+  if (!builds && !hasOverrides && !issues.some((i) => i.blocking)) add('-', 'other', `build failed: ${buildError.replace(/\s+/g, ' ').slice(0, 140)}`);
   return result;
 }
 
@@ -172,9 +132,7 @@ export function coverageReport(patch: string, raws: RawChampion[], fetchErrors: 
 
   const covered = all.filter((c) => c.builds && c.hasOverrides);
   const ready = all.filter((c) => !c.hasOverrides && !blocking(c).length);
-  const onlyVariants = (c: ChampionCoverage) => blocking(c).length > 0 && blocking(c).every((i) => i.kind === 'variants');
-  const variantsOnly = all.filter((c) => !covered.includes(c) && onlyVariants(c));
-  const work = all.filter((c) => !covered.includes(c) && !onlyVariants(c) && blocking(c).length)
+  const work = all.filter((c) => !covered.includes(c) && blocking(c).length)
     .sort((a, b) => blocking(a).length - blocking(b).length || hints(a).length - hints(b).length || a.id.localeCompare(b.id));
 
   // Which building blocks / stat codes block damage formulas, and for whom.
@@ -185,21 +143,20 @@ export function coverageReport(patch: string, raws: RawChampion[], fetchErrors: 
   }
   const { parts, codes } = census(raws);
   const kindCount = new Map<string, number>();
-  for (const c of [...work, ...variantsOnly]) for (const i of blocking(c)) kindCount.set(i.kind, (kindCount.get(i.kind) ?? 0) + 1);
+  for (const c of work) for (const i of blocking(c)) kindCount.set(i.kind, (kindCount.get(i.kind) ?? 0) + 1);
 
   const fmt = (issues: Issue[]) => issues.map((i) => `**${i.key}** ${i.kind}: ${i.detail.replace(/\|/g, '\\|')}`).join('<br>');
   const out: string[] = [];
   out.push(`# Champion coverage, patch ${patch}`, '');
   out.push('Generated by `npm run data:coverage`. Report only: no overrides were written.', '');
-  out.push('"Resolves automatically" means every damage number in the ability tooltips turns into a formula with a damage type, without overrides, and each ability\'s damage is one hit. Mechanics the data does not show at all (multi-hit, stacks, conditional bonuses) can still be missing; the "runtime value" hint catches some of them.', '');
-  out.push('"variants" = the tooltip shows alternative damage values (min/max, empowered/normal, sweet spot); the combo engine would add them together. "several hits" = damage effects that are separate hits (explosion, recast, per second, bonus vs. a condition); also added together today. Both are detected from tooltip wording, so expect some misses.', '');
+  out.push('"Resolves automatically" means every damage number in the ability tooltips turns into a formula with a damage type, without overrides, and every hit is either one damage instance, a version of another, a repeat or a condition (see below). Mechanics the data does not show at all (multi-hit, stacks, conditional bonuses) can still be missing; the "runtime value" hint catches some of them.', '');
+  out.push('Each ability is split into hits from its tooltip wording (src/data/cdragon/structure.ts): alternative values (min/max, empowered) become versions of one hit, "per second" hits repeat, "If …" / "an additional …" hits are conditional; the combo lists every default it uses. "several hits" = a separate hit whose wording says neither, so the build refuses it until an override says how it lands. Wording heuristics, so expect some misses.', '');
   out.push('## Summary', '', '| | Champions |', '|---|---|');
   out.push(`| Resolve automatically | ${ready.length} |`);
   out.push(`| Already covered with overrides/handlers | ${covered.length} (${covered.map((c) => c.id).join(', ')}) |`);
-  out.push(`| Need variant selection only | ${variantsOnly.length} |`);
   out.push(`| Need overrides or handlers | ${work.length} |`);
   out.push(`| Total | ${all.length} |`, '');
-  out.push('Blocking issues by kind, across champions that need work or variant selection:', '');
+  out.push('Blocking issues by kind, across champions that need work:', '');
   out.push('| Kind | Issues |', '|---|---|');
   for (const [k, n] of [...kindCount].sort((a, b) => b[1] - a[1])) out.push(`| ${k} | ${n} |`);
   out.push('');
@@ -226,11 +183,6 @@ export function coverageReport(patch: string, raws: RawChampion[], fetchErrors: 
   out.push('Blocking = must be fixed before the champion can be shipped. Hints = likely needs a handler but does not stop the build.', '');
   out.push('| Champion | Blocking | Hints | What is missing |', '|---|---|---|---|');
   for (const c of work) out.push(`| ${c.id} | ${blocking(c).length} | ${hints(c).length} | ${fmt(c.issues)} |`);
-  out.push('');
-
-  out.push(`## Need variant selection only (${variantsOnly.length})`, '');
-  out.push('| Champion | Variants |', '|---|---|');
-  for (const c of variantsOnly.sort((a, b) => a.id.localeCompare(b.id))) out.push(`| ${c.id} | ${fmt(c.issues)} |`);
   out.push('');
 
   out.push(`## Resolve automatically (${ready.length})`, '');

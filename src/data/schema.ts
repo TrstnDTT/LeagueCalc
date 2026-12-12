@@ -17,7 +17,25 @@ const DamageEffect = z.strictObject({
   id: z.string(),
   damageType: z.enum(['physical', 'magic', 'true']),
   parts: z.array(Part).min(1),
-  ramp: z.strictObject({ param: z.string(), minFraction: finite }).optional(),
+});
+
+const RangeParam = z.union([
+  z.strictObject({ input: z.enum(['charge', 'travel']) }),
+  z.strictObject({ target: z.literal('missingHealth'), fullAt: finite.positive().max(1) }),
+]);
+
+const AbilityHit = z.strictObject({
+  id: z.string(),
+  variants: z.array(z.strictObject({ id: z.string(), effects: z.array(DamageEffect).min(1) })).min(1),
+  range: z.strictObject({ from: z.string(), to: z.string(), param: RangeParam }).optional(),
+  defaultVariant: z.string().optional(),
+  repeat: z.strictObject({ ticksPerSecond: finite.positive(), tickRateFromData: z.boolean(), durationValue: z.string().optional() }).optional(),
+  condition: z.strictObject({ label: z.string(), default: z.boolean() }).optional(),
+}).check((c) => {
+  const ids = c.value.variants.map((v) => v.id);
+  for (const ref of [c.value.range?.from, c.value.range?.to, c.value.defaultVariant])
+    if (ref !== undefined && !ids.includes(ref)) c.issues.push({ code: 'custom', input: c.value, message: `hit ${c.value.id}: unknown version ${ref}` });
+  if (new Set(ids).size !== ids.length) c.issues.push({ code: 'custom', input: c.value, message: `hit ${c.value.id}: duplicate version ids` });
 });
 
 const Ability = z.strictObject({
@@ -25,8 +43,11 @@ const Ability = z.strictObject({
   name: z.string(),
   maxRank: z.number().int().positive(),
   empoweredAttack: z.enum(['next', 'toggle']).optional(),
-  effects: z.array(DamageEffect),
+  hits: z.array(AbilityHit),
   values: z.record(z.string(), z.array(finite)),
+}).check((c) => {
+  for (const h of c.value.hits)
+    if (h.repeat?.durationValue && !c.value.values[h.repeat.durationValue]) c.issues.push({ code: 'custom', input: c.value, message: `${c.value.key} hit ${h.id}: duration value ${h.repeat.durationValue} missing` });
 });
 
 const Growth = z.strictObject({ base: finite, perLevel: finite });

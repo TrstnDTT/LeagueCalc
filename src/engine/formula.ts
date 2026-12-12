@@ -8,8 +8,6 @@ export interface EvalContext {
   stats: ChampionStats;
   /** Needed only for targetHealth parts. */
   target?: { maxHp: number; currentHp: number };
-  /** Ramp parameters (0..1), e.g. { rocketTravel: 1 }. A missing param means full value. */
-  params?: Record<string, number>;
 }
 
 export function partValue(p: Part, ctx: EvalContext): number {
@@ -27,15 +25,11 @@ export function partValue(p: Part, ctx: EvalContext): number {
 }
 
 export function effectValue(e: DamageEffect, ctx: EvalContext): number {
-  let scaled = 0, fixed = 0;
+  let total = 0;
   for (const p of e.parts) {
     const v = partValue(p, ctx);
     if (Number.isNaN(v)) throw new Error(`${e.id}: NaN (rank ${ctx.rank}, level ${ctx.level} out of range?)`);
-    if (p.kind === 'targetHealth') fixed += v; else scaled += v;
+    total += v;
   }
-  if (e.ramp) {
-    const t = Math.min(1, Math.max(0, ctx.params?.[e.ramp.param] ?? 1));
-    scaled *= e.ramp.minFraction + (1 - e.ramp.minFraction) * t;
-  }
-  return scaled + fixed;
+  return total;
 }

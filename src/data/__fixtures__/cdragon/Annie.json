@@ -1,0 +1,1083 @@
+{
+ "id": "Annie",
+ "bin": {
+  "Characters/Annie/Spells/InfernalGuardianGuide": {
+   "mSpell": {}
+  },
+  "Characters/Annie/Spells/Incinerate": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       25,
+       70,
+       115,
+       160,
+       205,
+       250,
+       295
+      ],
+      "__type": "SpellDataValue"
+     }
+    ]
+   }
+  },
+  "Characters/Annie/Spells/AnnieRAbility/AnnieR": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "InitialDamage",
+      "values": [
+       25,
+       150,
+       275,
+       400,
+       525,
+       650,
+       775
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AuraDamage",
+      "values": [
+       5,
+       10,
+       15,
+       20,
+       25,
+       30,
+       35
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "TibbersAttackDamage",
+      "values": [
+       10,
+       30,
+       50,
+       70,
+       90,
+       110,
+       130
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "TibbersAttackSpeedDecay",
+      "values": [
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "TibbersAttackAPRatio",
+      "values": [
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MovespeedBurst",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "EnrageDuration",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AvengerEnrageDuration",
+      "values": [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "TibbersLifetime",
+      "values": [
+       45,
+       45,
+       45,
+       45,
+       45,
+       45,
+       45
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "TibbersBonusMS",
+      "values": [
+       -25,
+       0,
+       25,
+       50,
+       75,
+       100,
+       125
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "TibbersModeSpecificHPMod",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RPercentPenBuff",
+      "values": [
+       0.05000000074505806,
+       0.10000000149011612,
+       0.15000000596046448,
+       0.20000000298023224,
+       0.25,
+       0.30000001192092896,
+       0.3499999940395355
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "InitialBurstDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "InitialDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.75,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "TibbersAuraDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "AuraDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.03999999910593033,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "TibbersAADamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "TibbersAttackDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "TibbersAttackAPRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "TibbersTotalHP": {
+      "mFormulaParts": [
+       {
+        "mPart1": {
+         "mLevel1Value": 1275,
+         "mBreakpoints": [
+          {
+           "mLevel": 7,
+           "mBonusPerLevelAtAndAfter": 75,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 11,
+           "mBonusPerLevelAtAndAfter": 275,
+           "__type": "Breakpoint"
+          },
+          {
+           "mLevel": 16,
+           "mBonusPerLevelAtAndAfter": 350,
+           "__type": "Breakpoint"
+          }
+         ],
+         "__type": "ByCharLevelBreakpointsCalculationPart"
+        },
+        "mPart2": {
+         "mDataValue": "TibbersModeSpecificHPMod",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "__type": "ProductOfSubPartsCalculationPart"
+       },
+       {
+        "mCoefficient": 0.5,
+        "__type": "StatByCoefficientCalculationPart"
+       },
+       {
+        "mStat": 12,
+        "mStatFormula": 2,
+        "mCoefficient": 1.5,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "TibbersTotalResists": {
+      "mFormulaParts": [
+       {
+        "mLevel1Value": 30,
+        "mBreakpoints": [
+         {
+          "mLevel": 7,
+          "mBonusPerLevelAtAndAfter": 5,
+          "__type": "Breakpoint"
+         }
+        ],
+        "__type": "ByCharLevelBreakpointsCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_Ultimate",
+     "Trait_DamageAbility",
+     "Trait_DoT",
+     "Trait_Pet",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Annie/Spells/AnnieRAbility/AnnieRController": {
+   "mSpell": {
+    "mSpellTags": [
+     "Trait_UltimateReactivation"
+    ]
+   }
+  },
+  "Characters/Annie/Spells/Disintegrate": {
+   "mSpell": {}
+  },
+  "Characters/Annie/Spells/AnniePassiveAbility/AnniePassive": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "MaxStacks",
+      "values": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StunBaseDuration",
+      "values": [
+       1.25,
+       1.25,
+       1.25,
+       1.25,
+       1.25,
+       1.25,
+       1.25
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StunDurationPerTier",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "StunDuration": {
+      "mFormulaParts": [
+       {
+        "mLevel1Value": 1.25,
+        "mBreakpoints": [
+         {
+          "mLevel": 6,
+          "mAdditionalBonusAtThisLevel": 0.25,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 11,
+          "mAdditionalBonusAtThisLevel": 0.25,
+          "__type": "Breakpoint"
+         }
+        ],
+        "__type": "ByCharLevelBreakpointsCalculationPart"
+       }
+      ],
+      "mPrecision": 2,
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_ImmobilizingCCSpell"
+    ]
+   }
+  },
+  "Characters/Annie/Spells/AnnieQAbility/AnnieQ": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       35,
+       80,
+       125,
+       170,
+       215,
+       260,
+       305
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "APRatio",
+      "values": [
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "APRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_SignatureSpell"
+    ]
+   }
+  },
+  "Characters/Annie/Spells/AnnieEAbility/AnnieE": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "ShieldDuration",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DamageReduction",
+      "values": [
+       9,
+       13,
+       17,
+       21,
+       25,
+       29,
+       33
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DamageReflection",
+      "values": [
+       15,
+       25,
+       35,
+       45,
+       55,
+       65,
+       75
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MovementSpeed",
+      "values": [
+       0.10000000149011612,
+       0.15000000596046448,
+       0.20000000298023224,
+       0.25,
+       0.30000001192092896,
+       0.3499999940395355,
+       0.4000000059604645
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MovementSpeedDuration",
+      "values": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ShieldAmount",
+      "values": [
+       25,
+       60,
+       95,
+       130,
+       165,
+       200,
+       235
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "CastRangeGenerosity",
+      "values": [
+       225,
+       225,
+       225,
+       225,
+       225,
+       225,
+       225
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "DamageReturn": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mDataValue": "DamageReflection",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.4000000059604645,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MoveSpeedCalc": {
+      "mFormulaParts": [
+       {
+        "mStartValue": 0.20000000298023224,
+        "mEndValue": 0.5,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "__type": "GameCalculation"
+     },
+     "ShieldBlockTotal": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "ShieldAmount",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.4000000059604645,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "PositiveEffect_Boon",
+     "Trait_DamageAbility",
+     "Trait_Shield",
+     "Trait_Target_Directional",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Annie/Spells/InfernalGuardian": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "InitialDamage",
+      "values": [
+       0,
+       150,
+       275,
+       400,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AuraDamage",
+      "values": [
+       0,
+       10,
+       15,
+       20,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AADamage",
+      "values": [
+       0,
+       50,
+       75,
+       100,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AttackspeedLossPerAttackWhileEnraged",
+      "values": [
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MovespeedBurst",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "EnrageBuffDuration",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BonusArmorAndMR",
+      "values": [
+       0,
+       30,
+       50,
+       70,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BonusHP",
+      "values": [
+       0,
+       0,
+       900,
+       1800,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AAAPRatio",
+      "values": [
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellTags": [
+     "Trait_Ultimate"
+    ]
+   }
+  },
+  "Characters/Annie/Spells/AnnieBasicAttack2": {
+   "mSpell": {}
+  },
+  "Characters/Annie/Spells/AnnieBasicAttack": {
+   "mSpell": {}
+  },
+  "Characters/Annie/Spells/AnnieWAbility/AnnieW": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       30,
+       70,
+       110,
+       150,
+       190,
+       230,
+       270
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "APRatio",
+      "values": [
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "APRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_Low_Damage"
+    ]
+   }
+  },
+  "Characters/Annie/Spells/AnnieCritAttack": {
+   "mSpell": {}
+  },
+  "Characters/Annie/CharacterRecords/Root": {
+   "mCharacterName": "Annie",
+   "baseHPModifiable": {
+    "baseValue": 560,
+    "__type": "ModifiableFloat"
+   },
+   "hpPerLevelModifiable": {
+    "baseValue": 96,
+    "__type": "ModifiableFloat"
+   },
+   "baseStaticHPRegenModifiable": {
+    "baseValue": 1.100000023841858,
+    "__type": "ModifiableFloat"
+   },
+   "hpRegenPerLevelModifiable": {
+    "baseValue": 0.10999999940395355,
+    "__type": "ModifiableFloat"
+   },
+   "healthBarHeight": 85,
+   "primaryAbilityResource": {
+    "arType": 0,
+    "{726ee5cd}": {
+     "baseValue": 418,
+     "__type": "ModifiableFloat"
+    },
+    "{6216bf7b}": {
+     "baseValue": 25,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 1.600000023841858,
+     "__type": "ModifiableFloat"
+    },
+    "{3a509002}": {
+     "baseValue": 0.1599999964237213,
+     "__type": "ModifiableFloat"
+    },
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "secondaryAbilityResource": {
+    "arType": 12,
+    "{726ee5cd}": {
+     "baseValue": 4,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 0,
+     "__type": "ModifiableFloat"
+    },
+    "arIncrements": 4,
+    "arMaxSegments": 4,
+    "arDisplayAsPips": true,
+    "arOverrideSmallPipName": "GenericLargeUncolored",
+    "arOverrideLargePipName": "AnnieLarge",
+    "arOverrideSpacerName": "PipSpacer1",
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "baseDamageModifiable": {
+    "baseValue": 50,
+    "__type": "ModifiableFloat"
+   },
+   "damagePerLevelModifiable": {
+    "baseValue": 2.6500000953674316,
+    "__type": "ModifiableFloat"
+   },
+   "baseArmorModifiable": {
+    "baseValue": 23,
+    "__type": "ModifiableFloat"
+   },
+   "armorPerLevelModifiable": {
+    "baseValue": 4,
+    "__type": "ModifiableFloat"
+   },
+   "baseMR": {
+    "baseValue": 30,
+    "__type": "ModifiableFloat"
+   },
+   "mrPerLevel": {
+    "baseValue": 1.2999999523162842,
+    "__type": "ModifiableFloat"
+   },
+   "critDamageMultiplier": 2,
+   "baseMoveSpeedModifiable": {
+    "baseValue": 335,
+    "__type": "ModifiableFloat"
+   },
+   "attackRangeModifiable": {
+    "baseValue": 625,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedModifiable": {
+    "baseValue": 0.6100000143051147,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedRatioModifiable": {
+    "baseValue": 0.625,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedPerLevelModifiable": {
+    "baseValue": 1.3600000143051147,
+    "__type": "ModifiableFloat"
+   },
+   "mAdaptiveForceToAbilityPowerWeight": 1,
+   "acquisitionRange": 625,
+   "basicAttack": {
+    "mAttackDelayCastOffsetPercent": -0.10420524328947067,
+    "mAttackProbability": 0.5,
+    "__type": "AttackSlotData"
+   },
+   "extraAttacks": [
+    {
+     "mAttackProbability": 0.5,
+     "mAttackName": "AnnieBasicAttack2",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "critAttacks": [
+    {
+     "mAttackDelayCastOffsetPercent": -0.10420524328947067,
+     "mAttackName": "AnnieCritAttack",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "spellNames": [
+    "AnnieQAbility/AnnieQ",
+    "AnnieWAbility/AnnieW",
+    "AnnieEAbility/AnnieE",
+    "AnnieRAbility/AnnieR"
+   ],
+   "spells": [
+    "Characters/Annie/Spells/AnnieQAbility/AnnieQ",
+    "Characters/Annie/Spells/AnnieWAbility/AnnieW",
+    "Characters/Annie/Spells/AnnieEAbility/AnnieE",
+    "Characters/Annie/Spells/AnnieRAbility/AnnieR"
+   ],
+   "extraSpells": [
+    "InfernalGuardianGuide",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell"
+   ],
+   "extraSpellsList": [
+    "Characters/Annie/Spells/InfernalGuardianGuide",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell"
+   ],
+   "mAbilities": [
+    "Characters/Annie/Spells/AnnieRAbility",
+    "Characters/Annie/Spells/AnnieQAbility",
+    "Characters/Annie/Spells/AnnieWAbility",
+    "Characters/Annie/Spells/AnnieEAbility",
+    "Characters/Annie/Spells/AnniePassiveAbility"
+   ],
+   "passiveName": "game_character_passiveName_Annie",
+   "passiveLuaName": "AnniePassive",
+   "passiveToolTip": "game_character_passiveDescription_Annie",
+   "passiveSpell": "AnniePassive",
+   "passive1IconName": "assets/characters/annie/hud/icons2d/annie_passive.dds",
+   "name": "game_character_displayname_Annie",
+   "mUseCCAnimations": true,
+   "selectionHeight": 85,
+   "selectionRadius": 100,
+   "pathfindingCollisionRadius": 30,
+   "overrideGameplayCollisionRadius": 55,
+   "unitTagsString": "Champion",
+   "mEducationToolData": {
+    "firstItem": 1056,
+    "__type": "ToolEducationData"
+   },
+   "characterToolData": {
+    "spellData": [
+     {
+      "desc": "Annie wills her bear Tibbers to life, dealing damage to units in the area. Tibbers can attack and also burns enemies that stand near him.",
+      "displayName": "Infernal Guardian",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "Annie wills her bear Tibbers to life, dealing damage to units in the area. Tibbers can attack and also burns enemies that stand near him.",
+      "displayName": "Infernal Guardian",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "Annie wills her bear Tibbers to life, dealing damage to units in the area. Tibbers can attack and also burns enemies that stand near him.",
+      "displayName": "Infernal Guardian",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "Annie wills her bear Tibbers to life, dealing damage to units in the area. Tibbers can attack and also burns enemies that stand near him.",
+      "displayName": "Infernal Guardian",
+      "__type": "ToolSpellDesc"
+     }
+    ],
+    "mapAIPresence": {
+     "0": {
+      "intro": true,
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "3": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "4": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "5": {
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     }
+    },
+    "passiveData": [
+     {
+      "name": "game_character_passiveName_Annie",
+      "__type": "ToolPassiveData"
+     }
+    ],
+    "searchTags": "mage",
+    "searchTagsSecondary": "support",
+    "{d1df3c3f}": "mage",
+    "{f693457b}": "support",
+    "championId": 1,
+    "roles": "MAGE",
+    "magicRank": 10,
+    "difficultyRank": 6,
+    "description": "game_character_description_Annie",
+    "defenseRank": 3,
+    "classification": "Arcane",
+    "ChasingAttackRangePercent": 0.800000011920929,
+    "botEnabled": true,
+    "botEnabledMM": true,
+    "botDefaultSpell1": "SummonerHeal",
+    "botDefaultSpell2": "SummonerTeleport",
+    "attackRank": 2,
+    "__type": "CharacterToolData"
+   },
+   "platformEnabled": true,
+   "purchaseIdentities": [
+    "Ranged"
+   ],
+   "mPreferredPerkStyle": "Perks/Styles/Sorcery",
+   "mCharacterPassiveSpell": "Characters/Annie/Spells/AnniePassiveAbility/AnniePassive",
+   "mCharacterPassiveBuffs": [
+    {
+     "mParentPassiveBuff": "Characters/Annie/Spells/AnniePassiveAbility/AnniePassive",
+     "mComponentBuffs": [
+      "Characters/Annie/Spells/AnniePassiveAbility/AnniePassiveStack",
+      "Characters/Annie/Spells/AnniePassiveAbility/AnniePassivePrimed"
+     ],
+     "__type": "CharacterPassiveData"
+    }
+   ],
+   "{c5c48b41}": 1,
+   "__type": "CharacterRecord"
+  }
+ },
+ "rcp": {
+  "id": 1,
+  "name": "Annie",
+  "alias": "Annie",
+  "passive": {
+   "name": "Pyromania",
+   "description": "After casting 4 spells, Annie's next offensive spell will stun the target.<br><br>Annie begins the game and respawns with Pyromania available."
+  },
+  "spells": [
+   {
+    "spellKey": "q",
+    "name": "Disintegrate",
+    "dynamicDescription": "Annie hurls a fireball, dealing <magicDamage>@TotalDamage@ magic damage</magicDamage>. If the target dies, Annie refunds the Mana cost and reduces the Cooldown by 50%.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "w",
+    "name": "Incinerate",
+    "dynamicDescription": "Annie projects a wave of fire, dealing <magicDamage>@TotalDamage@ magic damage</magicDamage>.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "e",
+    "name": "Molten Shield",
+    "dynamicDescription": "Annie grants an ally champion <shield>@ShieldBlockTotal@ Shield</shield> for @ShieldDuration@ seconds and <speed>@MoveSpeedCalc@ Decaying Move Speed</speed> for @MovementSpeedDuration@ seconds. While the shield holds, enemies who hit the shielded ally with an Attack or Ability receive <magicDamage>@DamageReturn@ magic damage</magicDamage> once per shield.<br><br>Tibbers always gains the effects of <spellName>Molten Shield</spellName> when summoned.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "r",
+    "name": "Summon: Tibbers",
+    "dynamicDescription": "<spellPassive>Passive:</spellPassive> Annie gains <magicPen>@RPercentPenBuff*100@% Magic Penetration</magicPen>.<br><br>Annie summons her bear Tibbers, dealing <magicDamage>@InitialBurstDamage@ magic damage</magicDamage>. For the next @TibbersLifetime@ seconds, Tibbers burns nearby enemies for <magicDamage>@TibbersAuraDamage@ magic damage per second</magicDamage>.<br><br>Tibbers becomes enraged when summoned, if Annie stuns an enemy champion, and if Annie dies. When enraged, Tibbers gains <attackSpeed>275% Attack Speed</attackSpeed> and <speed>100% Move Speed</speed> decaying over 3 seconds.<br><br><recast>Recast:</recast> Manually issue orders to Tibbers.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   }
+  ]
+ }
+}

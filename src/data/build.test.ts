@@ -21,7 +21,7 @@ interface Setup { level: number; ranks: Ranks; items: string[] }
 
 /** The number the in-game tooltip shows for one effect. */
 function tooltip(c: Champion, s: Setup, key: AbilityKey, id: string) {
-  const effect = c.abilities[key].effects.find((e) => e.id === id);
+  const effect = c.abilities[key].hits.flatMap((h) => h.variants.flatMap((v) => v.effects)).find((e) => e.id === id);
   if (!effect) throw new Error(`${c.id} ${key} has no effect ${id}`);
   return effectValue(effect, {
     rank: key === 'P' ? 1 : s.ranks[key],
@@ -94,7 +94,7 @@ describe('tooltip values (confirm in practice tool)', () => {
 
   it('Garen E spins: 7 at level 6, 9 at level 18 (level attack speed counts as bonus)', () => {
     const g = champs.Garen;
-    const spins = (s: Setup) => CHAMPION_HANDLERS.Garen.hits!.E!({ ability: g.abilities.E, rank: s.ranks.E, stats: statsAt(g, s.level, s.items.map(item)) });
+    const spins = (s: Setup) => CHAMPION_HANDLERS.Garen.repeat!.E!.count({ ability: g.abilities.E, rank: s.ranks.E, stats: statsAt(g, s.level, s.items.map(item)) });
     expect(spins(EARLY)).toBe(7);
     expect(spins(LATE())).toBe(9); // 62% bonus AS from levels
     expect(spins({ ...LATE(), items: ['Dagger', 'Dagger', 'Dagger', 'Dagger'] })).toBe(11); // 62% + 40% = 102% bonus AS -> 4 extra spins
@@ -108,40 +108,73 @@ describe('model shape', () => {
     expect(champs.Lux.abilities.Q.empoweredAttack).toBeUndefined();
   });
 
+  const ids = (c: Champion, key: AbilityKey) => c.abilities[key].hits.map((h) => h.variants.map((v) => `${v.id}: ${v.effects.map((e) => e.id).join(' + ')}`));
+
   it('damage types come from tooltip tags', () => {
-    expect(champs.Garen.abilities.R.effects.map((e) => e.damageType)).toEqual(['true', 'true']);
-    expect(champs.Lux.abilities.P.effects[0].damageType).toBe('magic');
-    expect(champs.Jinx.abilities.E.effects[0].damageType).toBe('magic');
-    expect(champs.Jinx.abilities.W.effects[0].damageType).toBe('physical');
-    expect(champs.Lux.abilities.W.effects).toEqual([]); // shield, not damage
+    const types = (c: Champion, key: AbilityKey) => c.abilities[key].hits.flatMap((h) => h.variants.flatMap((v) => v.effects.map((e) => e.damageType)));
+    expect(types(champs.Garen, 'R')).toEqual(['true', 'true']);
+    expect(types(champs.Lux, 'P')).toEqual(['magic']);
+    expect(types(champs.Jinx, 'E')).toEqual(['magic']);
+    expect(types(champs.Jinx, 'W')).toEqual(['physical']);
+    expect(champs.Lux.abilities.W.hits).toEqual([]); // shield, not damage
   });
 
-  it('Garen R: base true damage + 25/30/35% missing health', () => {
-    const [base, exec] = champs.Garen.abilities.R.effects;
+  it('Garen R: base true damage + 25/30/35% missing health, one hit', () => {
+    expect(ids(champs.Garen, 'R')).toEqual([['base: BaseDamage + ExecuteDamage']]);
+    const [base, exec] = champs.Garen.abilities.R.hits[0].variants[0].effects;
     expect(base.parts).toEqual([{ kind: 'rank', values: [125, 200, 275] }]);
     expect(exec.parts[0]).toMatchObject({ kind: 'targetHealth', of: 'missing' });
     const stats = statsAt(champs.Garen, 6);
     expect(effectValue(exec, { rank: 1, level: 6, stats, target: { maxHp: 2000, currentHp: 800 } })).toBeCloseTo(300, 1);
   });
 
-  it('Jinx R ramps from 10% to 100% with travel; missing-health part does not ramp', () => {
-    const r = champs.Jinx.abilities.R;
-    expect(r.effects.map((e) => e.id)).toEqual(['DamageMax', 'PercentDamage']);
-    const max = r.effects[0];
-    expect(max.ramp).toEqual({ param: 'rocketTravel', minFraction: 0.1 });
+  it('Jinx R: one hit with a travel range from floor to max; the missing-health part is in both versions', () => {
+    const r = champs.Jinx.abilities.R.hits;
+    expect(ids(champs.Jinx, 'R')).toEqual([['min: DamageFloor + PercentDamage', 'max: DamageMax + PercentDamage']]);
+    expect(r[0].range).toEqual({ from: 'min', to: 'max', param: { input: 'travel' } });
     const stats = statsAt(champs.Jinx, 18, [item('B. F. Sword'), item('Pickaxe')]);
-    const at = (t: number) => effectValue(max, { rank: 3, level: 18, stats, params: { rocketTravel: t } });
-    expect(at(0)).toBeCloseTo(57.8, 1);
-    expect(at(1)).toBeCloseTo(578, 1);
-    const pct = effectValue(r.effects[1], { rank: 3, level: 18, stats, target: { maxHp: 3000, currentHp: 1000 }, params: { rocketTravel: 0 } });
-    expect(pct).toBeCloseTo(700, 1); // 35% of 2000 missing
+    const [floor, pct] = r[0].variants[0].effects;
+    // R3 floor: 50 + 0.12 * 65 bonus AD (B. F. Sword 40 + Pickaxe 25) = 57.8
+    expect(effectValue(floor, { rank: 3, level: 18, stats })).toBeCloseTo(57.8, 1);
+    expect(effectValue(pct, { rank: 3, level: 18, stats, target: { maxHp: 3000, currentHp: 1000 } })).toBeCloseTo(700, 1); // 35% of 2000 missing
   });
 
   it('Garen E nearest-enemy bonus moved to the handler', () => {
     const g = champs.Garen;
-    expect(g.abilities.E.effects.map((e) => e.id)).toEqual(['TotalDamage']);
+    expect(ids(g, 'E')).toEqual([['base: TotalDamage']]);
     const m = CHAMPION_HANDLERS.Garen.damageMultiplier!.E!({ ability: g.abilities.E, rank: 1, stats: statsAt(g, 1) });
     expect(m).toBeGreaterThan(1);
+  });
+});
+
+describe('hits from tooltip structure', () => {
+  const built = (id: string) => buildChampion(rawChampion(id));
+
+  it('Veigar R: min/max versions on a missing-health range, maxed below 33% health', () => {
+    const r = built('Veigar').abilities.R.hits;
+    expect(r.map((h) => h.variants.map((v) => v.id))).toEqual([['min', 'max']]);
+    expect(r[0].range).toEqual({ from: 'min', to: 'max', param: { target: 'missingHealth', fullAt: 0.67 } });
+  });
+
+  it('Vi Q: charge range', () => {
+    expect(built('Vi').abilities.Q.hits[0].range).toEqual({ from: 'min', to: 'max', param: { input: 'charge' } });
+  });
+
+  it('Annie R: burst, then Tibbers damage per second for TibbersLifetime seconds (no tick rate in the data)', () => {
+    const r = built('Annie').abilities.R.hits;
+    expect(r.map((h) => h.id)).toEqual(['InitialBurstDamage', 'TibbersAuraDamage']);
+    expect(r[0].repeat).toBeUndefined();
+    expect(r[1].repeat).toEqual({ ticksPerSecond: 1, tickRateFromData: false, durationValue: 'TibbersLifetime' });
+  });
+
+  it('Cassiopeia E: bonus hit when the enemy is poisoned, assumed true', () => {
+    const e = built('Cassiopeia').abilities.E.hits;
+    expect(e.map((h) => h.id)).toEqual(['BasicDamage', 'BonusPoisonedDamage']);
+    expect(e[1].condition).toEqual({ label: 'the enemy is Poisoned', default: true });
+  });
+
+  it('a separate hit with no condition or "per second" wording fails the build (Malphite W splash)', () => {
+    expect(() => built('Malphite')).toThrow(/Malphite W: ThunderclapSplash is a separate hit/);
   });
 });
 
@@ -209,6 +242,14 @@ describe('failures are loud', () => {
     const rcp = raw.rcp as { spells: { spellKey: string; dynamicDescription: string }[] };
     rcp.spells[3].dynamicDescription = rcp.spells[3].dynamicDescription.replace('@DamageFloor@ to ', '');
     expect(() => buildChampion(raw)).toThrow(/effect DamageFloor not found/);
+  });
+
+  it('Jinx override fails if the tooltip no longer names travel (range would silently become a max-version choice)', () => {
+    const raw = structuredClone(rawChampion('Jinx'));
+    const rcp = raw.rcp as { spells: { spellKey: string; dynamicDescription: string }[] };
+    expect(rcp.spells[3].dynamicDescription).toContain('travel time');
+    rcp.spells[3].dynamicDescription = rcp.spells[3].dynamicDescription.replace('travel time', 'flight');
+    expect(() => buildChampion(raw)).toThrow(/no longer finds the travel range/);
   });
 });
 

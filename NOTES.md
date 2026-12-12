@@ -10,7 +10,9 @@ Read this first in a new session. Details for each item are in the sections belo
 - **Phase 2 (damage engine):** mitigation, autos with expected crit, ability damage, `runCombo` (`src/engine/combo.ts`), champion and item handler registries (`src/engine/handlers/`).
 - **Hit model:** one auto, ability hit or passive proc = one `Hit`, which can mix physical/magic/true. All parts are mitigated against the target's state before the hit; `onDamage` hooks run once per hit. Abilities without damage effects (shields) produce no hit.
 - **Rank validation:** Q+W+E+R <= level, Q/W/E rank n needs level 2n-1, R ranks need level 6/11/16. Invalid ranks throw.
-- **Coverage report:** `npm run data:coverage` writes `COVERAGE.md` (patch 16.24.1: 21 champions automatic, 3 via overrides, 149 need work).
+- **Ability hits model (committed with CLAUDE.md, PROGRESS.md):** an ability is a list of hits (`AbilityHit` in `src/engine/types.ts`). Each hit has versions (min/max, empowered), an optional range (charge/travel set per step, or target missing health), a repeat (damage per second in ticks) and a condition (e.g. target poisoned). The adapter builds them from tooltip wording (`src/data/cdragon/structure.ts`); a separate hit with unclear wording fails the build. Each landing is one damage event. `runCombo` returns `assumptions`: every default it used. A handler repeat (Garen E spins) applies to an ability's first hit only. Coverage counts a champion as automatic only if it actually builds.
+- **`GameCalculationModified`** supported (formula x multiplier).
+- **Coverage report:** `npm run data:coverage` writes `COVERAGE.md` (patch 16.24.1: 29 champions automatic, 3 via overrides, 141 need work; 72 "several hits" blockers).
 - **Not started:** Phase 3 (build optimizer in a Web Worker), Phase 4 (UI). `src/App.tsx` is still the Vite template.
 - Working agreement: stop after each phase for testing; commit only when asked; tests use hand-computed expected values.
 
@@ -22,6 +24,8 @@ Read this first in a new session. Details for each item are in the sections belo
 - **Durations not modeled:** all buffs/debuffs are assumed active for the whole combo; the combo is an ordered list of steps with no timing.
 - **Cast events not modeled yet:** `onAbility` runs after an ability step's damage, for every ability step. Spellblade items (Sheen, Lich Bane, Trinity Force) will need an `onCast` hook at the start of every ability step, damaging or not.
 - **Overrides read values from the ability's own data** and throw if the data changes shape, so a patch can't silently break them.
+- **Hit defaults (2026-12-12, user-approved):** ranges you control -> max (full charge, max travel); choices -> max/empowered version; conditions -> met; missing-health ranges -> read from the target; minion/monster-only versions dropped. Damage over time counts a 3 s window (`ComboInput.dotWindow`), capped by the duration in the tooltip, in real ticks when the data has a tick value (`TickRate` etc.), else 1 tick/s (marked as assumed). Separate hits are built automatically only for clear wording ("per second", "If …", "an additional …"); others (LeBlanc R, Anivia Q, Malphite W) need an override.
+- **One way for ranges:** Jinx R's floor-to-max travel range now comes from the adapter; the old `ramp` field and minFraction check are gone. A range is a straight line between two versions, per damage type.
 
 ### Stat codes (`src/data/cdragon/statCodes.ts`)
 
@@ -36,13 +40,15 @@ Read this first in a new session. Details for each item are in the sections belo
 - **False "no damage type" flags:** the coverage report flags any formula whose name contains "damage", including non-damage values such as `MonsterDamageCap` or Fizz's `DamageReductionCalc`.
 - The coverage report stops at the first error per damage token, so issues hidden behind it appear only after it is fixed.
 - rcp `maxLevel` is always 0, so ranks are assumed 5/5/5/3; Udyr, Jayce, Karma, Elise, Nidalee and Yuumi differ.
+- **Hit structure is a wording heuristic:** some misses are likely. Known weak spots: condition labels from "an additional …" are long sentence fragments (Alistar E, Evelynn Q); threshold variants without "missing Health" wording (Evelynn R below 30%) become a choice defaulting to max instead of reading target HP; ranges with no param wording (Hecarim E, Syndra R, Swain Q) become choices defaulting to max.
 
 ### Next steps, in priority order
 
-1. Adapter support for `GameCalculationModified` (blocks 82 champions), then `StatBySubPartCalculationPart`, `SumOfSubPartsCalculationPart`, `ProductOfSubPartsCalculationPart`, `EffectValueCalculationPart`.
-2. Use the string table (`game/en_us/data/menu/en_us/lol.stringtable.json`, 33 MB, fine at build time) to get damage types for passives.
-3. Rerun `npm run data:coverage` after each step and commit the updated `COVERAGE.md`.
-4. Practice-tool verification for Garen, Lux and Jinx (`PRACTICE_TOOL.md`), done by the user; fix expected values in `src/data/build.test.ts` where the game disagrees.
+1. Next formula parts: `StatBySubPartCalculationPart`, `SumOfSubPartsCalculationPart`, `ProductOfSubPartsCalculationPart`, `EffectValueCalculationPart`.
+2. An override shape for "several hits" (72 blockers): say per hit whether it is sequential, conditional or an alternative.
+3. Use the string table (`game/en_us/data/menu/en_us/lol.stringtable.json`, 33 MB, fine at build time) to get damage types for passives.
+4. Rerun `npm run data:coverage` after each step and commit the updated `COVERAGE.md`.
+5. Practice-tool verification for Garen, Lux and Jinx (`PRACTICE_TOOL.md`), done by the user; fix expected values in `src/data/build.test.ts` where the game disagrees.
 
 ## Data pipeline
 
@@ -59,8 +65,8 @@ Read this first in a new session. Details for each item are in the sections belo
 - Ability formulas from CommunityDragon: per-rank values, stat ratios (total/base/bonus), level tables, level breakpoints, constant multipliers.
 - Damage types from tooltip tags (`<physicalDamage>` and so on).
 - Empowered attacks: Garen Q (`next`) and Jinx Q rockets (`toggle`) are marked as replacing an auto.
-- Overrides: Garen R missing-health damage, Garen E nearest-enemy bonus (moved to the handler), Jinx R ramp + missing-health damage, Jinx Q toggle, Lux passive damage type.
-- Handlers: Garen E spin count, nearest-enemy multiplier, armor shred.
+- Overrides: Garen R missing-health damage, Garen E nearest-enemy bonus (moved to the handler), Jinx R missing-health damage (travel range from the adapter), Jinx Q toggle, Lux passive damage type.
+- Handlers: Garen E spin count (default repeat, settable per step), nearest-enemy multiplier, armor shred.
 
 ## Implemented (Phase 2)
 
@@ -73,7 +79,7 @@ Read this first in a new session. Details for each item are in the sections belo
   - Jinx Q: toggles rockets; autos while on deal RocketDamage and still crit.
   - Garen E: per-spin hits, +25% single-target bonus, 25% armor shred from the 6th spin on.
   - Lux passive: damaging abilities mark, the next auto or Final Spark detonates (R re-marks).
-  - Jinx R: `params.rocketTravel` 0..1 (default 1 = full damage).
+  - Jinx R: per step `{ ability: 'R', hits: { DamageFloor: { at: 0..1 } } }` (default 1 = max travel, listed in assumptions).
 - Item handler registry (`src/engine/handlers/items.ts`), unique passives run once:
   - Rabadon's Deathcap: total AP x (1 + APAmp).
   - Black Cleaver: 6% armor reduction per physical hit, max 5 stacks, applied after the hit.
@@ -84,6 +90,8 @@ Read this first in a new session. Details for each item are in the sections belo
 - Stat code 9 (crit damage?): refused by the adapter until pinned.
 - Garen E spin rule (7 + 1 per 25% bonus attack speed).
 - Jinx R: whether the missing-health part also ramps with travel time (assumed: no).
+- Vi Q grows linearly with charge time; Veigar R linearly with missing health up to 67% missing (tooltip: "below 33% Health").
+- Damage-over-time tick rates where the data has none (Annie R Tibbers, Cassiopeia W assume 1 tick/s).
 - Base crit damage 175% (the CDragon record says 200%).
 - Lethality as full flat pen at every level (older patches scaled it with level).
 - Garen Q can't crit; Jinx rockets can.
@@ -98,7 +106,7 @@ Read this first in a new session. Details for each item are in the sections belo
 - "Always crit" / "never crit" modes (only expected crit).
 - Overkill is counted in the total.
 - Runes, summoner spells, buffs, Jinx passive (move/attack speed on takedown).
-- Formula parts: products/sums of sub-parts, buff counters, `GameCalculationModified`. Champions that need these (e.g. Galio W) fail the data script.
+- Formula parts: products/sums of sub-parts, buff counters. Champions that need these (e.g. Galio W) fail the data script.
 - Champions without the standard 5/5/5/3 ranks.
 - Move speed % from items, life steal, omnivamp, healing and shields in the optimizer.
 - Data Dragon items with 5+ digit ids (mode-specific copies) are skipped.

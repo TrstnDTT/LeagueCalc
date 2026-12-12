@@ -1,5 +1,6 @@
 // Per-champion mechanics the data can't express. Add one champion at a time.
 import { effectValue } from '../formula.ts';
+import type { DamageType } from '../types.ts';
 import type { AbilityContext, ChampionHandler, HookContext } from './types.ts';
 
 const v = (ctx: AbilityContext, name: string) => {
@@ -13,7 +14,7 @@ const LUX_MARK = 'lux:illuminated';
 export const CHAMPION_HANDLERS: Record<string, ChampionHandler> = {
   Garen: {
     // Unconfirmed: 7 spins (NumTicks) + 1 per 25% bonus attack speed. Check in the practice tool (tooltip "@f1@ times").
-    hits: { E: (ctx) => v(ctx, 'NumTicks') + Math.floor(ctx.stats.bonus.attackSpeed / 0.25 + 1e-9) },
+    repeat: { E: { count: (ctx) => v(ctx, 'NumTicks') + Math.floor(ctx.stats.bonus.attackSpeed / 0.25 + 1e-9), label: 'spins (7 + 1 per 25% bonus attack speed, unconfirmed)' } },
     // A lone target is always the nearest enemy.
     damageMultiplier: { E: (ctx) => 1 + v(ctx, 'NearestEnemyBonus') },
     armorReduction: { E: (ctx) => ({ fraction: v(ctx, 'ShredAmount'), afterHits: v(ctx, 'StacksToShred') }) },
@@ -23,7 +24,7 @@ export const CHAMPION_HANDLERS: Record<string, ChampionHandler> = {
     // Illumination: damaging abilities mark the target; Lux's next attack or Final Spark detonates the mark.
     // Final Spark detonates an existing mark, then applies a new one.
     onAbility(key, ctx) {
-      if (!ctx.champion.abilities[key].effects.length) return;
+      if (!ctx.champion.abilities[key].hits.length) return;
       if (key === 'R' && ctx.state.flags.get(LUX_MARK)) detonate(ctx);
       ctx.state.flags.set(LUX_MARK, 1);
     },
@@ -35,6 +36,8 @@ export const CHAMPION_HANDLERS: Record<string, ChampionHandler> = {
 
 function detonate(ctx: HookContext) {
   ctx.state.flags.delete(LUX_MARK);
-  const p = ctx.champion.abilities.P.effects[0];
-  ctx.deal('P', { [p.damageType]: effectValue(p, { rank: 1, level: ctx.level, stats: ctx.stats }) });
+  const raw: Partial<Record<DamageType, number>> = {};
+  for (const e of ctx.champion.abilities.P.hits[0].variants[0].effects)
+    raw[e.damageType] = (raw[e.damageType] ?? 0) + effectValue(e, { rank: 1, level: ctx.level, stats: ctx.stats });
+  ctx.deal('P', raw);
 }

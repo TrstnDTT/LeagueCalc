@@ -17,6 +17,10 @@ const items = (...names: string[]): Item[] => names.map((n) => {
 const Garen = buildChampion(rawChampion('Garen'));
 const Lux = buildChampion(rawChampion('Lux'));
 const Jinx = buildChampion(rawChampion('Jinx'));
+const Veigar = buildChampion(rawChampion('Veigar'));
+const Vi = buildChampion(rawChampion('Vi'));
+const Annie = buildChampion(rawChampion('Annie'));
+const Cassiopeia = buildChampion(rawChampion('Cassiopeia'));
 
 const MAX: Ranks = { Q: 5, W: 5, E: 5, R: 3 };
 const EARLY: Ranks = { Q: 3, W: 1, E: 1, R: 1 };
@@ -57,6 +61,15 @@ describe('Garen', () => {
     const r = run({ champion: Garen, steps: ['E'], target: dummy(100) });
     expect(r.hits).toHaveLength(9);
     expect(r.total).toBeCloseTo(6 * perSpin * 0.5 + 3 * perSpin * (100 / 175), 1);
+    expect(r.assumptions).toEqual([{ step: 0, ability: 'E', hit: 'TotalDamage', text: '9 spins (7 + 1 per 25% bonus attack speed, unconfirmed)' }]);
+  });
+
+  it('E spin count can be set per step (no assumption then)', () => {
+    const perSpin = (16 + 0.52 * 145.5) * 1.25;
+    const r = run({ champion: Garen, steps: [{ ability: 'E', hits: { TotalDamage: { repeat: 3 } } }] });
+    expect(r.hits).toHaveLength(3);
+    expect(r.total).toBeCloseTo(3 * perSpin, 3);
+    expect(r.assumptions).toEqual([]);
   });
 
   it('R uses missing health from before the hit', () => {
@@ -102,10 +115,100 @@ describe('Jinx', () => {
     expect(r.bySource.auto).toBeCloseTo(2 * 175, 3);
   });
 
-  it('R ramps with travel; missing-health part does not', () => {
-    const base = { champion: Jinx, steps: ['R'] as const, items: items('B. F. Sword', 'Pickaxe'), target: dummy(0, 0, 3000, 1000) };
-    expect(run({ ...base, steps: [...base.steps] }).total).toBeCloseTo(578 + 700, 3);
-    expect(run({ ...base, steps: [...base.steps], params: { rocketTravel: 0 } }).total).toBeCloseTo(57.8 + 700, 3);
+  it('R ramps with travel (default max travel, listed as an assumption); missing-health part does not', () => {
+    // R3, 65 bonus AD: floor 50 + 0.12 * 65 = 57.8, max 500 + 1.2 * 65 = 578; 35% of 2000 missing = 700
+    const base = { champion: Jinx, items: items('B. F. Sword', 'Pickaxe'), target: dummy(0, 0, 3000, 1000) };
+    const full = run({ ...base, steps: ['R'] });
+    expect(full.total).toBeCloseTo(578 + 700, 3);
+    expect(full.assumptions).toEqual([{ step: 0, ability: 'R', hit: 'DamageFloor', text: 'max travel' }]);
+    expect(run({ ...base, steps: [{ ability: 'R', hits: { DamageFloor: { at: 0 } } }] }).total).toBeCloseTo(57.8 + 700, 3);
+    expect(run({ ...base, steps: [{ ability: 'R', hits: { DamageFloor: { at: 0.5 } } }] }).total).toBeCloseTo(317.9 + 700, 3);
+  });
+});
+
+// Level 6, ranks Q3 W1 E1 R1, no items (0 AP, 0 bonus AD), 0 resists unless stated.
+describe('hits: versions, ranges, repeats, conditions', () => {
+  const early = (o: Partial<ComboInput> & Pick<ComboInput, 'champion' | 'steps'>) => run({ level: 6, ranks: EARLY, ...o });
+
+  it('Veigar R: min 175 to max 350, by the target missing health before the hit, maxed at 67% missing', () => {
+    const at = (currentHp: number) => early({ champion: Veigar, steps: ['R'], target: dummy(0, 0, 1000, currentHp) });
+    expect(at(1000).total).toBeCloseTo(175, 3);
+    expect(at(500).total).toBeCloseTo(175 + 175 * (0.5 / 0.67), 3);
+    expect(at(300).total).toBeCloseTo(350, 3);
+    expect(at(500).assumptions).toEqual([]); // read from the target, nothing assumed
+  });
+
+  it('Vi Q: Q3 = 80 uncharged, 200 at full charge (default, listed), 140 at half charge', () => {
+    const full = early({ champion: Vi, steps: ['Q'] });
+    expect(full.total).toBeCloseTo(200, 3);
+    expect(full.assumptions).toEqual([{ step: 0, ability: 'Q', hit: 'TotalDamage', text: 'full charge' }]);
+    expect(early({ champion: Vi, steps: [{ ability: 'Q', hits: { TotalDamage: { at: 0 } } }] }).total).toBeCloseTo(80, 3);
+    expect(early({ champion: Vi, steps: [{ ability: 'Q', hits: { TotalDamage: { at: 0.5 } } }] }).total).toBeCloseTo(140, 3);
+  });
+
+  it('Annie R: 150 burst, then Tibbers ticks of 10 as separate damage instances; default 3 s window', () => {
+    const r = early({ champion: Annie, steps: ['R'] });
+    expect(r.hits.map((h) => h.total)).toEqual([150, 10, 10, 10]);
+    expect(r.assumptions).toEqual([{ step: 0, ability: 'R', hit: 'TibbersAuraDamage', text: '3 ticks: 3 s damage-over-time window at 1/s (tick rate assumed)' }]);
+    expect(early({ champion: Annie, steps: ['R'], dotWindow: 10 }).total).toBeCloseTo(250, 3);
+    expect(early({ champion: Annie, steps: ['R'], dotWindow: 60 }).total).toBeCloseTo(150 + 45 * 10, 3); // capped by TibbersLifetime 45
+    const set = early({ champion: Annie, steps: [{ ability: 'R', hits: { TibbersAuraDamage: { repeat: 5 } } }] });
+    expect(set.total).toBeCloseTo(200, 3);
+    expect(set.assumptions).toEqual([]);
+  });
+
+  it('Cassiopeia E: 70.59 + 20 bonus when poisoned (assumed), separate damage instances', () => {
+    // BasicDamage at level 6: 50 + 5 * 4.1176 = 70.588; BonusPoisonedDamage rank 1: 20
+    const r = early({ champion: Cassiopeia, steps: ['E'] });
+    expect(r.hits.map((h) => h.total)).toEqual([expect.closeTo(70.588, 2), expect.closeTo(20, 6)]);
+    expect(r.assumptions).toEqual([{ step: 0, ability: 'E', hit: 'BonusPoisonedDamage', text: 'assumed: the enemy is Poisoned' }]);
+    const notPoisoned = early({ champion: Cassiopeia, steps: [{ ability: 'E', hits: { BonusPoisonedDamage: { when: false } } }] });
+    expect(notPoisoned.total).toBeCloseTo(70.588, 2);
+    expect(notPoisoned.assumptions).toEqual([]);
+  });
+
+  it('assumptions are collected across steps, with the step index', () => {
+    const r = early({ champion: Cassiopeia, steps: ['E', 'E'] });
+    expect(r.assumptions.map((a) => a.step)).toEqual([0, 1]);
+  });
+
+  // Synthetic W (no champion handler), so every number is obvious: versions 100 / 300, a 40-per-second hit ticking twice a second for 2.5 s.
+  const synthetic = () => {
+    const c = structuredClone(Garen);
+    c.id = 'Synthetic';
+    const flat = (id: string, v: number) => ({ id, damageType: 'true' as const, parts: [{ kind: 'rank' as const, values: [v, v, v, v, v] }] });
+    c.abilities.W.values.Duration = [2.5, 2.5, 2.5, 2.5, 2.5];
+    c.abilities.W.hits = [
+      { id: 'Strike', variants: [{ id: 'base', effects: [flat('Strike', 100)] }, { id: 'Empowered', effects: [flat('Empowered', 300)] }], defaultVariant: 'Empowered' },
+      { id: 'Burn', variants: [{ id: 'base', effects: [flat('Burn', 40)] }], repeat: { ticksPerSecond: 2, tickRateFromData: true, durationValue: 'Duration' } },
+    ];
+    return c;
+  };
+
+  it('default version is used and listed; a chosen version is not listed', () => {
+    const r = run({ champion: synthetic(), steps: ['W'], dotWindow: 0 });
+    expect(r.hits.map((h) => h.total)).toEqual([300]);
+    expect(r.assumptions.map((a) => a.text)).toEqual(['Empowered version', '0 ticks: 0 s damage-over-time window at 2/s']);
+    const base = run({ champion: synthetic(), steps: [{ ability: 'W', hits: { Strike: { variant: 'base' }, Burn: { repeat: 0 } } }] });
+    expect(base.total).toBe(100);
+    expect(base.assumptions).toEqual([]);
+  });
+
+  it('tick rate from data: 40/s at 2 ticks/s = 20 per tick; whole ticks only, capped by a fractional duration', () => {
+    const one = run({ champion: synthetic(), steps: [{ ability: 'W', hits: { Strike: { variant: 'base' } } }], dotWindow: 1 });
+    expect(one.hits.map((h) => h.total)).toEqual([100, 20, 20]); // 1 s window x 2/s = 2 ticks
+    const capped = run({ champion: synthetic(), steps: [{ ability: 'W', hits: { Strike: { variant: 'base' } } }] });
+    expect(capped.hits).toHaveLength(1 + 5); // 3 s window, capped at 2.5 s x 2/s = 5 ticks
+    expect(capped.assumptions.map((a) => a.text)).toEqual(['5 ticks: 2.5 s (full duration) at 2/s']);
+  });
+
+  it('bad choices fail loudly', () => {
+    expect(() => early({ champion: Vi, steps: [{ ability: 'Q', hits: { TotalDamage: { at: 0.5, variant: 'max' } } }] })).toThrow(/either 'variant' or 'at'/);
+    expect(() => early({ champion: Vi, steps: [{ ability: 'Q', hits: { Nope: {} } }] })).toThrow('Vi Q: no hit Nope (hits: TotalDamage)');
+    expect(() => early({ champion: Vi, steps: [{ ability: 'Q', hits: { TotalDamage: { at: 2 } } }] })).toThrow(/'at' must be 0..1/);
+    expect(() => early({ champion: Veigar, steps: [{ ability: 'R', hits: { MinDamage: { at: 0.5 } } }] })).toThrow(/only applies to a charge or travel range/);
+    expect(() => early({ champion: Vi, steps: [{ ability: 'Q', hits: { TotalDamage: { variant: 'huge' } } }] })).toThrow(/no version huge \(versions: min, max\)/);
+    expect(() => early({ champion: Annie, steps: [{ ability: 'R', hits: { TibbersAuraDamage: { repeat: 1.5 } } }] })).toThrow(/whole number/);
   });
 });
 
@@ -145,11 +248,11 @@ describe('one ability hit is one damage instance', () => {
     const mixed = structuredClone(Garen);
     mixed.id = 'Mixed'; // no champion handler
     const rank = (v: number) => [v, v, v, v, v];
-    mixed.abilities.W.effects = [
+    mixed.abilities.W.hits = [{ id: 'A', variants: [{ id: 'base', effects: [
       { id: 'A', damageType: 'physical', parts: [{ kind: 'rank', values: rank(100) }] },
       { id: 'B', damageType: 'magic', parts: [{ kind: 'rank', values: rank(100) }] },
       { id: 'C', damageType: 'physical', parts: [{ kind: 'rank', values: rank(100) }] },
-    ];
+    ] }] }];
     const r = run({ champion: mixed, steps: ['W', 'W'], items: items('Black Cleaver'), target: dummy(100, 100) });
     expect(r.hits[0].raw).toEqual({ physical: 200, magic: 100, true: 0 });
     expect(r.hits[0].dealt.physical).toBeCloseTo(100, 6); // both physical parts at 100 armor

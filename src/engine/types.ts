@@ -26,11 +26,33 @@ export interface DamageEffect {
   id: string;
   damageType: DamageType;
   parts: Part[];
+}
+
+/**
+ * What moves a hit between two of its versions, 0..1.
+ * input: set per combo step (default 1 = full charge / max travel). target: read from the target's health before the hit.
+ */
+export type RangeParam = { input: 'charge' | 'travel' } | { target: 'missingHealth'; fullAt: number };
+
+/** One version of a hit. Its effects are summed: they are parts of the same damage instance. */
+export interface HitVariant { id: string; effects: DamageEffect[] }
+
+/** One thing an ability does to the target: a damage instance, possibly repeated, in one of several versions. */
+export interface AbilityHit {
+  id: string;
+  /** The first is the base version. */
+  variants: HitVariant[];
+  /** Damage moves in a straight line from one version to another (Vi Q charge, Veigar R missing health). */
+  range?: { from: string; to: string; param: RangeParam };
+  /** Version the combo uses when the step does not choose one. Default rule: the max / empowered version. */
+  defaultVariant?: string;
   /**
-   * Damage grows with a 0..1 combo parameter (e.g. Jinx R travel time).
-   * At 0 the effect deals minFraction of its full value. Only applies to non-targetHealth parts.
+   * The effects are damage per second, dealt in ticks. Default count: the combo's damage-over-time window
+   * (ComboInput.dotWindow) times ticksPerSecond, capped by the data value durationValue (seconds) when there is one.
    */
-  ramp?: { param: string; minFraction: number };
+  repeat?: { ticksPerSecond: number; tickRateFromData: boolean; durationValue?: string };
+  /** Lands only if this holds (e.g. "the enemy is Poisoned"). */
+  condition?: { label: string; default: boolean };
 }
 
 export interface Ability {
@@ -43,7 +65,8 @@ export interface Ability {
    * The combo engine must never count the replaced auto as well.
    */
   empoweredAttack?: 'next' | 'toggle';
-  effects: DamageEffect[];
+  /** In order. Empty for abilities that deal no damage (shields). */
+  hits: AbilityHit[];
   /** Raw per-rank values of the ability, for handlers (e.g. Garen E shred). Index = rank - 1. */
   values: Record<string, number[]>;
 }

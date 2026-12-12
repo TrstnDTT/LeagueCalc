@@ -1,8 +1,11 @@
 // CommunityDragon (+ Data Dragon for item names/costs) -> our model.
 // Runs at build time only (scripts/data-update.ts). Every surprise throws with a message naming the champion and formula.
 import { z } from 'zod';
-import type { Ability, AbilityKey, Champion, DamageEffect, DamageType, Item, Part, StatKey } from '../../engine/types.ts';
+import type { Ability, AbilityHit, AbilityKey, Champion, DamageEffect, DamageType, Item, Part, StatKey } from '../../engine/types.ts';
 import { STAT_CODES, STAT_SCOPES } from './statCodes.ts';
+import { TOKEN_RE, hitShapes } from './structure.ts';
+
+export { TOKEN_RE };
 
 // ---------- raw shapes (validated at the trust boundary) ----------
 
@@ -177,8 +180,6 @@ export type DraftEffect = DamageEffect & { unresolved?: string };
 
 /** <physicalDamage>…</physicalDamage> etc.; group 1 = tag, group 2 = inner text. */
 export const DAMAGE_TAG_RE = /<(physicalDamage|magicDamage|trueDamage)>(.*?)<\/\1>/g;
-/** @Name@, @Name*100@, optionally followed by %. */
-export const TOKEN_RE = /@([\w.]+)(\*-?[\d.]+)?@(%)?/g;
 
 /** One effect per @token@ inside <physicalDamage>/<magicDamage>/<trueDamage> tags. */
 export function effectsFromTooltip(tooltip: string, ctx: SpellContext): DraftEffect[] {
@@ -198,10 +199,37 @@ export function effectsFromTooltip(tooltip: string, ctx: SpellContext): DraftEff
   return [...out.values()];
 }
 
+/** Hit the adapter could not classify; an override must remove or restructure it. */
+export type DraftHit = Omit<AbilityHit, 'variants'> & { variants: { id: string; effects: DraftEffect[] }[]; unclear?: string };
+
+// Data values that give seconds per tick for damage-per-second effects.
+const TICK_SECONDS_RE = /^(?:TickRate|TickInterval|TickTime|TimeBetweenTicks|DamageTickRate)$/i;
+
+/** Group an ability's tooltip effects into hits (see structure.ts). Every default the combo may use is written down here. */
+export function hitsFromTooltip(tooltip: string, ctx: SpellContext, effects: DraftEffect[]): DraftHit[] {
+  const byId = new Map(effects.map((e) => [e.id, e]));
+  const get = (id: string) => byId.get(id)!;
+  return hitShapes(tooltip, effects.map((e) => e.id)).map((s) => {
+    const base = { id: s.range ? 'min' : 'base', effects: s.effects.map(get) };
+    const hit: DraftHit = { id: s.id, variants: [base, ...s.variants.map((v) => ({ id: v.id, effects: v.effects.map(get) }))] };
+    if (s.range) hit.range = { from: base.id, to: s.range.to, param: s.range.param };
+    else if (hit.variants.length > 1) hit.defaultVariant = hit.variants.at(-1)!.id; // default rule: max / empowered version
+    if (s.perSecond) {
+      const tick = Object.keys(ctx.values).find((n) => TICK_SECONDS_RE.test(n));
+      const seconds = tick ? ctx.values[tick][0] : 1;
+      if (!(seconds > 0)) throw new AdapterError(`${ctx.where}: tick value ${tick} is not positive`);
+      hit.repeat = { ticksPerSecond: 1 / seconds, tickRateFromData: !!tick, ...(s.perSecond.durationValue && { durationValue: s.perSecond.durationValue }) };
+    }
+    if (s.condition) hit.condition = { label: s.condition, default: true }; // default rule: conditions are met
+    if (s.unclear) hit.unclear = `${s.effects.join(' + ')} is a separate hit, but the tooltip says neither a condition nor "per second"`;
+    return hit;
+  });
+}
+
 // ---------- champion ----------
 
 export interface AdaptedChampion {
-  champion: Champion & { abilities: Record<AbilityKey, Ability & { effects: DraftEffect[] }> };
+  champion: Champion & { abilities: Record<AbilityKey, Omit<Ability, 'hits'> & { hits: DraftHit[] }> };
   /** Spell contexts by ability key, for overrides and post-checks. */
   spells: Record<AbilityKey, SpellContext>;
 }
@@ -235,7 +263,7 @@ export function adaptChampion(raw: RawChampion): AdaptedChampion {
     abilities[key] = {
       key, name: info.name, maxRank: MAX_RANK[key],
       ...(ctx.tags.includes('PositiveEffect_EmpowerAttack') && { empoweredAttack: 'next' as const }),
-      effects: effectsFromTooltip(info.dynamicDescription, ctx),
+      hits: hitsFromTooltip(info.dynamicDescription, ctx, effectsFromTooltip(info.dynamicDescription, ctx)),
       values: ctx.values,
     };
   });
@@ -243,7 +271,7 @@ export function adaptChampion(raw: RawChampion): AdaptedChampion {
   // The rcp passive has no tagged tooltip, so passive effects come from overrides.
   const p = spellContext(raw.bin, root.mCharacterPassiveSpell, 1, `${raw.id} P`);
   spells.P = p;
-  abilities.P = { key: 'P', name: rcp.passive.name, maxRank: 1, effects: [], values: p.values };
+  abilities.P = { key: 'P', name: rcp.passive.name, maxRank: 1, hits: [], values: p.values };
 
   return {
     champion: {

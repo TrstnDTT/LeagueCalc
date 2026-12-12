@@ -55,8 +55,8 @@ export interface AbilityContext {
 }
 
 export interface ChampionHandler extends Hooks {
-  /** How many times the ability's effects hit one target per cast (default 1). */
-  hits?: Partial<Record<AbilityKey, (ctx: AbilityContext) => number>>;
+  /** Default number of times each of the ability's hits lands per cast (default 1); a combo step can override it. */
+  repeat?: Partial<Record<AbilityKey, { count: (ctx: AbilityContext) => number; label: string }>>;
   /** Multiplier on the ability's damage against a single target (default 1). */
   damageMultiplier?: Partial<Record<AbilityKey, (ctx: AbilityContext) => number>>;
   /** % armor reduction the ability applies once it has hit `afterHits` times in one cast. */

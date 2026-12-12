@@ -1,0 +1,53 @@
+/* Design tokens for LeagueCalc. Every color, font, size, space and radius in the app comes from here. */
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url('/fonts/Archivo-latin.woff2') format('woff2'); /* OFL, see public/fonts/Archivo-OFL.txt */
+}
+
+:root {
+  /* Surfaces and text */
+  --night: #141a24;
+  --panel: #1b2230;
+  --line: #2b3546;
+  --text: #dce2eb;
+  --muted: #8d99ab;
+
+  /* Damage types (game convention). Used only for damage. */
+  --physical: #e8853d;
+  --magic: #5e9cff;
+  --true: #eef0f3;
+
+  /* State */
+  --focus: #4fd1c5;
+  --unverified: #d9b44a;
+  --error: #ff7a6b;
+
+  /* Type: one family; width carries the emphasis */
+  --font: 'Archivo', system-ui, sans-serif;
+  --size-s: 13px;
+  --size-m: 15px;
+  --size-l: 19px;
+  --size-xl: 32px;
+  --condensed: 75%;
+
+  /* Space (4 px scale) and radii by role */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+  --r-panel: 6px;
+  --r-key: 4px;
+  --r-badge: 2px;
+
+  --motion: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0ms; }
+}

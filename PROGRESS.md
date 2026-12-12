@@ -38,8 +38,44 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Verified: typecheck clean, lint clean, 111 tests pass; coverage 29 automatic / 8 overrides / 136 need work, "several hits" 72 -> 66.
 - Next / open questions: entries for the other 66 blockers; LeBlanc R (alternatives across multi-hit groups) and Zac R (repeated bounces at a different value) need more than the four kinds; Ambessa W's "increases to" could be read by the detector instead of an override.
 
+## 2026-12-12 19:15 - Phase 4: first combo calculator page (uncommitted)
+- Changed: `src/App.tsx` (combo page replacing the Vite template), `src/ui/form.ts` (form state -> `ComboInput`, field validation, step reordering), `src/ui/form.test.ts`, `src/index.css` (rewritten); removed `src/App.css`, `src/assets/*`, `public/icons.svg`; `index.html` title; `.claude/launch.json` (dev server). Regenerated `public/data/16.24.1/champions/*.json` with `npm run data:update`.
+- Why: user started Phase 4. The committed champion JSON predated the hits model (`effects`, no `hits`), so every combo crashed until regenerated. The regenerated files were built with the other session's uncommitted adapter/override changes.
+- Verified: typecheck clean, lint clean, 115 tests pass, `npm run build` ok. In the browser pane: Garen Q-E-R (9 spins assumed), Lux E-Q-R-R-auto with Rabadon's (passive procs shown, reorder works), Jinx Q-auto-auto-W-R (rocket autos, R max travel assumed); W rank 0, empty level and too-high ranks show readable errors; no console errors.
+- Next / open questions: user test of the page; whether to commit the regenerated `public/data` now or together with the other session's data work; per-hit choices UI later.
+
 ## 2026-12-12 19:20 - Reviewer fixes for separateHits (uncommitted)
 - Changed: `src/data/overrides.ts`: `versionOf` with `isDefault` now points the default at an existing version id (was the bare hit id, which does not exist when the merged hit has several versions); refuses a merged hit with its own range/repeat/condition and version-id clashes; no longer rewrites the target's default without `isDefault`. `scripts/coverage.ts`: a failed build is reported for champions with overrides too, so a broken override cannot hide. `src/data/build.test.ts`: 4 tests (when default false, versionOf without isDefault, several versions, refusals). `NOTES.md`: stale "Anivia Q, Malphite W need an override" line.
 - Why: reviewer agent findings 1, 2, 4, 5 (user: "fix them").
 - Verified: typecheck clean, lint clean, 119 tests pass (incl. the other session's UI tests); coverage unchanged at 29 / 8 / 136, "several hits" 66.
 - Next / open questions: an Ambessa W combo test needs Ambessa to build (passive still blocked); the coverage build-failure row for overridden champions was not exercised with a deliberately broken override.
+
+## 2026-12-12 19:40 - Phase 4 step 1: frontend contract
+- Changed: `NOTES.md`: new "Frontend" section (data loading, `runCombo` input and output, shipped champions and what is unverified, what the UI can flag today, requests to the engine); status "Next steps" item 0 updated with the three-step plan. No code changed.
+- Why: user asked for the UI/engine contract before restyling.
+- Verified: typecheck clean, lint clean, 119 tests pass (the other session added 4), `npm run build` ok; browser pane: Garen Q-E-R 1,357, Lux Q-E-R 797, Jinx Q-E-R 509 with assumptions shown, Q rank 0 shows a readable error.
+- Next / open questions: user OK on the contract; three engine requests (unverified flag per hit/assumption, a way to tell toggled attacks from casts, optional hit id on `Hit`); then step 2, the design direction.
+
+## 2026-12-12 19:55 - Phase 4 step 2: design direction proposed
+- Changed: `NOTES.md` status line only. Proposal given in chat (palette, type, layout, badges); not yet written into the code or NOTES.
+- Why: user approved the step 1 contract and asked for a design direction before any restyling.
+- Verified: typecheck, lint, tests, build rerun (no code changed); browser check skipped, the page is unchanged since step 1.
+- Next / open questions: user OK on the direction and on downloading the Archivo font (OFL) into `public/fonts/`; then step 3.
+
+## 2026-12-12 20:30 - Phase 4 step 3: restyle and component split
+- Changed: `src/ui/tokens.css` (design tokens, Archivo @font-face), `public/fonts/Archivo-latin.woff2` + `Archivo-OFL.txt` (downloaded from Google Fonts with the user's OK, 90 KB), `src/index.css` (rewritten on the tokens), `src/App.tsx` (thin: loading, state, runCombo), new `src/ui/` components (AttackerPanel, ItemsPanel, TargetPanel, ComboStrip, Result, HpBar, HitTable, controls), `src/ui/result.ts` + `result.test.ts` (hit labels, source sums, HP bar layout, unverified / passive-ignored flags), `SetForm` type in `form.ts`. NOTES "Frontend > UI structure and design".
+- Why: user-approved design direction; review findings 1-3 (focus kept on champion switch, aria-live on the total only, each item once).
+- Verified: typecheck clean, lint clean, 125 tests pass, `npm run build` ok. Browser pane: Garen Q-E-R 1,357 with an "unverified" assumption; Lux with Rabadon's + Luden's ("passive not counted") and an auto, 1,672; Jinx Q-A-A-W-R 680 with rocket autos labelled as autos; keyboard Alt+Right twice and Delete reorder/remove with focus following; W rank 0 shows a role=alert error; current HP 400 shows kill + 576 overkill on the bar; focus stays on the champion select after switching; one aria-live region; no horizontal overflow at 667 px and 1366 px.
+- Next / open questions: user test; engine requests 1 (unverified flag) and 3 (hit id) still open; commit question for `public/data`.
+
+## 2026-12-12 20:50 - Review fixes: focus after removals, one step-key helper
+- Changed: `src/ui/ComboStrip.tsx`: after the last step is deleted or Clear is used, focus goes to the first Add key; uses `stepKey` from `result.ts` (its copy `keyOf` removed). `src/ui/ItemsPanel.tsx`: after removing an item, focus returns to the item picker once it has re-rendered (it is disabled while six items are chosen). `src/ui/result.ts`: `stepKey` exported. NOTES "UI structure and design" updated.
+- Why: /ponytail-review findings 1 and 2.
+- Verified: typecheck clean, lint clean, 125 tests pass, `npm run build` ok. Browser pane with real key presses: Delete on the only step focuses "Add Auto attack"; Enter on "Remove Rabadon's Deathcap" with six items focuses the (now enabled) item picker; Enter on Clear focuses "Add Auto attack"; no console errors.
+- Next / open questions: user test of the page; commit question for `public/data`.
+
+## 2026-12-12 22:30 - Reviewer fixes: touch controls, one live region, NOTES
+- Changed: `src/ui/ComboStrip.tsx` (move/remove buttons labelled "Move step N left/right", "Remove step N" instead of `aria-hidden`, still out of the Tab order); `src/App.tsx` (one always-mounted visually hidden `aria-live="polite"` paragraph with the total or the error; error `<p>` no longer `role="alert"`); `src/ui/Result.tsx` (no `aria-live`); `src/ui/result.ts` (`killStatus`, shared by both); `src/ui/result.test.ts` (killStatus test); `src/index.css` (`.sr-only`); NOTES.md Phase 4 bullet and status item 0.
+- Why: reviewer agent findings 1-4. Correction to the 20:30 entry: `role="alert"` was a second (assertive) live region, so "one aria-live region" was not accurate then; it is now.
+- Verified: typecheck clean, lint clean, 126 tests pass, `npm run build` ok. Browser pane: live region text "1,357 damage, 643 HP left" (Garen); W rank 9 puts the error in the same live node, back to 5 restores the total in that node; no `role=alert` left; step tool buttons labelled with the right disabled states; clicking "Remove step 1" removes it; Lux and Jinx update the live text; layout unchanged.
+- Next / open questions: user test; commit (public/data goes with the UI); reviewer nice-to-haves 5-10 open. Screen-reader behaviour itself not tested.

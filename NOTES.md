@@ -14,7 +14,8 @@ Read this first in a new session. Details for each item are in the sections belo
 - **`GameCalculationModified`** supported (formula x multiplier).
 - **Separate-hit override format:** `separateHits(champion, key, why, { hitId: how })` in `src/data/overrides.ts`, where how is `{ always: true }`, `{ when: label, default? }`, `{ versionOf: hitId, isDefault? }` or `{ ignore: reason }`. Each entry throws if the hit is gone or no longer unclear, so a reworded tooltip can't leave a stale entry. Applied to Malphite W, Malzahar R, Anivia Q, Swain R, Ivern W, Ambessa W. The coverage report applies overrides before reporting "several hits".
 - **Coverage report:** `npm run data:coverage` writes `COVERAGE.md` (patch 16.24.1: 29 champions automatic, 8 via overrides/handlers, 136 need work; 66 "several hits" blockers left).
-- **Not started:** Phase 3 (build optimizer in a Web Worker), Phase 4 (UI). `src/App.tsx` is still the Vite template.
+- **Phase 4 (UI), first page (2026-12-12, uncommitted, awaiting user test):** `src/App.tsx` is a combo calculator: champion, level, ranks, up to 6 completed items, each once (stat-less ones such as wards, elixirs and jungle pets are hidden), target (max/current HP, armor, MR), a combo strip of keycaps (add auto/Q/W/E/R; Alt+Left/Right moves a step, Delete or Backspace removes it; labelled mouse buttons for touch screen readers). Output: HP bar, total, by damage type, by source, every hit in order, and the engine's `assumptions` with "unverified" badges. Form validation and engine errors show as messages; one always-mounted polite live region reads out the total or the error. Restyled with `src/ui/tokens.css` (Archivo, self-hosted). Form-to-`ComboInput` logic in `src/ui/form.ts` (tested). Vite template files removed. `npm run dev` (also `.claude/launch.json` "dev").
+- **Not started:** Phase 3 (build optimizer in a Web Worker).
 - Working agreement: stop after each phase for testing; commit only when asked; tests use hand-computed expected values.
 
 ### Key decisions and why
@@ -45,11 +46,73 @@ Read this first in a new session. Details for each item are in the sections belo
 
 ### Next steps, in priority order
 
+0. Phase 4 frontend: steps 1-3 done 2026-12-12 (contract, design direction, restyle), awaiting the user's test. Engine requests for the UI are under "Frontend > Requests to the engine". Later: per-hit choice UI, `dotWindow` input. The regenerated `public/data` goes into the UI commit (the data work it depends on is already committed in cae77b2). Reviewer nice-to-haves 5-10 (rank NaN message, current HP 0, empty combo still shows a result, champion load error replaces the page, `<sup>` label, Backspace in `aria-keyshortcuts`) are open.
+
 1. Next formula parts: `StatBySubPartCalculationPart`, `SumOfSubPartsCalculationPart`, `ProductOfSubPartsCalculationPart`, `EffectValueCalculationPart`.
 2. Write `separateHits` entries for the remaining 66 "several hits" blockers (needs a judgement per hit; LeBlanc R's mimicked spells and Zac R's repeated bounces don't fit the four kinds yet).
 3. Use the string table (`game/en_us/data/menu/en_us/lol.stringtable.json`, 33 MB, fine at build time) to get damage types for passives.
 4. Rerun `npm run data:coverage` after each step and commit the updated `COVERAGE.md`.
 5. Practice-tool verification for Garen, Lux and Jinx (`PRACTICE_TOOL.md`), done by the user; fix expected values in `src/data/build.test.ts` where the game disagrees.
+
+## Frontend
+
+The contract between the UI (`src/App.tsx`, `src/ui/`) and the engine. The UI only uses the engine's public API below; it never changes `src/engine/` or `src/data/`. What it needs from them goes under "Requests to the engine".
+
+### Data loading
+
+- `npm run data:update` writes `public/data/manifest.json` (patch, CommunityDragon version, shipped champions) and `public/data/{patch}/champions/{id}.json` + `items.json`. Everything is zod-validated **at build time** by the script; a bad formula fails the script, never the app.
+- The browser loads them with `src/data/load.ts`: `loadManifest()` (always revalidated), then `loadChampion(manifest, id)` and `loadItems(manifest)` (patch folders never change, normal HTTP caching). No validation in the browser; a missing file throws `Could not load game data … Run npm run data:update.`
+- No server: everything after the fetch runs in the browser.
+- The generated JSON must match the engine's current `Champion` type. If the engine model changes (as with the hits model), rerun `npm run data:update`, or every combo fails.
+
+### Input: `runCombo(input: ComboInput)` (`src/engine/combo.ts`)
+
+- `champion: Champion`: from `loadChampion`. `champion.abilities` has P, Q, W, E, R; each has `name`, `maxRank`, `empoweredAttack` ('next' = Garen Q is the attack, 'toggle' = Jinx Q switches autos to rockets) and `hits` (the ability's damage instances, see below).
+- `level: number`: 1..18. The UI checks this (`src/ui/form.ts`); the engine does not.
+- `ranks: { Q, W, E, R }`: checked by the engine (`validateRanks`): 0..maxRank, Q/W/E rank n needs level 2n-1, R ranks need 6/11/16, sum <= level. It throws a readable `Error`.
+- `items: Item[]`: from `loadItems`, in any order. Stats of duplicates add up; unique passives run once. `Item` has `id`, `name`, `cost`, `completed`, `stats`, `values` (raw passive numbers).
+- `target: { maxHp, currentHp?, armor, mr }`: `currentHp` defaults to `maxHp`. The UI checks these are numbers >= 0 and currentHp <= maxHp.
+- `steps: ComboStep[]`: in order. `'auto' | 'Q' | 'W' | 'E' | 'R'`, or `{ ability, hits: { [hitId]: HitChoice } }` to set per-hit choices: `variant` (version id), `at` (0..1 along a charge or travel range), `repeat` (times it lands), `when` (condition holds). Hit ids, versions, ranges and conditions are in `champion.abilities[key].hits`. Wrong ids or values throw.
+- `dotWindow?: number`: seconds of damage over time to count (default `DEFAULT_DOT_WINDOW` = 3).
+- Throws (as `Error` with a readable message) for invalid ranks, a rank-0 ability in the combo, and bad per-hit choices. The UI shows `error.message`.
+
+### Output: `ComboResult`
+
+- `hits: Hit[]`: every damage instance in order: `step` (index into `steps`), `source` ('auto', 'P'/'Q'/…, or 'item:<id>'), `raw` and `dealt` (per damage type, before / after mitigation), `total` (dealt). One ability can produce several hits (Garen E spins, Lux passive procs).
+- `byType: { physical, magic, true }` and `bySource: { [source]: number }`: sums of `dealt`.
+- `total`: sum of all dealt damage, **overkill included**. The UI compares it to current HP for "kills".
+- `stats: ChampionStats`: `base`, `bonus`, `total` stat blocks (`Stats`: hp, armor, mr, ad, ap, attackSpeed, critChance, critDamage, lethality, armorPenPct, magicPenFlat, magicPenPct, abilityHaste, moveSpeed; fractions for %).
+- `assumptions: { step, ability, hit, text }[]`: every default the combo used (full charge, max travel, condition assumed met, tick counts, Garen E spin count, default version). The UI must show them next to the result.
+- Autos use expected crit (no crit/non-crit range).
+
+### Shipped champions and what is unverified
+
+- Shipped: Garen, Lux, Jinx (patch 16.24.1, `SUPPORTED` in `scripts/data-update.ts`). 218 items, of which the UI offers completed items with stats.
+- **Every tooltip number of all three is unverified**: the practice-tool checklist (`PRACTICE_TOOL.md`) has not been done yet. That covers base values, ratios, Garen E spin rule (7 + 1 per 25% bonus attack speed, marked "unconfirmed" in its assumption text), Jinx R missing-health part (assumed not to ramp with travel), base crit damage 175%, lethality at full value at every level, Garen E shred and Black Cleaver on ranged champions. Full list: "Unconfirmed" below.
+- Stat code 9 (probably crit damage) is refused by the adapter, so no shipped champion uses it.
+- "Probably" items under "Known adapter edge cases" (Udyr zero-valued fields, rcp maxLevel, wording heuristics) don't affect the three shipped champions; they matter once more champions ship.
+- **Item passives:** only Rabadon's Deathcap and Black Cleaver are modeled (`ITEM_HANDLERS` in `src/engine/handlers/items.ts`). Every other item counts its stats only. An item with non-empty `values` and no handler has a passive that is ignored (e.g. Luden's Echo, Liandry's Torment, Lich Bane). The UI can derive this today from `ITEM_HANDLERS` and `item.values`.
+
+### What the UI can show today without engine changes
+
+- An item badge "passive not modeled" from `item.values` + `ITEM_HANDLERS`.
+- A page-level "unverified" note for patch 16.24.1 (no practice-tool check done), hardcoded in the UI until the engine provides a flag.
+- Assumption texts that say "unconfirmed" or "assumed" can be marked, but that is string matching, not a contract.
+
+### UI structure and design (2026-12-12, user-approved direction)
+
+- `src/ui/tokens.css`: every color, font, size, space and radius. Navy base (`--night`, `--panel`, `--line`), damage colors used only for damage (`--physical` orange, `--magic` blue, `--true` white), `--focus` teal for focus only, `--unverified` amber for the badge only. One font, Archivo (self-hosted latin subset in `public/fonts/`, OFL); condensed width for emphasis, tabular figures everywhere. Radii by role: panel 6, key 4, badge 2.
+- `src/App.tsx`: loads data, holds form state, runs the combo. "Loading" shows only before the first champion; switching champion keeps the form mounted.
+- `src/ui/`: `AttackerPanel`, `ItemsPanel` (each item once, "passive not counted" label, focus returns to the picker after a removal), `TargetPanel`, `ComboStrip` (keycaps; Alt+Left/Right moves, Delete removes, mouse buttons on hover; focus goes to the neighbouring step, or to the first Add key when none is left), `Result` (HP bar, total, type split, assumptions, tables), `HpBar`, `HitTable`, `controls.tsx` (NumberField, badges). `App` holds the page's only live region (visually hidden, always mounted, polite) with the total or the error; the visible error has no `role=alert`. Pure logic in `form.ts` and `result.ts`, both tested.
+- Main element: the target's HP bar, read left to right in combo order (missing health, then each hit by damage type); the track lengthens on overkill and the part past the kill line is striped.
+- Badges: dashed amber "unverified" = not checked in game (header, for the patch; assumptions whose text says "unconfirmed" or "tick rate assumed"). Solid grey "passive not counted" = item passive the engine ignores. Both are UI shortcuts until request 1 below.
+- Jinx rocket autos are labelled "Auto attack (Switcheroo!)" from the step kind, so request 2 below is worked around in the UI.
+
+### Requests to the engine (not done; the UI waits for them)
+
+1. **Machine-readable "unverified" flag** per ability hit (or per ability), and per assumption, e.g. `AbilityHit.verified?: boolean` and `Assumption.unconfirmed?: boolean`, so the UI badge doesn't hardcode champion names or match assumption text.
+2. **Source label for toggled attacks:** Jinx rocket autos have `source: 'Q'` like a cast Q. Wanted: a way to tell them apart, e.g. `Hit.attack: true` or `source: 'auto'` with `ability: 'Q'`.
+3. (nice to have) **Hit id on `Hit`** (`hit: 'DamageFloor'`, plus landing number for repeats), to label rows like "E spin 3" and later to link a row to its per-hit choice.
 
 ## Data pipeline
 

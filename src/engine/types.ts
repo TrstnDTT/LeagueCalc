@@ -14,12 +14,13 @@ export type DamageType = 'physical' | 'magic' | 'true';
 export type StatScope = 'total' | 'base' | 'bonus';
 
 /** One additive term of a damage formula. Arrays are indexed by rank - 1, or by champion level - 1 for 'level'. */
+/** values are per rank, except for 'level' (per champion level 1..18). byLevel: an extra factor per champion level (e.g. AD x a level-based ratio). */
 export type Part =
-  | { kind: 'rank'; values: number[] }
-  | { kind: 'stat'; stat: StatKey; scope: StatScope; values: number[] }
+  | { kind: 'rank'; values: number[]; byLevel?: number[] }
+  | { kind: 'stat'; stat: StatKey; scope: StatScope; values: number[]; byLevel?: number[] }
   | { kind: 'level'; values: number[] }
   /** Fraction (0.25 = 25%) of the target's health. */
-  | { kind: 'targetHealth'; of: 'max' | 'missing' | 'current'; values: number[] };
+  | { kind: 'targetHealth'; of: 'max' | 'missing' | 'current'; values: number[]; byLevel?: number[] };
 
 export interface DamageEffect {
   /** Name of the source formula or value, e.g. "TotalDamage". */

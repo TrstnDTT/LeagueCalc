@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CHAMPION_HANDLERS } from '../engine/handlers/champions.ts';
 import { effectValue } from '../engine/formula.ts';
-import { statsAt } from '../engine/stats.ts';
+import { statsAt, type ChampionStats } from '../engine/stats.ts';
 import type { AbilityKey, Champion, Item, Part } from '../engine/types.ts';
 import { rawChampion, rawItems } from './__fixtures__/load.ts';
 import { AdapterError, adaptChampion, adaptItems, effectsFromTooltip, resolveCalc, spellContext, type SpellContext } from './cdragon/adapter.ts';
@@ -289,6 +289,81 @@ describe('GameCalculationModified (another formula x multiplier)', () => {
     const mod = (of: string) => ({ __type: 'GameCalculationModified', mModifiedGameCalculation: of, mMultiplier: { __type: 'NumberCalculationPart', mNumber: 2 } });
     expect(() => resolveCalc(ctx({ A: mod('Gone') }), 'A')).toThrow(/Gone: formula not found/);
     expect(() => resolveCalc(ctx({ A: mod('B'), B: mod('A') }), 'A')).toThrow(/A -> B -> A/);
+  });
+});
+
+describe('formula parts: Sum, Product, StatBySubPart, EffectValue', () => {
+  const spell = (id: string, path: string, maxRank: number) => spellContext(rawChampion(id).bin, `Characters/${id}/Spells/${path}`, maxRank, `${id} test`);
+  const at = (parts: Part[], rank: number, level: number, ad = 0, ap = 0) =>
+    effectValue({ id: 'x', damageType: 'true', parts }, { rank, level, stats: { base: {}, bonus: {}, total: { ad, ap } } as unknown as ChampionStats });
+
+  it('EffectValue: Fizz Q reads effect amount 1 (10/25/40/55/70) + 55% AP', () => {
+    const parts = resolveCalc(spell('Fizz', 'FizzQAbility/FizzQ', 5), 'QDamage');
+    expect(parts[0]).toEqual({ kind: 'rank', values: [10, 25, 40, 55, 70] });
+    expect(at(parts, 3, 9, 0, 100)).toBeCloseTo(95, 4); // 40 + 0.55 x 100
+  });
+
+  it('EffectValue counts from 1: Jarvan IV E index 2 = 80/120/160/200/240 (+80% AP)', () => {
+    const parts = resolveCalc(spell('JarvanIV', 'JarvanIVDemacianStandardAbility/JarvanIVDemacianStandard', 5), 'TotalDamage');
+    expect(at(parts, 5, 18, 0, 100)).toBeCloseTo(320, 4); // 240 + 0.8 x 100
+  });
+
+  it('StatBySubPart: Riven P = total AD x 30% at level 1, rising linearly to 45% at 18', () => {
+    const parts = resolveCalc(spell('Riven', 'RivenPassiveAbility/RivenPassive', 1), 'TotalDamage');
+    expect(at(parts, 1, 1, 200)).toBeCloseTo(60, 4);
+    expect(at(parts, 1, 9, 200)).toBeCloseTo(74.1176, 3); // 30% + 15% x 8/17 = 37.0588%
+    expect(at(parts, 1, 18, 200)).toBeCloseTo(90, 4);
+  });
+
+  it('Sum as a multiplier: Aatrox Q edge = QDamage x (1 + 75% sweet spot)', () => {
+    const parts = resolveCalc(spell('Aatrox', 'AatroxQAbility/AatroxQ', 5), 'QEdgeDamage');
+    expect(at(parts, 1, 1, 100)).toBeCloseTo(122.5, 4); // (10 + 0.6 x 100) x 1.75
+    expect(at(parts, 5, 18, 100)).toBeCloseTo(280, 4); // (70 + 0.9 x 100) x 1.75
+  });
+
+  // Synthetic formulas (maxRank 2, data value A = 2/3) so every number is obvious.
+  const synth = (part: object) => resolveCalc({ where: 'Test X', maxRank: 2, values: { A: [2, 3] }, tags: [], calcs: { C: { __type: 'GameCalculation', mFormulaParts: [part] } } }, 'C');
+  const num = (n: number) => ({ __type: 'NumberCalculationPart', mNumber: n });
+  const A = { __type: 'NamedDataValueCalculationPart', mDataValue: 'A' };
+  const level = { __type: 'ByCharLevelInterpolationCalculationPart', mStartValue: 1, mEndValue: 18 }; // = the champion level
+  const halfAd = { __type: 'StatByCoefficientCalculationPart', mStat: 2, mCoefficient: 0.5 };
+  const prod = (a: object, b: object) => ({ __type: 'ProductOfSubPartsCalculationPart', mPart1: a, mPart2: b });
+  const sum = (...p: object[]) => ({ __type: 'SumOfSubPartsCalculationPart', mSubparts: p });
+
+  it('a product of sums is multiplied out', () => {
+    expect(at(synth(prod(sum(A, halfAd), num(3))), 2, 1, 10)).toBeCloseTo(24, 6); // (3 + 0.5 x 10) x 3
+  });
+
+  it('rank, stat and level factors combine; a constant times level stays a level part', () => {
+    expect(at(synth(prod(A, level)), 2, 5)).toBeCloseTo(15, 6); // 3 x level 5
+    expect(at(synth(prod(halfAd, level)), 1, 4, 10)).toBeCloseTo(20, 6); // 0.5 x 10 AD x level 4
+    expect(at(synth({ __type: 'StatBySubPartCalculationPart', mStat: 2, mSubpart: prod(A, level) }), 1, 3, 10)).toBeCloseTo(60, 6); // 10 AD x 2 x level 3
+    const [p] = synth(prod(level, num(2)));
+    expect(p.kind).toBe('level');
+    expect(p.values[17]).toBe(36);
+  });
+
+  it('level x level multiplies per level', () => {
+    expect(at(synth(prod(level, level)), 1, 7)).toBeCloseTo(49, 6);
+  });
+
+  it('a GameCalculationModified per-rank multiplier on a level part gives a rank part scaled by level', () => {
+    const parts = resolveCalc({
+      where: 'Test X', maxRank: 2, values: { A: [2, 3] }, tags: [],
+      calcs: { Base: { __type: 'GameCalculation', mFormulaParts: [level] }, C: { __type: 'GameCalculationModified', mModifiedGameCalculation: 'Base', mMultiplier: A } },
+    }, 'C');
+    expect(at(parts, 1, 10)).toBeCloseTo(20, 6); // 2 x level 10
+    expect(at(parts, 2, 10)).toBeCloseTo(30, 6); // 3 x level 10
+  });
+
+  it('a product of two stats, a missing sub-part and a missing effect amount are refused', () => {
+    expect(() => synth(prod(halfAd, halfAd))).toThrow(/product of two stat or health values is not supported/);
+    expect(() => synth({ __type: 'ProductOfSubPartsCalculationPart', mPart1: A })).toThrow(/\(ProductOfSubPartsCalculationPart\): mPart2 missing/);
+    expect(() => synth({ __type: 'SumOfSubPartsCalculationPart' })).toThrow(/mSubparts missing or empty/);
+    expect(() => synth({ __type: 'EffectValueCalculationPart', mEffectIndex: 3 })).toThrow(/effect amount 3 not found/);
+    // Jarvan IV E has an effect amount 3 entry with no values.
+    const j4 = spell('JarvanIV', 'JarvanIVDemacianStandardAbility/JarvanIVDemacianStandard', 5);
+    expect(() => resolveCalc({ ...j4, calcs: { C: { __type: 'GameCalculation', mFormulaParts: [{ __type: 'EffectValueCalculationPart', mEffectIndex: 3 }] } } }, 'C')).toThrow(/effect amount 3 not found/);
   });
 });
 

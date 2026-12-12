@@ -13,8 +13,8 @@ import type { Champion, Manifest } from '../src/engine/types.ts';
 
 /** Champions we ship. Add one at a time once its tests pass. */
 const SUPPORTED = ['Garen', 'Lux', 'Jinx'];
-/** Extra champions used only by tests (stat code pins, GameCalculationModified, hits model, separate-hit overrides). */
-const FIXTURE_ONLY = ['Malphite', 'Galio', 'Veigar', 'Vi', 'Annie', 'Cassiopeia', 'Anivia', 'Ivern', 'Swain', 'Ambessa', 'Malzahar'];
+/** Extra champions used only by tests (stat code pins, GameCalculationModified, hits model, separate-hit overrides, formula parts). */
+const FIXTURE_ONLY = ['Malphite', 'Galio', 'Veigar', 'Vi', 'Annie', 'Cassiopeia', 'Anivia', 'Ivern', 'Swain', 'Ambessa', 'Malzahar', 'Fizz', 'JarvanIV', 'Riven', 'Aatrox'];
 const FIXTURE_ITEMS = ['1028', '1029', '1033', '1037', '1038', '1042', '1058', '3020', '3031', '3071', '3089', '3135', '3142', '6694'];
 
 const DDRAGON = 'https://ddragon.leagueoflegends.com';
@@ -39,8 +39,8 @@ function trimBin(bin: Record<string, unknown>) {
     const rec = v as { __type?: string; mSpell?: Record<string, unknown> };
     if (rec.__type === 'CharacterRecord') out[k] = v;
     else if (rec.mSpell) {
-      const { DataValues, mSpellCalculations, mSpellTags } = rec.mSpell;
-      out[k] = { mSpell: { DataValues, mSpellCalculations, mSpellTags } };
+      const { DataValues, mSpellCalculations, mSpellTags, mEffectAmount } = rec.mSpell;
+      out[k] = { mSpell: { DataValues, mSpellCalculations, mSpellTags, mEffectAmount } };
     }
   }
   return out;

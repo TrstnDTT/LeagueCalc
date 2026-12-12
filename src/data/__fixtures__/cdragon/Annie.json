@@ -2,7 +2,130 @@
  "id": "Annie",
  "bin": {
   "Characters/Annie/Spells/InfernalGuardianGuide": {
-   "mSpell": {}
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       25,
+       150,
+       275,
+       400,
+       0,
+       0,
+       125
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       5,
+       10,
+       15,
+       20,
+       0,
+       0,
+       5
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       25,
+       50,
+       75,
+       100,
+       0,
+       0,
+       25
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       10,
+       30,
+       50,
+       70,
+       0,
+       0,
+       20
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       -900,
+       0,
+       900,
+       1800,
+       0,
+       0,
+       900
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       300,
+       1200,
+       2100,
+       3000,
+       0,
+       0,
+       900
+      ],
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
   },
   "Characters/Annie/Spells/Incinerate": {
    "mSpell": {
@@ -19,6 +142,47 @@
        295
       ],
       "__type": "SpellDataValue"
+     }
+    ],
+    "mEffectAmount": [
+     {
+      "value": [
+       25,
+       70,
+       115,
+       160,
+       205,
+       250,
+       295
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
      }
     ]
    }
@@ -300,7 +464,49 @@
    }
   },
   "Characters/Annie/Spells/Disintegrate": {
-   "mSpell": {}
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       45,
+       80,
+       115,
+       150,
+       185,
+       220,
+       255
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
   },
   "Characters/Annie/Spells/AnniePassiveAbility/AnniePassive": {
    "mSpell": {
@@ -692,6 +898,128 @@
     ],
     "mSpellTags": [
      "Trait_Ultimate"
+    ],
+    "mEffectAmount": [
+     {
+      "value": [
+       0,
+       150,
+       275,
+       400,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       10,
+       15,
+       20,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       50,
+       75,
+       100,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612,
+       -0.10000000149011612
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       30,
+       50,
+       70,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       0,
+       900,
+       1800,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       1200,
+       2100,
+       3000,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     }
     ]
    }
   },

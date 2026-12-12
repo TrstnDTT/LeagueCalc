@@ -2,7 +2,112 @@
  "id": "Swain",
  "bin": {
   "Characters/Swain/Spells/SwainPassiveReturnBirdMissile": {
-   "mSpell": {}
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       0,
+       200,
+       325,
+       450,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       30,
+       40,
+       50,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       70,
+       85,
+       100,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       2.5,
+       2,
+       1.5,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       5,
+       5,
+       5,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       400,
+       400,
+       400,
+       400,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       34,
+       28,
+       22,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       300,
+       600,
+       900,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
   },
   "Characters/Swain/Spells/SwainRAbility/SwainR": {
    "mSpell": {
@@ -567,12 +672,257 @@
    }
   },
   "Characters/Swain/Spells/SwainPDummyCast": {
-   "mSpell": {}
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       70,
+       70,
+       90,
+       110,
+       130,
+       150,
+       150
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.15000000596046448,
+       0.15000000596046448,
+       0.20000000298023224,
+       0.25,
+       0.30000001192092896,
+       0.3499999940395355,
+       0.3499999940395355
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.029999999329447746,
+       0.029999999329447746,
+       0.029999999329447746,
+       0.029999999329447746,
+       0.029999999329447746,
+       0.029999999329447746,
+       0.029999999329447746
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       700,
+       700,
+       700,
+       700,
+       700,
+       700,
+       700
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       15,
+       15,
+       17.5,
+       20,
+       22.5,
+       25,
+       25
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       -0.4000000059604645,
+       -0.4000000059604645,
+       -0.4000000059604645,
+       -0.4000000059604645,
+       -0.4000000059604645,
+       -0.4000000059604645,
+       -0.4000000059604645
+      ],
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
   },
   "Characters/Swain/Spells/SwainRDamageCounter": {
    "mSpell": {
     "mSpellTags": [
      "Trait_Ultimate"
+    ],
+    "mEffectAmount": [
+     {
+      "value": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       75,
+       75,
+       125,
+       175,
+       225,
+       225,
+       225
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       -0.30000001192092896,
+       -0.30000001192092896,
+       -0.30000001192092896,
+       -0.30000001192092896,
+       -0.30000001192092896,
+       -0.30000001192092896,
+       -0.30000001192092896
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       1.25,
+       1.25,
+       1.25,
+       1.25,
+       1.25,
+       1.25,
+       1.25
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       100,
+       100,
+       150,
+       200,
+       250,
+       250,
+       250
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       20,
+       20,
+       20,
+       20,
+       20,
+       20,
+       20
+      ],
+      "__type": "SpellEffectAmount"
+     }
     ]
    }
   },
@@ -580,7 +930,112 @@
    "mSpell": {}
   },
   "Characters/Swain/Spells/SwainBirdMissileSelfOnly": {
-   "mSpell": {}
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       0,
+       200,
+       325,
+       450,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       30,
+       40,
+       50,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       70,
+       85,
+       100,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       2.5,
+       2,
+       1.5,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       5,
+       5,
+       5,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       400,
+       400,
+       400,
+       400,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       34,
+       28,
+       22,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       300,
+       600,
+       900,
+       0,
+       0,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
   },
   "Characters/Swain/Spells/SwainPassiveAbility/SwainPassive": {
    "mSpell": {
@@ -791,13 +1246,259 @@
    }
   },
   "Characters/Swain/Spells/SwainRMegaNovaMissile": {
-   "mSpell": {}
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       40,
+       40,
+       55,
+       70,
+       85,
+       100,
+       115
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       50,
+       50,
+       75,
+       100,
+       125,
+       150,
+       175
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       -0.5,
+       -0.5,
+       -0.5,
+       -0.5,
+       -0.5,
+       -0.5,
+       -0.5
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       60,
+       60,
+       85,
+       105,
+       125,
+       150,
+       175
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       60,
+       60,
+       85,
+       105,
+       125,
+       150,
+       175
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       400,
+       400,
+       400,
+       400,
+       400,
+       400,
+       400
+      ],
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
   },
   "Characters/Swain/Spells/SwainBasicAttack2": {
    "mSpell": {}
   },
   "Characters/Swain/Spells/SwainQDummyMissile": {
-   "mSpell": {}
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       35,
+       35,
+       45,
+       55,
+       65,
+       75,
+       85
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       35,
+       35,
+       70,
+       105,
+       140,
+       175,
+       175
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500,
+       1500
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       -0.5,
+       -0.5,
+       -0.5,
+       -0.5,
+       -0.5,
+       -0.5,
+       -0.5
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       60,
+       60,
+       85,
+       105,
+       125,
+       150,
+       175
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       60,
+       60,
+       85,
+       105,
+       125,
+       150,
+       175
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       400,
+       400,
+       400,
+       400,
+       400,
+       400,
+       400
+      ],
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
   },
   "Characters/Swain/Spells/SwainBasicAttack": {
    "mSpell": {}

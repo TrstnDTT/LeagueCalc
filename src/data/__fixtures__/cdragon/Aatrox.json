@@ -1,0 +1,1268 @@
+{
+ "id": "Aatrox",
+ "bin": {
+  "{0079971f}": {
+   "mSpell": {}
+  },
+  "{21e85e9c}": {
+   "mSpell": {}
+  },
+  "{28068c98}": {
+   "mSpell": {}
+  },
+  "{6515ad70}": {
+   "mSpell": {}
+  },
+  "{99c99ac9}": {
+   "mSpell": {}
+  },
+  "Characters/Aatrox/Spells/AatroxBasicAttack": {
+   "mSpell": {}
+  },
+  "Characters/Aatrox/Spells/AatroxRAbility/AatroxR": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "RDuration",
+      "values": [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RERechargeBonus",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RMovementSpeed",
+      "values": [
+       0.10000000149011612,
+       0.15000000596046448,
+       0.20000000298023224,
+       0.25,
+       0.30000001192092896,
+       0.3499999940395355,
+       0.4000000059604645
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RMovementSpeedBonus",
+      "values": [
+       0.4000000059604645,
+       0.6000000238418579,
+       0.800000011920929,
+       1,
+       1.2000000476837158,
+       1.399999976158142,
+       1.600000023841858
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RTotalADAmp",
+      "values": [
+       0.10000000149011612,
+       0.20000000298023224,
+       0.30000001192092896,
+       0.4000000059604645,
+       0.5,
+       0.6000000238418579,
+       0.699999988079071
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RBonusADRange",
+      "values": [
+       75,
+       75,
+       75,
+       75,
+       75,
+       75,
+       75
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RSpeedMinDuration",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RFXExtraDuration",
+      "values": [
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RPercentBloodWellToBoostToMax",
+      "values": [
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RHealingAmp",
+      "values": [
+       0.25,
+       0.5,
+       0.75,
+       1,
+       1.25,
+       1.5,
+       1.75
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RExtension",
+      "values": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RFearRadius",
+      "values": [
+       600,
+       600,
+       600,
+       600,
+       600,
+       600,
+       600
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RMinionFearDuration",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RChampionFearDuration",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellTags": [
+     "Trait_Ultimate",
+     "Trait_AttackBuff_Duration"
+    ]
+   }
+  },
+  "Characters/Aatrox/Spells/AatroxRAbility/AatroxRAttack1": {
+   "mSpell": {}
+  },
+  "Characters/Aatrox/Spells/AatroxRAbility/AatroxRAttack2": {
+   "mSpell": {}
+  },
+  "Characters/Aatrox/Spells/AatroxQAbility/AatroxQ": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "QBaseDamage",
+      "values": [
+       -5,
+       10,
+       25,
+       40,
+       55,
+       70,
+       85
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "QTotalADRatio",
+      "values": [
+       0.5249999761581421,
+       0.6000000238418579,
+       0.675000011920929,
+       0.75,
+       0.824999988079071,
+       0.8999999761581421,
+       0.9750000238418579
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "QSweetSpotBonus",
+      "values": [
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "QKnockupDuration",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "QRampBonus",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "QMonsterBonus",
+      "values": [
+       25,
+       25,
+       25,
+       25,
+       25,
+       25,
+       25
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "QExtensionTime",
+      "values": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "QDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "QBaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mDataValue": "QTotalADRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "QMinionDamage": {
+      "mExpandedTooltipCalculationDisplay": 5,
+      "mFormulaParts": [
+       {
+        "mLevel1Value": 0.550000011920929,
+        "mBreakpoints": [
+         {
+          "mLevel": 6,
+          "mAdditionalBonusAtThisLevel": 0.05000000074505806,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 11,
+          "mAdditionalBonusAtThisLevel": 0.05000000074505806,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 16,
+          "mAdditionalBonusAtThisLevel": 0.05000000074505806,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 21,
+          "mAdditionalBonusAtThisLevel": 0.05000000074505806,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 26,
+          "mAdditionalBonusAtThisLevel": 0.05000000074505806,
+          "__type": "Breakpoint"
+         }
+        ],
+        "__type": "ByCharLevelBreakpointsCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "__type": "GameCalculation"
+     },
+     "QEdgeDamage": {
+      "mMultiplier": {
+       "mSubparts": [
+        {
+         "mNumber": 1,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mDataValue": "QSweetSpotBonus",
+         "__type": "NamedDataValueCalculationPart"
+        }
+       ],
+       "__type": "SumOfSubPartsCalculationPart"
+      },
+      "mSimpleTooltipCalculationDisplay": 6,
+      "tooltipOnly": true,
+      "mModifiedGameCalculation": "QDamage",
+      "__type": "GameCalculationModified"
+     }
+    },
+    "mSpellTags": [
+     "Trait_ImmobilizingCCSpell",
+     "Trait_DamageAbility",
+     "Trait_RecastOrReplaceSpell",
+     "Trait_SignatureSpell",
+     "Trait_Target_Directional",
+     "Trait_Melee_BigWindup",
+     "Trait_AoE"
+    ]
+   }
+  },
+  "Characters/Aatrox/Spells/AatroxQAbility/AatroxQ3": {
+   "mSpell": {
+    "mSpellTags": [
+     "Trait_ImmobilizingCCSpell"
+    ],
+    "mEffectAmount": [
+     {
+      "value": [
+       5,
+       5,
+       10,
+       15,
+       20,
+       25,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.8500000238418579,
+       0.8500000238418579,
+       0.9750000238418579,
+       1.100000023841858,
+       1.125,
+       1.350000023841858,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
+  },
+  "Characters/Aatrox/Spells/AatroxQAbility/AatroxQ2": {
+   "mSpell": {
+    "mSpellTags": [
+     "Trait_ImmobilizingCCSpell"
+    ],
+    "mEffectAmount": [
+     {
+      "value": [
+       5,
+       5,
+       10,
+       15,
+       20,
+       25,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.8500000238418579,
+       0.8500000238418579,
+       0.9750000238418579,
+       1.100000023841858,
+       1.125,
+       1.350000023841858,
+       0
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
+  },
+  "Characters/Aatrox/Spells/AatroxQAbility/AatroxQWrapperCast": {
+   "mSpell": {}
+  },
+  "Characters/Aatrox/Spells/AatroxPassiveAbility/AatroxPassive": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "PBonusAARange",
+      "values": [
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PChargeRate",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PDamageTADBonusLevel1",
+      "values": [
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PDamageTADBonusLevel18",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PStructureCap",
+      "values": [
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PHealShieldReduction",
+      "values": [
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PDebuffDuration",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PHealingMinionMod",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PHealingRatio",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "PDamage": {
+      "mFormulaParts": [
+       {
+        "mStartValue": 0.03999999910593033,
+        "mEndValue": 0.10000000149011612,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "__type": "GameCalculation"
+     },
+     "PCooldown": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mStartValue": 22,
+        "mEndValue": 10,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MonsterDamageCap": {
+      "mFormulaParts": [
+       {
+        "mStartValue": 100,
+        "mEndValue": 320,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    }
+   }
+  },
+  "Characters/Aatrox/Spells/AatroxPassiveAbility/AatroxPassiveAttack": {
+   "mSpell": {}
+  },
+  "Characters/Aatrox/Spells/AatroxWAbility/AatroxW": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "WBaseDamage",
+      "values": [
+       20,
+       30,
+       40,
+       50,
+       60,
+       70,
+       80
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "WBonusADRatio",
+      "values": [
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "WSlowPercentage",
+      "values": [
+       -0.25,
+       -0.25,
+       -0.2750000059604645,
+       -0.30000001192092896,
+       -0.32499998807907104,
+       -0.3499999940395355,
+       -0.3499999940395355
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "WSlowDuration",
+      "values": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "WTotalADRatio",
+      "values": [
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "WDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "WBaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mDataValue": "WTotalADRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_ImmobilizingCCSpell",
+     "Trait_DamageAbility",
+     "Trait_Ranged_StopsFirstHit",
+     "Trait_Low_Damage"
+    ]
+   }
+  },
+  "Characters/Aatrox/Spells/AatroxBasicAttack3": {
+   "mSpell": {}
+  },
+  "Characters/Aatrox/Spells/AatroxBasicAttack2": {
+   "mSpell": {}
+  },
+  "Characters/Aatrox/Spells/AatroxCritAttack": {
+   "mSpell": {}
+  },
+  "Characters/Aatrox/Spells/AatroxEAbility/AatroxE": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "ESpellVamp",
+      "values": [
+       16,
+       16,
+       16,
+       16,
+       16,
+       16,
+       16
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "EBonusAD",
+      "values": [
+       5,
+       15,
+       25,
+       35,
+       45,
+       55,
+       65
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "EResistancePerAD",
+      "values": [
+       5,
+       10,
+       15,
+       20,
+       25,
+       30,
+       35
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "EDashSpeed",
+      "values": [
+       800,
+       800,
+       800,
+       800,
+       800,
+       800,
+       800
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "EMaxRange",
+      "values": [
+       300,
+       300,
+       300,
+       300,
+       300,
+       300,
+       300
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "EDuration",
+      "values": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "EBaseRechargeTime",
+      "values": [
+       30,
+       26,
+       22,
+       18,
+       14,
+       10,
+       6
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "EMinRange",
+      "values": [
+       75,
+       75,
+       75,
+       75,
+       75,
+       75,
+       75
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ESpellVampEmpowered",
+      "values": [
+       16,
+       16,
+       16,
+       16,
+       16,
+       16,
+       16
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "EVampHPRatio",
+      "values": [
+       0.013000000268220901,
+       0.013000000268220901,
+       0.013000000268220901,
+       0.013000000268220901,
+       0.013000000268220901,
+       0.013000000268220901,
+       0.013000000268220901
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalEVamp": {
+      "mMultiplier": {
+       "mNumber": 0.009999999776482582,
+       "__type": "NumberCalculationPart"
+      },
+      "mFormulaParts": [
+       {
+        "mDataValue": "ESpellVamp",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 12,
+        "mStatFormula": 2,
+        "mDataValue": "EVampHPRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "mPrecision": 1,
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "PositiveEffect_MoveBlock",
+     "Trait_AttackReset",
+     "Trait_PlayerSelectedDashDirection"
+    ]
+   }
+  },
+  "Characters/Aatrox/CharacterRecords/Root": {
+   "mCharacterName": "Aatrox",
+   "baseHPModifiable": {
+    "baseValue": 650,
+    "__type": "ModifiableFloat"
+   },
+   "hpPerLevelModifiable": {
+    "baseValue": 114,
+    "__type": "ModifiableFloat"
+   },
+   "baseStaticHPRegenModifiable": {
+    "baseValue": 0.6000000238418579,
+    "__type": "ModifiableFloat"
+   },
+   "hpRegenPerLevelModifiable": {
+    "baseValue": 0.10000000149011612,
+    "__type": "ModifiableFloat"
+   },
+   "healthBarHeight": 140,
+   "primaryAbilityResource": {
+    "arType": 10,
+    "{726ee5cd}": {
+     "baseValue": 0,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 0,
+     "__type": "ModifiableFloat"
+    },
+    "arIncrements": 100,
+    "arHasRegenText": false,
+    "arAllowMaxValueToBeOverridden": true,
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "secondaryAbilityResource": {
+    "{726ee5cd}": {
+     "baseValue": 0,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 0,
+     "__type": "ModifiableFloat"
+    },
+    "arIncrements": 1,
+    "arHasRegenText": false,
+    "arAllowMaxValueToBeOverridden": true,
+    "arIsShown": false,
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "baseDamageModifiable": {
+    "baseValue": 60,
+    "__type": "ModifiableFloat"
+   },
+   "damagePerLevelModifiable": {
+    "baseValue": 5,
+    "__type": "ModifiableFloat"
+   },
+   "baseArmorModifiable": {
+    "baseValue": 38,
+    "__type": "ModifiableFloat"
+   },
+   "armorPerLevelModifiable": {
+    "baseValue": 4.800000190734863,
+    "__type": "ModifiableFloat"
+   },
+   "baseMR": {
+    "baseValue": 32,
+    "__type": "ModifiableFloat"
+   },
+   "mrPerLevel": {
+    "baseValue": 2.049999952316284,
+    "__type": "ModifiableFloat"
+   },
+   "critDamageMultiplier": 2,
+   "baseMoveSpeedModifiable": {
+    "baseValue": 345,
+    "__type": "ModifiableFloat"
+   },
+   "attackRangeModifiable": {
+    "baseValue": 175,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedModifiable": {
+    "baseValue": 0.6510000228881836,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedRatioModifiable": {
+    "baseValue": 0.6510000228881836,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedPerLevelModifiable": {
+    "baseValue": 2.5,
+    "__type": "ModifiableFloat"
+   },
+   "acquisitionRange": 475,
+   "basicAttack": {
+    "mAttackTotalTime": 1.5199999809265137,
+    "mAttackCastTime": 0.30000001192092896,
+    "__type": "AttackSlotData"
+   },
+   "extraAttacks": [
+    {
+     "mAttackName": "AatroxBasicAttack2",
+     "__type": "AttackSlotData"
+    },
+    {
+     "mAttackName": "AatroxBasicAttack3",
+     "__type": "AttackSlotData"
+    },
+    {
+     "mAttackName": "AatroxRAttack1",
+     "__type": "AttackSlotData"
+    },
+    {
+     "mAttackName": "AatroxRAttack2",
+     "__type": "AttackSlotData"
+    },
+    {
+     "mAttackCastTime": 0,
+     "mAttackName": "AatroxPassiveAttack",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "critAttacks": [
+    {
+     "mAttackName": "AatroxCritAttack",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "spellNames": [
+    "AatroxQAbility/AatroxQ",
+    "AatroxWAbility/AatroxW",
+    "AatroxEAbility/AatroxE",
+    "AatroxRAbility/AatroxR"
+   ],
+   "spells": [
+    "Characters/Aatrox/Spells/AatroxQAbility/AatroxQ",
+    "Characters/Aatrox/Spells/AatroxWAbility/AatroxW",
+    "Characters/Aatrox/Spells/AatroxEAbility/AatroxE",
+    "Characters/Aatrox/Spells/AatroxRAbility/AatroxR"
+   ],
+   "extraSpells": [
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell"
+   ],
+   "extraSpellsList": [
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell"
+   ],
+   "mAbilities": [
+    "Characters/Aatrox/Spells/AatroxRAbility",
+    "Characters/Aatrox/Spells/AatroxQAbility",
+    "Characters/Aatrox/Spells/AatroxWAbility",
+    "Characters/Aatrox/Spells/AatroxEAbility",
+    "Characters/Aatrox/Spells/AatroxPassiveAbility"
+   ],
+   "passiveName": "",
+   "passiveToolTip": "",
+   "passiveSpell": "AatroxPassive",
+   "passive1IconName": "assets/characters/aatrox/hud/icons2d/aatrox_passive.dds",
+   "name": "Character_Aatrox_Name",
+   "selectionHeight": 180,
+   "selectionRadius": 135,
+   "pathfindingCollisionRadius": 35,
+   "{eb74898c}": 0,
+   "unitTagsString": "Champion",
+   "mEducationToolData": {
+    "firstItem": 1055,
+    "skillOrder": 1,
+    "__type": "ToolEducationData"
+   },
+   "mAbilitySlotCC": [
+    8,
+    0,
+    14,
+    0
+   ],
+   "characterToolData": {
+    "mapAIPresence": {
+     "0": {
+      "__type": "ToolAiPresence"
+     },
+     "3": {
+      "__type": "ToolAiPresence"
+     }
+    },
+    "passiveData": [
+     {
+      "name": "Passive_AatroxPassive_Name",
+      "level": [
+       1,
+       4,
+       7
+      ],
+      "__type": "ToolPassiveData"
+     }
+    ],
+    "searchTags": "fighter",
+    "{d1df3c3f}": "fighter",
+    "championId": 266,
+    "roles": "BRAWLER",
+    "PARFadeColor": "55 55 55",
+    "magicRank": 3,
+    "LevelSpellEffectiveness": 2,
+    "difficultyRank": 4,
+    "description": "Character_Aatrox_Description",
+    "defenseRank": 4,
+    "classification": "Strong",
+    "ChasingAttackRangePercent": 0.5,
+    "{aa75da9d}": false,
+    "attackRank": 8,
+    "__type": "CharacterToolData"
+   },
+   "platformEnabled": true,
+   "flags": 8398092,
+   "purchaseIdentities": [
+    "Melee"
+   ],
+   "mPreferredPerkStyle": "Perks/Styles/Precision",
+   "mPerkReplacements": {
+    "mReplacements": [
+     {
+      "mReplaceTarget": "Perks/Styles/Sorcery/ManaflowBand",
+      "mReplaceWith": "Perks/Styles/Sorcery/NullifyingOrb",
+      "__type": "PerkReplacement"
+     },
+     {
+      "mReplaceTarget": "Perks/Styles/Precision/PresenceOfMind",
+      "mReplaceWith": "Perks/Styles/Precision/Triumph",
+      "__type": "PerkReplacement"
+     }
+    ],
+    "__type": "PerkReplacementList"
+   },
+   "mCharacterPassiveSpell": "Characters/Aatrox/Spells/AatroxPassiveAbility/AatroxPassive",
+   "mCharacterPassiveBuffs": [
+    {
+     "mParentPassiveBuff": "Characters/Aatrox/Spells/AatroxPassiveAbility/AatroxPassive",
+     "mComponentBuffs": [
+      "Characters/Aatrox/Spells/AatroxPassiveAbility/AatroxPassiveReady",
+      "Characters/Aatrox/Spells/AatroxPassiveAbility/AatroxPassiveCooldown"
+     ],
+     "__type": "CharacterPassiveData"
+    },
+    {
+     "mParentPassiveBuff": "Characters/Aatrox/Spells/AatroxAttackAnimationCycle",
+     "__type": "CharacterPassiveData"
+    },
+    {
+     "mParentPassiveBuff": "Characters/Aatrox/Spells/AatroxSkin33_Manager",
+     "SkinFilter": {
+      "skinIds": [
+       33
+      ],
+      "__type": "SkinFilterData"
+     },
+     "__type": "CharacterPassiveData"
+    }
+   ],
+   "{c5c48b41}": 1,
+   "__type": "CharacterRecord"
+  }
+ },
+ "rcp": {
+  "id": 266,
+  "name": "Aatrox",
+  "alias": "Aatrox",
+  "passive": {
+   "name": "Deathbringer Stance",
+   "description": "Periodically, Aatrox's next basic attack deals bonus <magicDamage>magic damage</magicDamage> and heals him, based on the target's max health. "
+  },
+  "spells": [
+   {
+    "spellKey": "q",
+    "name": "The Darkin Blade",
+    "dynamicDescription": "Aatrox slams his greatsword, dealing <physicalDamage>@QDamage@ physical damage</physicalDamage>. If they are hit on the edge, they are briefly <status>Knocked Up</status> and they take <physicalDamage>@QEdgeDamage@</physicalDamage> instead. This Ability can be <recast>Recast</recast> twice, each one changing shape and dealing 25% more damage than the previous one.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "w",
+    "name": "Infernal Chains",
+    "dynamicDescription": "Aatrox fires a chain, <status>Slowing</status> the first enemy hit by @WSlowPercentage*-100@% for @WSlowDuration@ seconds and dealing <physicalDamage>@WDamage@ physical damage</physicalDamage>. Champions and large jungle monsters have @WSlowDuration@ seconds to leave the impact area or be <status>Pulled</status> back to the center and damaged again for the same amount.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "e",
+    "name": "Umbral Dash",
+    "dynamicDescription": "<spellPassive>Passive:</spellPassive> Aatrox heals for <lifeSteal>@TotalEVamp@</lifeSteal> of the damage he deals to Champions.<br><br><spellActive>Active:</spellActive> Aatrox dashes. He can use this Ability while winding up his other Abilities.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "r",
+    "name": "World Ender",
+    "dynamicDescription": "Aatrox reveals his true demonic form, <status>Fearing</status> nearby minions for @RMinionFearDuration@ seconds and gaining <speed>@RMovementSpeedBonus*100@% Move Speed</speed> decaying over @RDuration@ seconds. He also gains <scaleAD>@RTotalADAmp*100@% Attack Damage</scaleAD> and increases <healing>self-healing by @RHealingAmp*100@%</healing> for the duration.<br><br>Champion takedowns extend the duration of this effect by @RExtension@ seconds and refresh the <speed>Move Speed</speed> effect.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   }
+  ]
+ }
+}

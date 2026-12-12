@@ -11,6 +11,11 @@ export interface EvalContext {
 }
 
 export function partValue(p: Part, ctx: EvalContext): number {
+  if (p.kind !== 'level' && p.byLevel) return byRank(p, ctx) * p.byLevel[ctx.level - 1];
+  return byRank(p, ctx);
+}
+
+function byRank(p: Part, ctx: EvalContext): number {
   switch (p.kind) {
     case 'rank': return p.values[ctx.rank - 1];
     case 'level': return p.values[ctx.level - 1];

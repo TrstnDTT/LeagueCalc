@@ -33,6 +33,7 @@ const SpellRecord = z.looseObject({
     DataValues: z.array(z.looseObject({ name: z.string(), values: z.array(z.number()).optional() })).default([]),
     mSpellCalculations: z.record(z.string(), z.unknown()).default({}),
     mSpellTags: z.array(z.string()).default([]),
+    mEffectAmount: z.array(z.looseObject({ value: z.array(z.number()).optional() })).default([]),
   }),
 });
 
@@ -71,6 +72,8 @@ export interface SpellContext {
   values: Record<string, number[]>;
   calcs: Record<string, unknown>;
   tags: string[];
+  /** Legacy per-rank effect amounts (mEffectAmount), sliced like values; EffectValueCalculationPart's mEffectIndex counts from 1. */
+  effectAmounts?: (number[] | undefined)[];
 }
 
 // shortcut: rcp maxLevel is always 0, so assume the standard 5/5/5/3; champions with other rank counts (Udyr, Jayce...) need an override.
@@ -116,10 +119,57 @@ function breakpoints(raw: Record<string, unknown>, where: string): number[] {
 export const SUPPORTED_PART_TYPES = [
   'NamedDataValueCalculationPart', 'NumberCalculationPart', 'StatByNamedDataValueCalculationPart', 'StatByCoefficientCalculationPart',
   'ByCharLevelFormulaCalculationPart', 'ByCharLevelBreakpointsCalculationPart', 'ByCharLevelInterpolationCalculationPart',
+  'SumOfSubPartsCalculationPart', 'ProductOfSubPartsCalculationPart', 'StatBySubPartCalculationPart', 'EffectValueCalculationPart',
   'GameCalculationModified', // a whole formula, handled in resolveCalc
 ];
 
-function resolvePart(raw: unknown, ctx: SpellContext, where: string): Part {
+/** One part times another: per-rank values and per-level factors multiply; at most one side may be a stat or target health. */
+function times(x: Part, y: Part, where: string): Part {
+  const mul = (u?: number[], v?: number[]) => (u && v ? u.map((n, i) => n * v[i]) : u ?? v);
+  const factors = [x, y].filter((p) => p.kind === 'stat' || p.kind === 'targetHealth');
+  if (factors.length > 1) throw new AdapterError(`${where}: product of two stat or health values is not supported. Add an override.`);
+  const values = mul(x.kind === 'level' ? undefined : x.values, y.kind === 'level' ? undefined : y.values);
+  const byLevel = mul(x.kind === 'level' ? x.values : x.byLevel, y.kind === 'level' ? y.values : y.byLevel);
+  if (!values) return { kind: 'level', values: byLevel! };
+  const f = factors[0];
+  if (!f && byLevel && values.every((v) => v === values[0])) return { kind: 'level', values: byLevel.map((v) => v * values[0]) };
+  const base: Part = f ? { ...f, values } : { kind: 'rank', values };
+  return byLevel ? { ...base, byLevel } : base;
+}
+
+/** (a1 + a2 + …) x (b1 + b2 + …), multiplied out. */
+const product = (a: Part[], b: Part[], where: string) => a.flatMap((x) => b.map((y) => times(x, y, where)));
+
+function resolvePart(raw: unknown, ctx: SpellContext, where: string): Part[] {
+  const part = z.looseObject({ __type: z.string() }).parse(raw);
+  const r = part as Record<string, unknown>;
+  const w = `${where} (${part.__type})`;
+  const sub = (key: string) => {
+    if (r[key] === undefined) throw new AdapterError(`${w}: ${key} missing`);
+    return resolvePart(r[key], ctx, w);
+  };
+  switch (part.__type) {
+    case 'SumOfSubPartsCalculationPart': {
+      const subs = z.array(z.unknown()).min(1).safeParse(r.mSubparts);
+      if (!subs.success) throw new AdapterError(`${w}: mSubparts missing or empty`);
+      return subs.data.flatMap((p) => resolvePart(p, ctx, w));
+    }
+    case 'ProductOfSubPartsCalculationPart':
+      return product(sub('mPart1'), sub('mPart2'), w);
+    case 'StatBySubPartCalculationPart':
+      return product(sub('mSubpart'), [{ kind: 'stat', ...statRef(raw, w), values: fill(ctx.maxRank, 1) }], w);
+    case 'EffectValueCalculationPart': {
+      const i = num.parse(r.mEffectIndex);
+      const values = ctx.effectAmounts?.[i - 1];
+      if (!values) throw new AdapterError(`${w}: effect amount ${i} not found`);
+      return [{ kind: 'rank', values }];
+    }
+    default:
+      return [resolveSimplePart(raw, ctx, where)];
+  }
+}
+
+function resolveSimplePart(raw: unknown, ctx: SpellContext, where: string): Part {
   const part = z.looseObject({ __type: z.string() }).parse(raw);
   const r = part as Record<string, unknown>;
   const w = `${where} (${part.__type})`;
@@ -156,19 +206,13 @@ export function resolveCalc(ctx: SpellContext, name: string, seen: string[] = []
     __type: z.string(), mFormulaParts: z.array(z.unknown()).default([]), mMultiplier: z.unknown().optional(), mModifiedGameCalculation: z.string().optional(),
   }).parse(ctx.calcs[name]);
   let parts: Part[];
-  if (calc.__type === 'GameCalculation') parts = calc.mFormulaParts.map((p) => resolvePart(p, ctx, where));
+  if (calc.__type === 'GameCalculation') parts = calc.mFormulaParts.flatMap((p) => resolvePart(p, ctx, where));
   // Another formula of the same spell times mMultiplier, e.g. Veigar R MaxDamage = 2 x MinDamage.
   else if (calc.__type === 'GameCalculationModified' && calc.mModifiedGameCalculation && calc.mMultiplier !== undefined)
     parts = resolveCalc(ctx, calc.mModifiedGameCalculation, [...seen, name]);
   else throw new AdapterError(`${where}: ${calc.__type} is not supported. Add an override.`);
   if (calc.mMultiplier === undefined) return parts;
-  const m = resolvePart(calc.mMultiplier, ctx, `${where} multiplier`);
-  if (m.kind !== 'rank') throw new AdapterError(`${where}: multiplier must be a number or per-rank value`);
-  return parts.map((p) => {
-    if (p.kind !== 'level') return { ...p, values: p.values.map((v, i) => v * m.values[i]) };
-    if (new Set(m.values).size === 1) return { ...p, values: p.values.map((v) => v * m.values[0]) };
-    throw new AdapterError(`${where}: per-rank multiplier on a level-based part`);
-  });
+  return product(parts, resolvePart(calc.mMultiplier, ctx, `${where} multiplier`), `${where} multiplier`);
 }
 
 // ---------- tooltip damage tags ----------
@@ -240,7 +284,8 @@ export function spellContext(bin: Record<string, unknown>, path: string, maxRank
   const s = rec.data.mSpell;
   // DataValues: index 0 is rank 0, then ranks 1..maxRank.
   const values = Object.fromEntries(s.DataValues.filter((d) => d.values).map((d) => [d.name, d.values!.slice(1, maxRank + 1)]));
-  return { where, maxRank, values, calcs: s.mSpellCalculations, tags: s.mSpellTags };
+  const effectAmounts = s.mEffectAmount.map((e) => e.value?.slice(1, maxRank + 1));
+  return { where, maxRank, values, calcs: s.mSpellCalculations, tags: s.mSpellTags, effectAmounts };
 }
 
 export function adaptChampion(raw: RawChampion): AdaptedChampion {

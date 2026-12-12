@@ -4,13 +4,14 @@ import { STAT_KEYS, type Champion, type Item, type Manifest } from '../engine/ty
 
 const finite = z.number().finite();
 const arr = z.array(finite).min(1);
+const levels = z.array(finite).length(18);
 const stat = z.enum(STAT_KEYS);
 
 const Part = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('rank'), values: arr }),
-  z.strictObject({ kind: z.literal('stat'), stat, scope: z.enum(['total', 'base', 'bonus']), values: arr }),
-  z.strictObject({ kind: z.literal('level'), values: z.array(finite).length(18) }),
-  z.strictObject({ kind: z.literal('targetHealth'), of: z.enum(['max', 'missing', 'current']), values: arr }),
+  z.strictObject({ kind: z.literal('rank'), values: arr, byLevel: levels.optional() }),
+  z.strictObject({ kind: z.literal('stat'), stat, scope: z.enum(['total', 'base', 'bonus']), values: arr, byLevel: levels.optional() }),
+  z.strictObject({ kind: z.literal('level'), values: levels }),
+  z.strictObject({ kind: z.literal('targetHealth'), of: z.enum(['max', 'missing', 'current']), values: arr, byLevel: levels.optional() }),
 ]);
 
 const DamageEffect = z.strictObject({

@@ -14,6 +14,7 @@ h1, h2 { margin: 0; font-weight: 700; }
 h2 { font-size: var(--size-m); }
 p { margin: 0; }
 .muted { color: var(--muted); }
+.loading { margin: 0; font-size: var(--size-s); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* Controls */

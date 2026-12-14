@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { loadChampion, loadItems, loadManifest } from './data/load.ts';
-import { runCombo, type ComboResult } from './engine/combo.ts';
+import { runCombo, validateRanks, type ComboResult } from './engine/combo.ts';
 import type { Champion, Item, Manifest } from './engine/types.ts';
 import { AttackerPanel } from './ui/AttackerPanel.tsx';
 import { ComboStrip } from './ui/ComboStrip.tsx';
@@ -50,14 +50,19 @@ export default function App() {
 
   const currentHp = form.target.currentHp ?? form.target.maxHp;
   let result: ComboResult | undefined;
-  let error: string | undefined;
+  let formError: string | undefined;
   try {
     const input = toComboInput(form, champion, items);
-    if (input.steps.length) result = runCombo(input); // empty combo: the strip says to add a step
+    // Empty combo: no result (the strip says to add a step), but impossible ranks still get their message.
+    if (input.steps.length) result = runCombo(input);
+    else validateRanks(input.champion, input.level, input.ranks);
   } catch (e) {
-    error = e instanceof Error ? e.message : String(e);
+    formError = e instanceof Error ? e.message : String(e);
   }
-  error = [loadError, error].filter(Boolean).join(' ') || undefined;
+  const error = [loadError, formError].filter(Boolean).join(' ');
+  const totalText = result && `${fmt(result.total)} damage, ${killStatus(result.total, currentHp).status}`;
+  // Shown next to the dropdown, which keeps the loaded champion until the picked one arrives.
+  const loading = pick && pick.id !== champion.id && !loadError ? manifest.champions.find((c) => c.id === pick.id)?.name : undefined;
 
   return (
     <main className="page">
@@ -69,7 +74,7 @@ export default function App() {
 
       <div className="layout">
         <section className="inputs" aria-label="Inputs">
-          <AttackerPanel manifest={manifest} championId={champion.id} onChampion={(id) => setPick({ id })} champion={champion} form={form} set={set} />
+          <AttackerPanel manifest={manifest} championId={champion.id} onChampion={(id) => { setLoadError(undefined); setPick({ id }); }} loading={loading} champion={champion} form={form} set={set} />
           <ItemsPanel items={items} itemIds={form.itemIds} set={set} />
           <TargetPanel target={form.target} setTarget={setTarget} />
         </section>
@@ -77,7 +82,7 @@ export default function App() {
         <section className="output" aria-label="Result">
           <ComboStrip champion={champion} steps={form.steps} onChange={(steps) => set({ steps })} />
           {/* The page's only live region, always mounted so screen readers announce the total again after an error clears. */}
-          <p className="sr-only" aria-live="polite">{error ?? (result && `${fmt(result.total)} damage, ${killStatus(result.total, currentHp).status}`)}</p>
+          <p className="sr-only" aria-live="polite">{[loadError, formError ?? totalText].filter(Boolean).join(' ')}</p>
           {error && <p className="error">{error}</p>}
           {result && (
             <Result result={result} champion={champion} items={items} steps={form.steps}

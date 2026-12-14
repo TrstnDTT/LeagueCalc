@@ -18,6 +18,10 @@ describe('toComboInput', () => {
     expect(input.steps).toEqual(['Q', 'E', 'R']);
   });
 
+  it('keeps each rank on its own ability', () => {
+    expect(toComboInput(form({ ranks: { Q: 1, W: 2, E: 3, R: 1 } }), champion, items).ranks).toEqual({ Q: 1, W: 2, E: 3, R: 1 });
+  });
+
   it('passes a set current HP through', () => {
     expect(toComboInput(form({}, { currentHp: 500 }), champion, items).target.currentHp).toBe(500);
   });

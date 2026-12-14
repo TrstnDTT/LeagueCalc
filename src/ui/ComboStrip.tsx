@@ -73,7 +73,7 @@ export function ComboStrip({ champion, steps, onChange }: { champion: Champion; 
           })}
         </ol>
       ) : <p className="empty">Add a step to see the damage.</p>}
-      <p className="hint">On a step: Alt + ← → moves it, Delete removes it.</p>
+      <p className="hint">On a step: Alt + ← → moves it, Delete or Backspace removes it.</p>
     </section>
   );
 }

@@ -55,4 +55,6 @@ The user oversees this project from another conversation and does not want to re
 
 3. End your final reply with a 3-line summary: what changed, what is verified, what needs the user's decision.
 
+4. End every reply, including short answers and questions, with one line: `**Your move:** <the single best thing for the user to do next>`, in plain words (e.g. "test the page with `npm run dev`", "nothing, I'm continuing", "pick option A or B"). It comes after the 3-line summary when there is one.
+
 Create `PROGRESS.md` if it does not exist. Keep entries short and factual; do not claim something is verified unless you ran the check.

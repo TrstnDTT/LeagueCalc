@@ -522,7 +522,71 @@ describe('passives from the string table, health shares', () => {
   it('a health share that is not a percent formula stays unresolved', () => {
     const ctx: SpellContext = { where: 'Test X', maxRank: 1, values: {}, tags: [], calcs: { Flat: { __type: 'GameCalculation', mFormulaParts: [{ __type: 'NumberCalculationPart', mNumber: 5 }] } } };
     const [e] = effectsFromTooltip('<magicDamage>@Flat@ of the target\'s missing Health</magicDamage>', ctx);
-    expect(e.unresolved).toBe('health share @Flat@ missing Health');
+    expect(e.unresolved).toBe('health share @Flat@ missing Health: no % sign and not a percent formula');
+  });
+
+  const share = (tooltip: string, calcs: SpellContext['calcs'], values: Record<string, number[]> = {}) =>
+    effectsFromTooltip(tooltip, { where: 'Test X', maxRank: 2, values, tags: [], calcs })[0];
+  const flat = (n: number) => ({ __type: 'GameCalculation', mFormulaParts: [{ __type: 'NumberCalculationPart', mNumber: n }] });
+
+  it('"@X*k@%" is X x k / 100 of the health; a data value works too (Ornn W "*50": 0.1 x 50 / 100 = 5%)', () => {
+    expect(share('<magicDamage>@X*50@% max Health</magicDamage>', {}, { X: [0.1, 0.2] }).parts).toEqual([{ kind: 'targetHealth', of: 'max', values: [0.05, 0.1] }]);
+  });
+
+  it('"@X@%" is in percent: 7 = 7% (Gragas W), and 35 stays exactly 0.35', () => {
+    expect(share('<magicDamage>@X@% current Health</magicDamage>', { X: flat(7) }).parts).toEqual([{ kind: 'targetHealth', of: 'current', values: [0.07, 0.07] }]);
+    expect(share('<magicDamage>@X@% missing Health</magicDamage>', {}, { X: [35, 35] }).parts[0]).toMatchObject({ values: [0.35, 0.35] });
+    expect(share('<trueDamage>@X*100@% missing-Health true damage</trueDamage>', {}, { X: [0.25, 0.3] }).parts[0]).toEqual({ kind: 'targetHealth', of: 'missing', values: [0.25, 0.3] }); // Bel'Veth R wording
+  });
+
+  it('a formula x multiplier takes the percent display from its formula (Fiddlesticks Q feared: 4% x 2 = 8%)', () => {
+    const calcs = { Base: { ...flat(0.04), mDisplayAsPercent: true }, Feared: { __type: 'GameCalculationModified', mModifiedGameCalculation: 'Base', mMultiplier: { __type: 'NumberCalculationPart', mNumber: 2 } } };
+    expect(share('<magicDamage>@Feared@ current Health</magicDamage>', calcs).parts).toEqual([{ kind: 'targetHealth', of: 'current', values: [0.08, 0.08] }]);
+  });
+
+  it('Garen R and Jinx R missing-health shares come from the tooltip alone (25/30/35% and 25/30/35%, no override)', () => {
+    const share = (id: string, eff: string) => champs[id].abilities.R.hits.flatMap((h) => h.variants.flatMap((v) => v.effects)).find((e) => e.id === eff)!.parts;
+    for (const [id, eff] of [['Garen', 'ExecuteDamage'], ['Jinx', 'PercentDamage']]) {
+      const [p, ...rest] = share(id, eff);
+      expect(rest).toEqual([]);
+      expect(p).toMatchObject({ kind: 'targetHealth', of: 'missing' });
+      [0.25, 0.3, 0.35].forEach((v, i) => expect((p as { values: number[] }).values[i]).toBeCloseTo(v, 6));
+    }
+  });
+
+  it('"%" scaling reaches level, per-level and stat parts: 4% at level 1 to 10% at 18, plus 2% per 100 AP', () => {
+    const calcs = { X: { __type: 'GameCalculation', mFormulaParts: [
+      { __type: 'ByCharLevelInterpolationCalculationPart', mStartValue: 4, mEndValue: 10 },
+      { __type: 'StatByCoefficientCalculationPart', mStat: 0, mCoefficient: 0.02 },
+    ] } };
+    const e = share('<magicDamage>@X@% max Health</magicDamage>', calcs);
+    const at = (level: number, ap: number) => effectValue({ id: 'x', damageType: 'magic', parts: e.parts }, { rank: 1, level, stats: { base: {}, bonus: {}, total: { ap } } as unknown as ChampionStats, target: { maxHp: 1000, currentHp: 1000 } });
+    expect(at(1, 0)).toBeCloseTo(40, 3); // 4% of 1000
+    expect(at(18, 100)).toBeCloseTo(120, 3); // (10% + 2%) of 1000
+  });
+
+  it('a x100 multiplier is a display conversion, not a percent formula (Galio-style), and a chain of formulas is followed', () => {
+    const pctBase = { ...flat(0.04), mDisplayAsPercent: true };
+    const mod = (of: string, n: number) => ({ __type: 'GameCalculationModified', mModifiedGameCalculation: of, mMultiplier: { __type: 'NumberCalculationPart', mNumber: n } });
+    expect(share('<magicDamage>@C@ max Health</magicDamage>', { B: pctBase, C: mod('B', 100) }).unresolved).toMatch(/no % sign and not a percent formula/);
+    expect(share('<magicDamage>@D@ max Health</magicDamage>', { B: pctBase, C: mod('B', 2), D: mod('C', 0.5) }).parts).toEqual([{ kind: 'targetHealth', of: 'max', values: [0.04, 0.04] }]);
+  });
+
+  it('the 100% check multiplies a part\'s factors and adds the parts', () => {
+    // 0.5% / 0.6% per rank x a level factor 1..18 = at most 10.8%: allowed although the level factor alone is above 1.
+    const perLevel = { X: { __type: 'GameCalculation', mDisplayAsPercent: true, mFormulaParts: [{ __type: 'ProductOfSubPartsCalculationPart',
+      mPart1: { __type: 'NamedDataValueCalculationPart', mDataValue: 'P' },
+      mPart2: { __type: 'ByCharLevelFormulaCalculationPart', values: Array.from({ length: 18 }, (_, i) => i + 1) } }] } };
+    const e = share('<magicDamage>@X@ max Health</magicDamage>', perLevel, { P: [0.005, 0.006] });
+    expect(e.unresolved).toBeUndefined();
+    expect(e.parts[0]).toMatchObject({ kind: 'targetHealth', values: [0.005, 0.006] });
+    expect(share('<magicDamage>@X@% max Health</magicDamage>', { X: { __type: 'GameCalculation', mFormulaParts: [{ __type: 'NumberCalculationPart', mNumber: 60 }, { __type: 'NumberCalculationPart', mNumber: 60 }] } }).unresolved).toMatch(/above 100%/);
+  });
+
+  it('ambiguous or impossible shares stay unresolved', () => {
+    expect(share('<magicDamage>@P@% max Health</magicDamage>', { P: { ...flat(0.04), mDisplayAsPercent: true } }).unresolved).toMatch(/a % sign on a percent formula/);
+    expect(share('<magicDamage>@X*100@ max Health</magicDamage>', { X: { ...flat(0.04), mDisplayAsPercent: true } }).unresolved).toMatch(/a multiplier without a % sign/);
+    expect(share('<magicDamage>@X@% max Health</magicDamage>', { X: flat(150) }).unresolved).toMatch(/a share of 1.5 is above 100%/);
   });
 });
 

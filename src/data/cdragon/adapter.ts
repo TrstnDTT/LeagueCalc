@@ -245,7 +245,43 @@ function ofHealth(p: Part, of: 'max' | 'missing' | 'current', ctx: SpellContext,
   }
 }
 
-const HEALTH_SHARE_RE = /^\s*(?:of\s+(?:the\s+)?(?:target's\s+|their\s+)?)?(max(?:imum)?|missing|current)\s+Health/i;
+/**
+ * A health-share token as fractions of the target's health. Which number is the fraction:
+ * "@X*k@%" shows X x k as a percent, so the share is X x k / 100 (Garen R "*100", Ornn "*50"); "@X@%" without a multiplier the same with k = 1 (Jinx R 25 = 25%);
+ * "@X@" with no % sign only when the formula has mDisplayAsPercent (Vi W, Malzahar R). Anything else, or a share above 100%, stays unresolved.
+ */
+function healthShare(ctx: SpellContext, t: { id: string; damageType: DamageType; text: string; calcName?: string; scale: number; pct: boolean; words: string }): DraftEffect {
+  const { id, damageType, text, calcName } = t;
+  const displayAsPercent = !!calcName && shownAsPercent(ctx, calcName);
+  const unresolved = (why: string): DraftEffect => ({ id, damageType, parts: [], unresolved: `health share ${text} ${t.words} Health: ${why}` });
+  // A percent sign on a formula the game already shows as a percent: unclear which scale is meant.
+  if (t.pct === displayAsPercent) return unresolved(t.pct ? 'a % sign on a percent formula' : 'no % sign and not a percent formula');
+  if (!t.pct && t.scale !== 1) return unresolved('a multiplier without a % sign');
+  const source = calcName ? resolveCalc(ctx, calcName) : ctx.values[id] ? [{ kind: 'rank', values: ctx.values[id] } as Part] : undefined;
+  if (!source) throw new AdapterError(`${ctx.where}: tooltip token ${text} is neither a formula nor a data value`);
+  // x k / 100 rather than x (k / 100), so 35% stays 0.35 exactly. A part's values are its only per-rank (or, for a level part, per-level) factor.
+  const scaled = t.pct ? source.map((p) => ({ ...p, values: p.values.map((v) => (v * t.scale) / 100) }) as Part) : source;
+  // Largest share without stats: per part the top rank value x the top level factor, summed (stat parts depend on the build, so they are left out).
+  const peak = (p: Part) => (p.kind === 'stat' ? 0 : Math.max(...p.values) * (p.kind !== 'level' && p.byLevel ? Math.max(...p.byLevel) : 1));
+  const too = scaled.reduce((sum, p) => sum + peak(p), 0);
+  if (too > 1) return unresolved(`a share of ${too} is above 100%`);
+  const of = t.words.toLowerCase().startsWith('max') ? 'max' : (t.words.toLowerCase() as 'missing' | 'current');
+  return { id, damageType, parts: scaled.map((p) => ofHealth(p, of, ctx, calcName ?? id)) };
+}
+
+/**
+ * mDisplayAsPercent of a formula; a GameCalculationModified (formula x multiplier) takes it from the formula it modifies (Fiddlesticks Q feared x2, Gwen P x0.01),
+ * unless the multiplier is a number of 100 or more: that converts a fraction for display (Galio's MagicDamageReduction x 100).
+ */
+function shownAsPercent(ctx: SpellContext, name: string, depth = 0): boolean {
+  const c = ctx.calcs[name] as { mDisplayAsPercent?: boolean; mModifiedGameCalculation?: string; mMultiplier?: { mNumber?: number } } | undefined;
+  if (!c || depth > 5) return false;
+  if (c.mDisplayAsPercent) return true;
+  if (!c.mModifiedGameCalculation || (c.mMultiplier?.mNumber ?? 0) >= 100) return false;
+  return shownAsPercent(ctx, c.mModifiedGameCalculation, depth + 1);
+}
+
+const HEALTH_SHARE_RE = /^\s*(?:of\s+(?:the\s+)?(?:target's\s+|their\s+)?)?(max(?:imum)?|missing|current)[\s-]+Health/i; // "missing-Health": Bel'Veth R
 
 /** One effect per @token@ inside <physicalDamage>/<magicDamage>/<trueDamage> tags. */
 export function effectsFromTooltip(tooltip: string, ctx: SpellContext): DraftEffect[] {
@@ -258,14 +294,8 @@ export function effectsFromTooltip(tooltip: string, ctx: SpellContext): DraftEff
       const calcName = Object.keys(ctx.calcs).find((k) => k.toLowerCase() === id.toLowerCase());
       // "@X@ max Health" / "@X@ of the target's missing Health": a share of the target's health, not flat damage.
       const health = tag[2].slice(tok.index + text.length).match(HEALTH_SHARE_RE);
-      if (mult || pct) out.set(id, { id, damageType, parts: [], unresolved: `percentage token ${text}` });
-      else if (health) {
-        // Only a formula the game displays as a percent is known to give the share as a fraction (Vi W: (4 + 3.5% bonus AD) x 0.01).
-        const percent = calcName && (ctx.calcs[calcName] as { mDisplayAsPercent?: boolean }).mDisplayAsPercent;
-        const of = health[1].toLowerCase().startsWith('max') ? 'max' : (health[1].toLowerCase() as 'missing' | 'current');
-        if (percent) out.set(id, { id, damageType, parts: resolveCalc(ctx, calcName).map((p) => ofHealth(p, of, ctx, calcName)) });
-        else out.set(id, { id, damageType, parts: [], unresolved: `health share ${text} ${health[1]} Health` });
-      }
+      if (health) out.set(id, healthShare(ctx, { id, damageType, text, calcName, scale: mult ? Number(mult.slice(1)) : 1, pct: !!pct, words: health[1] }));
+      else if (mult || pct) out.set(id, { id, damageType, parts: [], unresolved: `percentage token ${text}` });
       else if (calcName) out.set(id, { id, damageType, parts: resolveCalc(ctx, calcName) });
       else if (ctx.values[id]) out.set(id, { id, damageType, parts: [{ kind: 'rank', values: ctx.values[id] }] });
       else throw new AdapterError(`${ctx.where}: tooltip token ${text} is neither a formula nor a data value`);

@@ -100,15 +100,6 @@ export function separateHits(champion: string, key: AbilityKey, why: string, how
 export const OVERRIDES: Override[] = [
   {
     champion: 'Garen',
-    why: 'R has no spell formula; the tooltip shows "@ExecuteDamage*100@% missing Health", which the adapter cannot turn into damage on its own.',
-    apply(a) {
-      const e = effect(a, 'R', 'ExecuteDamage');
-      delete e.unresolved;
-      e.parts = [{ kind: 'targetHealth', of: 'missing', values: value(a, 'R', 'ExecuteDamage') }];
-    },
-  },
-  {
-    champion: 'Garen',
     why: 'E tooltip tags "@NearestEnemyBonus*100@% increased damage" as damage (the adapter sees a second hit). It is a multiplier, applied by the Garen handler (src/engine/handlers/champions.ts) together with spin count and armor shred.',
     apply(a) {
       value(a, 'E', 'NearestEnemyBonus');
@@ -117,13 +108,10 @@ export const OVERRIDES: Override[] = [
   },
   {
     champion: 'Jinx',
-    why: 'R: the missing-health part is shown as "@PercentDamage@%" (25 = 25%) and has no formula. The floor-to-max travel range itself comes from the adapter ("@DamageFloor@ to @DamageMax@ … travel").',
+    why: 'R: guard only. The floor-to-max travel range and the missing-health share come from the adapter; if the tooltip stops saying "travel", the range would silently become a max-version choice.',
     apply(a) {
       const r = hitOf(a, 'R', 'DamageFloor');
       if (!r.range || !('input' in r.range.param) || r.range.param.input !== 'travel') throw new AdapterError('override Jinx R: the adapter no longer finds the travel range; revisit src/data/overrides.ts');
-      const pct = effect(a, 'R', 'PercentDamage');
-      delete pct.unresolved;
-      pct.parts = [{ kind: 'targetHealth', of: 'missing', values: value(a, 'R', 'PercentDamage').map((v) => v / 100) }];
     },
   },
   {

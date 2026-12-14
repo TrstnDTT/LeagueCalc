@@ -283,3 +283,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: ponytail review findings 1 and 2 on the redesign; user asked to fix both.
 - Verified: typecheck clean, lint clean, 170 tests pass (the new assertion fails without the fix: three identical builds), build ok. Icon fix not checked in a browser.
 - Next / open questions: user test of the redesigned page.
+
+## 2026-12-14 18:55 - Phase 3 optimizer planned
+- Changed: `ROADMAP.md` Phase 3 checklist (5 items); `NOTES.md` status line and the "Phase 3 optimizer" key decision.
+- Why: Phase 3 steps had to be agreed with the user first; the user approved the plan and picked all three recommendations (stats-only passives with a badge, no gold limit, item groups first).
+- Verified: `runCombo` benchmarked at ~9 µs per call (Lux, 6 items); `mItemGroups` confirmed in the CommunityDragon item fixture. Docs only, no code changed.
+- Next / open questions: step 1, item limit groups (`src/data/`, coordinate with the coverage session).

@@ -283,3 +283,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: ponytail review findings 1 and 2 on the redesign; user asked to fix both.
 - Verified: typecheck clean, lint clean, 170 tests pass (the new assertion fails without the fix: three identical builds), build ok. Icon fix not checked in a browser.
 - Next / open questions: user test of the redesigned page.
+
+## 2026-12-14 18:52 - Per-hit choice UI
+- Changed: new `src/ui/StepChoices.tsx` (per hit: times it lands, charge/travel %, version, condition); `src/ui/ComboStrip.tsx` (click a cast step to open its choices, open step follows moves and removals, dot + ", choices set" on changed steps); `src/ui/AttackerPanel.tsx` (champion change drops choices); `src/ui/form.ts` (`withHitChoice`, `stepChoices`) + test; `src/index.css`; NOTES, ROADMAP (Per-hit choice UI ticked, Phase 4 4/7).
+- Why: user asked to start the per-hit choice UI (ROADMAP Phase 4).
+- Verified: typecheck clean, lint clean, tests pass, build ok. Browser pane: Garen E "Times it lands" 0 -> 997 to 509 and the spins assumption gone; Reset restores 997; switching to Jinx drops the choice; Jinx R travel 0% -> 328, 50% -> 422 (halfway to 517), max-travel assumption gone; no console errors. Not checked: version select and condition checkbox (no shipped champion has such a hit), screen reader pass.
+- Next / open questions: user test; `dotWindow` input; engine request 3 (hit labels) would replace the hit-id row names.

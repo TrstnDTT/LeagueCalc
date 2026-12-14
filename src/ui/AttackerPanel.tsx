@@ -3,6 +3,7 @@ import { ComboStrip } from './ComboStrip.tsx';
 import { Icon, NumberField } from './controls.tsx';
 import { maxRanks, standardRanks, type FormState, type SetForm } from './form.ts';
 import { ItemSlots } from './ItemSlots.tsx';
+import { stepKey } from './result.ts';
 import { Search } from './Search.tsx';
 
 const KEYS = ['Q', 'W', 'E', 'R'] as const;
@@ -21,7 +22,7 @@ export function AttackerPanel({ manifest, items, champion, form, set }: {
         <Icon patch={manifest.patch} kind="champion" id={form.championId} name={name} size={44} />
         <label className="field grow">
           <span>Champion</span>
-          <Search label="Your champion" options={manifest.champions} value={name} onPick={(championId) => set({ championId })}
+          <Search label="Your champion" options={manifest.champions} value={name} onPick={(championId) => set({ championId, steps: form.steps.map(stepKey) })}
             icon={(o) => <Icon patch={manifest.patch} kind="champion" id={o.id} name={o.name} size={24} />} />
         </label>
         <NumberField label="Level" value={form.level} min={1} max={18} onChange={setLevel} className="field field-short" />

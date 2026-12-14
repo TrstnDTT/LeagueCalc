@@ -32,6 +32,11 @@ export interface DamageEffect {
   id: string;
   damageType: DamageType;
   parts: Part[];
+  /**
+   * A value of another ability of the champion (Pantheon R's Q spear): its rank arrays follow that ability's rank and start at
+   * rank 0 (index = rank), since that ability can be unleveled. 'P' counts as rank 1.
+   */
+  rankOf?: AbilityKey;
 }
 
 /**

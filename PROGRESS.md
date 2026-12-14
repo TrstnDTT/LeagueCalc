@@ -289,3 +289,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: unused formulas hid real damage (Gnar Mega, Rell W flip, Syndra W bonus read as a percent, Yone W losing its AD ratio); the "58" in NOTES was low because covered champions' hints were not shown.
 - Verified: typecheck, lint, 186 tests, build; reviewer agent (no blockers; fixed: Ornn W floor now missing, duplicate entries fail, coverage reports stale entries, "not in tooltip" ignores listed for the practice tool).
 - Next / open questions: coverage % drops to 50% (was 55%) because 10 champions are now honestly blocked. Next: "other spell" blockers.
+
+## 2026-12-14 21:30 - Values of another ability ("other spell" blockers)
+- Changed: `src/data/cdragon/adapter.ts` (`spellRefs`, rank-0 contexts, `rankCount`, cross-spell tokens resolve with `rankOf`); `src/engine/types.ts` (`DamageEffect.rankOf`), `formula.ts` (`EvalContext.ranks`, rank lookup), `combo.ts` (passes ranks; a condition on an unlearned ability's value defaults to not met); `src/data/schema.ts`; `scripts/coverage.ts`; Rammus fixture (`scripts/data-update.ts` FIXTURE_ONLY); tests in `combo.test.ts`, `build.test.ts`; COVERAGE.md (33 automatic, 56 covered, 84 need work; 0 "other spell").
+- Why: 20 blockers were tooltip values of the champion's other spells (Pantheon R uses Q's spear at Q's rank).
+- Verified: typecheck, lint, 192 tests, build; reviewer agent (fixed: Rammus R Powerball bonus with Q unlearned, rank-0 ratio length test, AP test).
+- Next / open questions: progress stays 50% (89/173). Next: "several hits" (52) or "missing hit" (20); a shared stack/repeat count would unblock both groups partly.

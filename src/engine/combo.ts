@@ -103,7 +103,7 @@ export function runCombo(input: ComboInput): ComboResult {
 
   // Expected value of crit; shortcut: no "always crit" / "never crit" mode yet, add one if the UI needs burst ranges.
   const critFactor = 1 + Math.min(1, stats.total.critChance) * (stats.total.critDamage - 1);
-  const evalCtx = (rank: number): EvalContext => ({ rank, level, stats, target: { maxHp: target.maxHp, currentHp: state.targetHp } });
+  const evalCtx = (rank: number): EvalContext => ({ rank, ranks, level, stats, target: { maxHp: target.maxHp, currentHp: state.targetHp } });
   const toggleKey = (key: string) => `toggle:${key}`;
   const assume = (ability: AbilityKey, hit: string, text: string) => assumptions.push({ step, ability, hit, text });
 
@@ -129,8 +129,10 @@ export function runCombo(input: ComboInput): ComboResult {
     for (const [i, hit] of ability.hits.entries()) {
       const c = choices[hit.id] ?? {};
       if (hit.condition) {
-        const when = c.when ?? hit.condition.default;
-        if (c.when === undefined) assume(key, hit.id, `${when ? 'assumed' : 'assumed not'}: ${hit.condition.label}`);
+        // A condition on another ability's value (Rammus R "used during Powerball") cannot hold while that ability is unlearned.
+        const unlearned = hit.variants.flatMap((v) => v.effects).find((e) => e.rankOf && e.rankOf !== 'P' && ranks[e.rankOf] === 0)?.rankOf;
+        const when = c.when ?? (unlearned ? false : hit.condition.default);
+        if (c.when === undefined) assume(key, hit.id, `${when ? 'assumed' : 'assumed not'}: ${hit.condition.label}${unlearned ? ` (${unlearned} not learned)` : ''}`);
         if (!when) continue;
       }
       const damage = pickVersion(key, rank, hit, c, scale / (hit.repeat?.ticksPerSecond ?? 1));

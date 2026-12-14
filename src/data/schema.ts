@@ -20,6 +20,7 @@ const DamageEffect = z.strictObject({
   id: z.string(),
   damageType: z.enum(['physical', 'magic', 'true']),
   parts: z.array(Part).min(1),
+  rankOf: z.enum(['P', 'Q', 'W', 'E', 'R']).optional(),
 });
 
 const RangeParam = z.union([

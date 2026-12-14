@@ -598,7 +598,21 @@ describe('tooltip references and includes', () => {
     expect(effectsFromTooltip(tt, ctx)).toEqual([{ id: 'Base', damageType: 'physical', parts: [{ kind: 'rank', values: [40] }] }]);
   });
 
-  it("another spell's value is an unresolved effect that keeps its hit, so the build refuses instead of dropping it (Pantheon R)", () => {
+  it("a value of another spell of the champion resolves from that spell, at that spell's rank (rankOf)", () => {
+    // Pantheon Q's HoldDamage, rank 0..2 (the referenced context keeps rank 0).
+    const pantheonQ: SpellContext = { where: 'Test Q', maxRank: 2, values: { HoldDamage: [40, 70, 100] }, tags: [], calcs: {}, spell: 'PantheonQ' };
+    const r: SpellContext = { ...ctx, refs: { pantheonq: { key: 'Q', ctx: pantheonQ } } };
+    expect(effectsFromTooltip('<physicalDamage>@spell.PantheonQ:HoldDamage@ physical damage</physicalDamage>', r))
+      .toEqual([{ id: 'spell.PantheonQ:HoldDamage', damageType: 'physical', parts: [{ kind: 'rank', values: [40, 70, 100] }], rankOf: 'Q' }]);
+    // Fixed ratios in a referenced context get one entry per rank including rank 0 (0.5 x AD at ranks 0..2).
+    const ratioQ: SpellContext = { ...pantheonQ, fromRank0: true, calcs: { Calc: { __type: 'GameCalculation', mFormulaParts: [{ __type: 'StatByCoefficientCalculationPart', mStat: 2, mCoefficient: 0.5 }] } } };
+    expect(effectsFromTooltip('<physicalDamage>@spell.PantheonQ:Calc@ damage</physicalDamage>', { ...ctx, refs: { pantheonq: { key: 'Q', ctx: ratioQ } } })[0].parts)
+      .toEqual([{ kind: 'stat', stat: 'ad', scope: 'total', values: [0.5, 0.5, 0.5] }]);
+    // A spell the champion does not have stays unresolved.
+    expect(effectsFromTooltip('<physicalDamage>@spell.KaynQ:HoldDamage@ damage</physicalDamage>', r)[0].unresolved).toBe("another spell's value @spell.KaynQ:HoldDamage@");
+  });
+
+  it("an unknown spell's value is an unresolved effect that keeps its hit, so the build refuses instead of dropping it", () => {
     const tt = 'Deals <physicalDamage>@spell.PantheonQ:HoldDamageCalc@ physical damage</physicalDamage>. Then deals <magicDamage>@Base@ magic damage</magicDamage>.';
     const effects = effectsFromTooltip(tt, ctx);
     expect(effects[0]).toEqual({ id: 'spell.PantheonQ:HoldDamageCalc', damageType: 'physical', parts: [], unresolved: "another spell's value @spell.PantheonQ:HoldDamageCalc@" });

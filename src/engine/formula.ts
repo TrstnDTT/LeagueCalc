@@ -4,6 +4,8 @@ import type { DamageEffect, Part, StatRef } from './types.ts';
 
 export interface EvalContext {
   rank: number;
+  /** Needed only for effects with rankOf. */
+  ranks?: Record<'Q' | 'W' | 'E' | 'R', number>;
   level: number;
   stats: ChampionStats;
   /** Needed only for targetHealth parts. */
@@ -35,6 +37,11 @@ function byRank(p: Part, ctx: EvalContext): number {
 }
 
 export function effectValue(e: DamageEffect, ctx: EvalContext): number {
+  if (e.rankOf) {
+    if (e.rankOf !== 'P' && !ctx.ranks) throw new Error(`${e.id}: uses ${e.rankOf}'s rank, but no ranks were given`);
+    // Arrays start at rank 0, so index = rank, which byRank reads as (rank + 1) - 1.
+    ctx = { ...ctx, rank: (e.rankOf === 'P' ? 1 : ctx.ranks![e.rankOf]) + 1 };
+  }
   let total = 0;
   for (const p of e.parts) {
     const v = partValue(p, ctx);

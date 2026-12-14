@@ -4,6 +4,7 @@ import { annieFixtureOverrides, rawChampion, rawItems } from '../data/__fixtures
 import { adaptItems } from '../data/cdragon/adapter.ts';
 import { buildChampion } from '../data/build.ts';
 import { runCombo, type ComboInput } from './combo.ts';
+import { effectValue } from './formula.ts';
 import type { Ranks } from './handlers/types.ts';
 import type { Item } from './types.ts';
 
@@ -21,6 +22,7 @@ const Veigar = buildChampion(rawChampion('Veigar'));
 const Vi = buildChampion(rawChampion('Vi'));
 const Annie = buildChampion(rawChampion('Annie'), annieFixtureOverrides());
 const Cassiopeia = buildChampion(rawChampion('Cassiopeia'));
+const Rammus = buildChampion(rawChampion('Rammus'));
 
 const MAX: Ranks = { Q: 5, W: 5, E: 5, R: 3 };
 const EARLY: Ranks = { Q: 3, W: 1, E: 1, R: 1 };
@@ -217,6 +219,40 @@ describe('hits: versions, ranges, repeats, conditions', () => {
     expect(() => early({ champion: Veigar, steps: [{ ability: 'R', hits: { MinDamage: { at: 0.5 } } }] })).toThrow(/only applies to a charge or travel range/);
     expect(() => early({ champion: Vi, steps: [{ ability: 'Q', hits: { TotalDamage: { variant: 'huge' } } }] })).toThrow(/no version huge \(versions: min, max\)/);
     expect(() => early({ champion: Annie, steps: [{ ability: 'R', hits: { TibbersAuraDamage: { repeat: 1.5 } } }] })).toThrow(/whole number/);
+  });
+});
+
+describe('values of another ability (rankOf)', () => {
+  // Rammus R tooltip: 150/250/350 (+60% AP); during Powerball, plus Q's Powerball damage 80/120/160/200/240 (+100% AP) at Q's rank.
+  it('Rammus R during Powerball adds Q\'s damage at Q\'s rank, not R\'s', () => {
+    const at = (Q: number) => run({ champion: Rammus, level: 11, ranks: { Q, W: 1, E: 1, R: 2 }, steps: ['R'] }).total;
+    expect(at(3)).toBeCloseTo(250 + 160, 3);
+    expect(at(1)).toBeCloseTo(250 + 80, 3);
+  });
+
+  it('Rammus R with Q unlearned: no Powerball, so its condition defaults to not met (rank-0 value 40 not added)', () => {
+    const r = run({ champion: Rammus, level: 11, ranks: { Q: 0, W: 3, E: 3, R: 2 }, steps: ['R'] });
+    expect(r.total).toBeCloseTo(250, 3);
+    expect(r.assumptions.map((x) => x.text)).toContain('assumed not: used during Powerball (Q not learned)');
+  });
+
+  it('Rammus R Powerball part scales with 100% AP at Q\'s rank', () => {
+    const hit = Rammus.abilities.R.hits.find((h) => h.condition)!;
+    const st = { base: {}, bonus: {}, total: { ap: 100 } } as unknown as Parameters<typeof effectValue>[1]['stats'];
+    expect(effectValue(hit.variants[0].effects[0], { rank: 2, level: 11, stats: st, ranks: { Q: 3, W: 1, E: 1, R: 2 } })).toBeCloseTo(160 + 100, 3);
+  });
+
+  const stats = { base: {}, bonus: {}, total: {} } as unknown as Parameters<typeof effectValue>[1]['stats'];
+  const e = (rankOf: 'P' | 'Q', values: number[]) => ({ id: 'x', damageType: 'magic' as const, parts: [{ kind: 'rank' as const, values }], rankOf });
+
+  it('arrays start at rank 0, so an unleveled ability reads its first value', () => {
+    expect(effectValue(e('Q', [10, 20, 30]), { rank: 3, level: 1, stats, ranks: { Q: 0, W: 0, E: 0, R: 3 } })).toBe(10);
+    expect(effectValue(e('Q', [10, 20, 30]), { rank: 3, level: 1, stats, ranks: { Q: 2, W: 0, E: 0, R: 3 } })).toBe(30);
+  });
+
+  it('the passive counts as rank 1; another ability\'s rank needs ranks', () => {
+    expect(effectValue(e('P', [5, 7]), { rank: 3, level: 1, stats })).toBe(7);
+    expect(() => effectValue(e('Q', [10, 20]), { rank: 1, level: 1, stats })).toThrow(/uses Q's rank, but no ranks were given/);
   });
 });
 

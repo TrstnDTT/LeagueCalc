@@ -1,7 +1,7 @@
 // Coverage report: how much of each champion the adapter resolves on its own.
 // Used by `npm run data:coverage` (scripts/data-update.ts --coverage). Report only, changes no data.
 import {
-  AD_STAT_RE, DAMAGE_TAG_RE, SUPPORTED_PART_TYPES, TOKEN_RE, adaptChampion, effectsFromTooltip, expandIncludes, ownTooltip, resolveCalc, spellContext,
+  AD_STAT_RE, DAMAGE_TAG_RE, SUPPORTED_PART_TYPES, TOKEN_RE, adaptChampion, effectsFromTooltip, expandIncludes, ownTooltip, resolveCalc, spellContext, spellRefs,
   type RawChampion, type SpellContext,
 } from '../src/data/cdragon/adapter.ts';
 import { hitShapes } from '../src/data/cdragon/structure.ts';
@@ -61,6 +61,7 @@ function analyze(raw: RawChampion): ChampionCoverage {
     return result;
   }
 
+  const refs = spellRefs(raw);
   const damageCalcs = (ctx: SpellContext) => Object.keys(ctx.calcs).filter((n) => /damage/i.test(n));
 
   /** Per-token, hit-structure and damage-type checks for one spell's tagged tooltip. */
@@ -99,7 +100,7 @@ function analyze(raw: RawChampion): ChampionCoverage {
   KEYS.forEach((key, i) => {
     const path = `Characters/${root.mCharacterName}/Spells/${root.spellNames[i]}`;
     let ctx: SpellContext;
-    try { ctx = spellContext(raw.bin, path, STANDARD_RANKS[key], `${raw.id} ${key}`); } catch {
+    try { ctx = { ...spellContext(raw.bin, path, STANDARD_RANKS[key], `${raw.id} ${key}`), refs }; } catch {
       add(key, 'blocked', `spell record ${root.spellNames[i]} not found (hashed or renamed)`);
       return;
     }
@@ -111,7 +112,7 @@ function analyze(raw: RawChampion): ChampionCoverage {
 
   // The rcp passive text is untagged; the tagged one comes from the string table (raw.strings).
   let p: SpellContext | undefined;
-  try { p = spellContext(raw.bin, root.mCharacterPassiveSpell, 1, `${raw.id} P`); } catch {
+  try { p = { ...spellContext(raw.bin, root.mCharacterPassiveSpell, 1, `${raw.id} P`), refs }; } catch {
     add('P', 'blocked', 'passive spell record not found');
   }
   if (p) {

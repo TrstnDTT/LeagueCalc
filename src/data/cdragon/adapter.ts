@@ -71,7 +71,7 @@ export class AdapterError extends Error {}
 export interface SpellContext {
   where: string;
   maxRank: number;
-  /** DataValues by name, already sliced to ranks (index = rank - 1). */
+  /** DataValues by name, already sliced to ranks (index = rank - 1, or = rank with fromRank0). */
   values: Record<string, number[]>;
   calcs: Record<string, unknown>;
   tags: string[];
@@ -81,7 +81,17 @@ export interface SpellContext {
   tooltipKey?: string;
   /** Spell name, the last part of the record path (KhazixQ); tooltips refer to its values as "@spell.KhazixQ:BaseDamage@". */
   spell?: string;
+  /** The champion's other spells by lowercase spell name, for "@spell.PantheonQ:X@" (see spellRefs). */
+  refs?: Record<string, SpellRef>;
+  /** Arrays start at rank 0 (a referenced spell, see spellRefs). */
+  fromRank0?: boolean;
 }
+
+/** Length of a per-rank array in this context. */
+const rankCount = (ctx: SpellContext) => ctx.maxRank + (ctx.fromRank0 ? 1 : 0);
+
+/** Another spell of the same champion. Its context keeps rank 0 (values index = rank), since the referring ability can be leveled first. */
+export interface SpellRef { key: AbilityKey; ctx: SpellContext }
 
 /** The tooltip with "@spell.<own spell>:X@" written as "@X@". References to another spell stay and block as unknown tokens. */
 export function ownTooltip(tooltip: string, ctx: SpellContext): string {
@@ -176,7 +186,7 @@ function resolvePart(raw: unknown, ctx: SpellContext, where: string): Part[] {
     case 'ProductOfSubPartsCalculationPart':
       return product(sub('mPart1'), sub('mPart2'), w);
     case 'StatBySubPartCalculationPart':
-      return product(sub('mSubpart'), [{ kind: 'stat', ...statRef(raw, w), values: fill(ctx.maxRank, 1) }], w);
+      return product(sub('mSubpart'), [{ kind: 'stat', ...statRef(raw, w), values: fill(rankCount(ctx), 1) }], w);
     case 'EffectValueCalculationPart': {
       const i = num.parse(r.mEffectIndex);
       const values = ctx.effectAmounts?.[i - 1];
@@ -196,11 +206,11 @@ function resolveSimplePart(raw: unknown, ctx: SpellContext, where: string): Part
     case 'NamedDataValueCalculationPart':
       return { kind: 'rank', values: dataValue(ctx, r.mDataValue, w) };
     case 'NumberCalculationPart':
-      return { kind: 'rank', values: fill(ctx.maxRank, num.parse(r.mNumber)) };
+      return { kind: 'rank', values: fill(rankCount(ctx), num.parse(r.mNumber)) };
     case 'StatByNamedDataValueCalculationPart':
       return { kind: 'stat', ...statRef(raw, w), values: dataValue(ctx, r.mDataValue, w) };
     case 'StatByCoefficientCalculationPart':
-      return { kind: 'stat', ...statRef(raw, w), values: fill(ctx.maxRank, num.parse(r.mCoefficient)) };
+      return { kind: 'stat', ...statRef(raw, w), values: fill(rankCount(ctx), num.parse(r.mCoefficient)) };
     case 'ByCharLevelFormulaCalculationPart': {
       const values = z.array(num).min(18).parse(r.values).slice(0, 18); // index 0 = level 1
       return { kind: 'level', values };
@@ -248,7 +258,7 @@ export const DAMAGE_TAG_RE = /<(physicalDamage|magicDamage|trueDamage)>(.*?)<\/\
 function ofHealth(p: Part, of: 'max' | 'missing' | 'current', ctx: SpellContext, name: string): Part {
   switch (p.kind) {
     case 'rank': return { kind: 'targetHealth', of, values: p.values, ...(p.byLevel && { byLevel: p.byLevel }) };
-    case 'level': return { kind: 'targetHealth', of, values: fill(ctx.maxRank, 1), byLevel: p.values };
+    case 'level': return { kind: 'targetHealth', of, values: fill(rankCount(ctx), 1), byLevel: p.values };
     case 'stat': return { kind: 'targetHealth', of, values: p.values, ...(p.byLevel && { byLevel: p.byLevel }), times: [{ stat: p.stat, scope: p.scope }, ...(p.times ?? [])] };
     case 'targetHealth': throw new AdapterError(`${ctx.where} ${name}: a health share of a health share`);
   }
@@ -304,18 +314,22 @@ export function effectsFromTooltip(text: string, ctx: SpellContext): DraftEffect
     for (const tok of tag[2].matchAll(TOKEN_RE)) {
       const [text, id, mult, pct] = tok;
       if (out.has(id)) continue;
-      const calcName = Object.keys(ctx.calcs).find((k) => k.toLowerCase() === id.toLowerCase());
+      // "@spell.PantheonQ:HoldDamageCalc@" in Pantheon R: a value of another spell of the champion, at that spell's rank (rankOf).
+      const ref = id.match(/^spell\.([\w.]+):(\w+)$/i);
+      const other = ref ? ctx.refs?.[ref[1].toLowerCase()] : undefined;
+      if (ref && !other) { out.set(id, { id, damageType, parts: [], unresolved: `another spell's value ${text}` }); continue; }
+      const [c, name] = other && ref ? [other.ctx, ref[2]] : [ctx, id];
+      const rankOf = other && { rankOf: other.key };
+      const calcName = Object.keys(c.calcs).find((k) => k.toLowerCase() === name.toLowerCase());
       // "@X@ max Health" / "@X@ of the target's missing Health": a share of the target's health, not flat damage.
       const after = tag[2].slice(tok.index + text.length);
       // "@X@ AD" and "@X*-1@ AD" (Trundle Q) are stat gains; "@Ratio*100@% bonus AD" is a scaling and must stay unresolved.
       if (!pct && AD_STAT_RE.test(after)) continue;
       const health = after.match(HEALTH_SHARE_RE);
-      // "@spell.PantheonQ:HoldDamageCalc@" in Pantheon R: a value of another spell, at that spell's rank. Not modeled; an override must say what it is.
-      if (id.includes(':')) out.set(id, { id, damageType, parts: [], unresolved: `another spell's value ${text}` });
-      else if (health) out.set(id, healthShare(ctx, { id, damageType, text, calcName, scale: mult ? Number(mult.slice(1)) : 1, pct: !!pct, words: health[1] }));
+      if (health) out.set(id, { ...healthShare(c, { id, damageType, text, calcName, scale: mult ? Number(mult.slice(1)) : 1, pct: !!pct, words: health[1] }), ...rankOf });
       else if (mult || pct) out.set(id, { id, damageType, parts: [], unresolved: `percentage token ${text}` });
-      else if (calcName) out.set(id, { id, damageType, parts: resolveCalc(ctx, calcName) });
-      else if (ctx.values[id]) out.set(id, { id, damageType, parts: [{ kind: 'rank', values: ctx.values[id] }] });
+      else if (calcName) out.set(id, { id, damageType, parts: resolveCalc(c, calcName), ...rankOf });
+      else if (c.values[name]) out.set(id, { id, damageType, parts: [{ kind: 'rank', values: c.values[name] }], ...rankOf });
       else throw new AdapterError(`${ctx.where}: tooltip token ${text} is neither a formula nor a data value`);
     }
   }
@@ -358,15 +372,16 @@ export interface AdaptedChampion {
   spells: Record<AbilityKey, SpellContext>;
 }
 
-export function spellContext(bin: Record<string, unknown>, path: string, maxRank: number, where: string): SpellContext {
+export function spellContext(bin: Record<string, unknown>, path: string, maxRank: number, where: string, fromRank0 = false): SpellContext {
   const rec = SpellRecord.safeParse(bin[path]);
   if (!rec.success) throw new AdapterError(`${where}: spell record ${path} missing or malformed: ${z.prettifyError(rec.error)}`);
   const s = rec.data.mSpell;
   // DataValues: index 0 is rank 0, then ranks 1..maxRank.
-  const values = Object.fromEntries(s.DataValues.filter((d) => d.values).map((d) => [d.name, d.values!.slice(1, maxRank + 1)]));
-  const effectAmounts = s.mEffectAmount.map((e) => e.value?.slice(1, maxRank + 1));
+  const first = fromRank0 ? 0 : 1;
+  const values = Object.fromEntries(s.DataValues.filter((d) => d.values).map((d) => [d.name, d.values!.slice(first, maxRank + 1)]));
+  const effectAmounts = s.mEffectAmount.map((e) => e.value?.slice(first, maxRank + 1));
   const tooltipKey = s.mClientData?.mTooltipData?.mLocKeys?.keyTooltip?.toLowerCase();
-  return { where, maxRank, values, calcs: s.mSpellCalculations, tags: s.mSpellTags, effectAmounts, spell: path.split('/').at(-1), ...(tooltipKey && { tooltipKey }) };
+  return { where, maxRank, values, calcs: s.mSpellCalculations, tags: s.mSpellTags, effectAmounts, spell: path.split('/').at(-1), ...(tooltipKey && { tooltipKey }), ...(fromRank0 && { fromRank0 }) };
 }
 
 /** Passive spell record path of a raw champion, or undefined if the character record is missing. */
@@ -406,6 +421,28 @@ function stringKeys(bin: Record<string, unknown>): string[] {
   return key ? [key.toLowerCase()] : [];
 }
 
+/**
+ * The champion's Q/W/E/R and passive spells by lowercase spell name, with rank 0 kept, for "@spell.<name>:X@" references.
+ * A spell whose record is missing is left out, so a reference to it stays unresolved.
+ */
+export function spellRefs(raw: RawChampion): Record<string, SpellRef> {
+  const root = RootRecord.safeParse(Object.values(raw.bin).find((v) => (v as { __type?: string })?.__type === 'CharacterRecord'));
+  if (!root.success) return {};
+  const { mCharacterName, spellNames, mCharacterPassiveSpell } = root.data;
+  const paths: [AbilityKey, string, number][] = [
+    ...(['Q', 'W', 'E', 'R'] as const).map((key, i): [AbilityKey, string, number] => [key, `Characters/${mCharacterName}/Spells/${spellNames[i]}`, MAX_RANK[key]]),
+    ['P', mCharacterPassiveSpell, 1],
+  ];
+  const out: Record<string, SpellRef> = {};
+  for (const [key, path, maxRank] of paths) {
+    try {
+      const ctx = spellContext(raw.bin, path, maxRank, `${raw.id} ${key}`, true);
+      if (ctx.spell) out[ctx.spell.toLowerCase()] = { key, ctx };
+    } catch { /* missing record: references to it stay unresolved */ }
+  }
+  return out;
+}
+
 export function adaptChampion(raw: RawChampion): AdaptedChampion {
   const rootEntry = Object.values(raw.bin).find((v) => (v as { __type?: string })?.__type === 'CharacterRecord');
   const rootParse = RootRecord.safeParse(rootEntry);
@@ -417,11 +454,12 @@ export function adaptChampion(raw: RawChampion): AdaptedChampion {
 
   const spells = {} as Record<AbilityKey, SpellContext>;
   const abilities = {} as AdaptedChampion['champion']['abilities'];
+  const refs = spellRefs(raw);
 
   const keys = ['Q', 'W', 'E', 'R'] as const;
   keys.forEach((key, i) => {
     const info = rcp.spells.find((s) => s.spellKey === key.toLowerCase())!;
-    const ctx = spellContext(raw.bin, `Characters/${root.mCharacterName}/Spells/${root.spellNames[i]}`, MAX_RANK[key], `${raw.id} ${key}`);
+    const ctx = { ...spellContext(raw.bin, `Characters/${root.mCharacterName}/Spells/${root.spellNames[i]}`, MAX_RANK[key], `${raw.id} ${key}`), refs };
     spells[key] = ctx;
     const tooltip = expandIncludes(info.dynamicDescription, raw.strings);
     abilities[key] = {
@@ -433,7 +471,7 @@ export function adaptChampion(raw: RawChampion): AdaptedChampion {
   });
 
   // The rcp passive text is untagged; the string table has the tagged one.
-  const p = spellContext(raw.bin, root.mCharacterPassiveSpell, 1, `${raw.id} P`);
+  const p = { ...spellContext(raw.bin, root.mCharacterPassiveSpell, 1, `${raw.id} P`), refs };
   spells.P = p;
   const passiveTooltip = p.tooltipKey && raw.strings?.[p.tooltipKey] !== undefined ? expandIncludes(raw.strings[p.tooltipKey], raw.strings) : undefined;
   abilities.P = { key: 'P', name: rcp.passive.name, maxRank: 1, hits: passiveTooltip ? hitsFromTooltip(passiveTooltip, p, effectsFromTooltip(passiveTooltip, p)) : [], values: p.values };

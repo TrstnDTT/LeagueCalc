@@ -284,6 +284,12 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Verified: typecheck clean, lint clean, 170 tests pass (the new assertion fails without the fix: three identical builds), build ok. Icon fix not checked in a browser.
 - Next / open questions: user test of the redesigned page.
 
+## 2026-12-14 20:45 - Backend work on main; unused formulas declared and blocking
+- Changed: merged branch `backend` work (spell references, includes, notDamage) to main via session branch `claude/coverage-45f29f` (660c10b). `src/data/build.ts`: `unusedFormulas()` (before overrides) and the build now refuses undeclared, `missing` and stale or duplicate declarations; `src/data/overrides.ts`: `unusedFormulas(champion, key, {...})` with declarations for all 103 abilities (20 missing, 15 crit, rest ignore); `scripts/coverage.ts` uses the helper ("missing hit" and "stale override" blocking, "ability crit" hint); tests in `src/data/build.test.ts`, `annieFixtureOverrides()` in `src/data/__fixtures__/load.ts`; COVERAGE.md regenerated (32 automatic, 53 covered, 88 need work).
+- Why: unused formulas hid real damage (Gnar Mega, Rell W flip, Syndra W bonus read as a percent, Yone W losing its AD ratio); the "58" in NOTES was low because covered champions' hints were not shown.
+- Verified: typecheck, lint, 186 tests, build; reviewer agent (no blockers; fixed: Ornn W floor now missing, duplicate entries fail, coverage reports stale entries, "not in tooltip" ignores listed for the practice tool).
+- Next / open questions: coverage % drops to 50% (was 55%) because 10 champions are now honestly blocked. Next: "other spell" blockers.
+
 ## 2026-12-14 18:52 - Per-hit choice UI
 - Changed: new `src/ui/StepChoices.tsx` (per hit: times it lands, charge/travel %, version, condition); `src/ui/ComboStrip.tsx` (click a cast step to open its choices, open step follows moves and removals, dot + ", choices set" on changed steps); `src/ui/AttackerPanel.tsx` (champion change drops choices); `src/ui/form.ts` (`withHitChoice`, `stepChoices`) + test; `src/index.css`; NOTES, ROADMAP (Per-hit choice UI ticked, Phase 4 4/7).
 - Why: user asked to start the per-hit choice UI (ROADMAP Phase 4).

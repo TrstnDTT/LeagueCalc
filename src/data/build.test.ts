@@ -3,11 +3,11 @@ import { CHAMPION_HANDLERS } from '../engine/handlers/champions.ts';
 import { effectValue } from '../engine/formula.ts';
 import { statsAt, type ChampionStats } from '../engine/stats.ts';
 import type { AbilityKey, Champion, Item, Part } from '../engine/types.ts';
-import { rawChampion, rawItems } from './__fixtures__/load.ts';
+import { annieFixtureOverrides, rawChampion, rawItems } from './__fixtures__/load.ts';
 import { AdapterError, adaptChampion, adaptItems, effectsFromTooltip, expandIncludes, hitsFromTooltip, resolveCalc, spellContext, stringsFor, type SpellContext } from './cdragon/adapter.ts';
-import { buildChampion } from './build.ts';
+import { buildChampion, unusedFormulas } from './build.ts';
 import { STAT_CODES } from './cdragon/statCodes.ts';
-import { OVERRIDES, notDamage, separateHits } from './overrides.ts';
+import { OVERRIDES, notDamage, separateHits, unusedFormulas as declareUnused } from './overrides.ts';
 
 const { cdragon, ddragon } = rawItems();
 const items = adaptItems(cdragon, ddragon);
@@ -150,7 +150,7 @@ describe('model shape', () => {
 });
 
 describe('hits from tooltip structure', () => {
-  const built = (id: string) => buildChampion(rawChampion(id));
+  const built = (id: string) => buildChampion(rawChampion(id), id === 'Annie' ? annieFixtureOverrides() : OVERRIDES);
 
   it('Veigar R: min/max versions on a missing-health range, maxed below 33% health', () => {
     const r = built('Veigar').abilities.R.hits;
@@ -181,7 +181,7 @@ describe('hits from tooltip structure', () => {
 });
 
 describe('separateHits overrides (how an unclear separate hit lands)', () => {
-  const built = (id: string) => buildChampion(rawChampion(id));
+  const built = (id: string) => buildChampion(rawChampion(id), id === 'Annie' ? annieFixtureOverrides() : OVERRIDES);
   const shape = (c: { abilities: Record<string, { hits: { id: string; variants: { id: string }[]; defaultVariant?: string; condition?: unknown }[] }> }, key: string) =>
     c.abilities[key].hits.map((h) => ({ id: h.id, versions: h.variants.map((v) => v.id), ...(h.defaultVariant && { default: h.defaultVariant }), ...(h.condition ? { condition: h.condition } : {}) }));
 
@@ -656,6 +656,37 @@ describe('notDamage overrides', () => {
   it('fails loudly when a formula is gone or the ability now has damage hits', () => {
     expect(() => notDamage('Fizz', 'P', 'test', ['Nope']).apply(adaptChampion(rawChampion('Fizz')))).toThrow(/override Fizz P: formula Nope not found/);
     expect(() => notDamage('Fizz', 'Q', 'test', ['TotalDamage']).apply(adaptChampion(rawChampion('Fizz')))).toThrow(/override Fizz Q: the ability has damage hits now; remove this entry/);
+  });
+});
+
+describe('unusedFormulas: every damage formula no hit uses is declared', () => {
+  const without = (champion: string) => OVERRIDES.filter((o) => !(o.champion === champion && o.unused));
+
+  it('Garen E crit version: a hint, the build goes through; undeclared it fails', () => {
+    const [e] = unusedFormulas(adaptChampion(rawChampion('Garen')), 'Garen');
+    expect(e).toEqual({ key: 'E', undeclared: [], missing: [], crit: ['CriticalDamage'], stale: [] });
+    expect(() => buildChampion(rawChampion('Garen'))).not.toThrow();
+    expect(() => buildChampion(rawChampion('Garen'), without('Garen'))).toThrow(/Garen E: damage formula\(s\) CriticalDamage used by no hit/);
+  });
+
+  it('a declared missing hit refuses the champion (Annie R, Tibbers attacks)', () => {
+    expect(() => buildChampion(rawChampion('Annie'))).toThrow(/Annie R: missing hit: TibbersAADamage \(Tibbers' attacks/);
+    expect(buildChampion(rawChampion('Annie'), annieFixtureOverrides()).abilities.R.hits.map((h) => h.id)).toEqual(['InitialBurstDamage', 'TibbersAuraDamage']);
+  });
+
+  it('a formula used through another counts as used; one a separateHits ignore drops needs no entry', () => {
+    // Ivern W: separateHits ignores the ally hit TotalAllyDamage, so it is accounted for without an unusedFormulas entry.
+    expect(unusedFormulas(adaptChampion(rawChampion('Ivern')), 'Ivern').filter((u) => u.key === 'W')).toEqual([]);
+  });
+
+  it('two entries for one ability fail instead of one silently winning', () => {
+    const twice = [...OVERRIDES, declareUnused('Garen', 'E', { CriticalDamage: { ignore: 'test' } })];
+    expect(() => buildChampion(rawChampion('Garen'), twice)).toThrow(/Garen E: 2 unusedFormulas entries; merge them/);
+  });
+
+  it('a stale entry fails: the formula is used by a hit now, or gone', () => {
+    const stale = [...without('Garen'), declareUnused('Garen', 'E', { CriticalDamage: { crit: 'test' }, TotalDamage: { ignore: 'test' }, Nope: { ignore: 'test' } })];
+    expect(() => buildChampion(rawChampion('Garen'), stale)).toThrow(/Garen E: unusedFormulas entry for TotalDamage, Nope, which a hit uses now or which is gone/);
   });
 });
 

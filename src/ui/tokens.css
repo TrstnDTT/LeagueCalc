@@ -1,4 +1,5 @@
-/* Design tokens for LeagueCalc. Every color, font, size, space and radius in the app comes from here. */
+/* Design tokens for LeagueCalc (direction A, "Field instrument"). Every color, font, size, space, radius and shadow comes from here.
+   Contrast ratios are against --panel; all text tokens pass WCAG AA on --night, --panel and --raised. */
 
 @font-face {
   font-family: 'Archivo';
@@ -10,40 +11,59 @@
 }
 
 :root {
-  /* Surfaces and text */
-  --night: #141a24;
-  --panel: #1b2230;
-  --line: #2b3546;
-  --text: #dce2eb;
-  --muted: #8d99ab;
+  /* Surfaces: separation comes from these steps, not from shadows */
+  --night: #121821;
+  --panel: #19202c;
+  --raised: #222b3a;
+  --line: #2d3849;   /* decorative dividers only */
+  --edge: #6b7a92;   /* control borders, 3.8:1 */
 
-  /* Damage types (game convention). Used only for damage. */
-  --physical: #e8853d;
-  --magic: #5e9cff;
-  --true: #eef0f3;
+  /* Text */
+  --text: #e2e7ef;   /* 13.2:1 */
+  --muted: #98a4b6;  /* 6.5:1 */
+
+  /* Damage types (game convention), used only for damage. Physical and magic have equal luminance,
+     so bars also carry a pattern and every value has a text label. */
+  --physical: #f08c45; /* 6.7:1, solid */
+  --magic: #6ea8ff;    /* 6.8:1, diagonal hatch */
+  --true: #f3f5f8;     /* 15:1, dotted */
 
   /* State */
-  --focus: #4fd1c5;
-  --unverified: #d9b44a;
-  --error: #ff7a6b;
+  --accent: #4fd1c5;   /* focus, selected, locked; never decoration */
+  --caution: #e6d47c;  /* unverified */
+  --error: #ff8577;
 
-  /* Type: one family; width carries the emphasis */
+  /* Type: one family, width carries the emphasis */
   --font: 'Archivo', system-ui, sans-serif;
+  --size-xs: 12px;
   --size-s: 13px;
   --size-m: 15px;
-  --size-l: 19px;
-  --size-xl: 32px;
-  --condensed: 75%;
+  --size-l: 18px;
+  --size-xl: 24px;
+  --size-hero: 44px;
+  --narrow: 75%;
+  --lh-text: 1.45;
+  --lh-num: 1.15;
 
-  /* Space (4 px scale) and radii by role */
+  /* Space (4 px base) */
+  --s0: 2px;
   --s1: 4px;
   --s2: 8px;
   --s3: 12px;
   --s4: 16px;
   --s6: 24px;
+  --s8: 32px;
+  --s12: 48px;
+
+  /* Radii by role */
   --r-panel: 6px;
-  --r-key: 4px;
+  --r-control: 4px;
+  --r-icon: 3px;
   --r-badge: 2px;
+  --r-bar: 1px;
+
+  /* Elevation: popovers only */
+  --shadow-pop: 0 8px 24px rgb(4 8 14 / 0.55);
 
   --motion: 120ms;
 }

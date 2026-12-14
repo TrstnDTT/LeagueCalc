@@ -29,12 +29,41 @@ export function hitLabel(hit: Hit, steps: ComboStep[], champion: Champion, items
   return `${s} ${name}`;
 }
 
-/** Damage per label, in first-seen order. */
-export function bySourceLabel(hits: Hit[], label: (h: Hit) => string): [string, number][] {
-  const sums = new Map<string, number>();
-  for (const h of hits) sums.set(label(h), (sums.get(label(h)) ?? 0) + h.total);
-  return [...sums];
+export interface SourceRow { label: string; dealt: Record<DamageType, number>; total: number }
+
+/** Damage per label and damage type, in first-seen order. */
+export function bySource(hits: Hit[], label: (h: Hit) => string): SourceRow[] {
+  const rows = new Map<string, SourceRow>();
+  for (const h of hits) {
+    const key = label(h);
+    const row = rows.get(key) ?? { label: key, dealt: { physical: 0, magic: 0, true: 0 }, total: 0 };
+    for (const t of DAMAGE_TYPES) row.dealt[t] += h.dealt[t];
+    row.total += h.total;
+    rows.set(key, row);
+  }
+  return [...rows.values()];
 }
+
+/** Damage as a whole-number percent of max HP, for headlines and table cells. */
+export const pctOf = (damage: number, maxHp: number) => `${Math.round((damage / maxHp) * 100)}%`;
+
+/**
+ * Placeholder top builds until the Phase 3 optimizer exists: locked items, then the costliest completed items
+ * with the stat the combo mostly scales with. Build n starts n items further down that list.
+ * shortcut: picks by stat and cost, not by damage; replace with the optimizer's results (NOTES Phase 3).
+ */
+export function mockTopBuilds(items: Item[], locked: string[], stat: 'ad' | 'ap', count = 3, size = 6): string[][] {
+  const pool = items
+    .filter((i) => i.completed && (i.stats[stat] ?? 0) > 0 && !locked.includes(i.id))
+    .sort((a, b) => b.cost - a.cost || a.name.localeCompare(b.name));
+  const free = size - locked.length;
+  return Array.from({ length: count }, (_, n) => [...locked, ...pool.slice(n, n + free).map((i) => i.id)])
+    .filter((b) => b.length === size);
+}
+
+// shortcut: assumes the Data Dragon version equals the patch (true for 16.24.1); read it from the manifest if they ever differ.
+export const iconUrl = (patch: string, kind: 'item' | 'champion', id: string) =>
+  `https://ddragon.leagueoflegends.com/cdn/${patch}/img/${kind}/${id}.png`;
 
 export interface BarPart { hit: number; type: DamageType; from: number; width: number }
 export interface BarLayout {
@@ -47,11 +76,11 @@ export interface BarLayout {
 
 /**
  * The HP bar read left to right in combo order: health already missing, then each hit's damage by type.
- * Positions are fractions of the track, which is max HP or longer when the combo overkills.
+ * Positions are fractions of the track, which is max HP or longer when the combo (or a compared total, `fit`) overkills.
  */
-export function barLayout(hits: Hit[], maxHp: number, currentHp: number): BarLayout {
+export function barLayout(hits: Hit[], maxHp: number, currentHp: number, fit = 0): BarLayout {
   const missing = maxHp - currentHp;
-  const end = Math.max(maxHp, missing + hits.reduce((a, h) => a + h.total, 0));
+  const end = Math.max(maxHp, missing + Math.max(fit, hits.reduce((a, h) => a + h.total, 0)));
   const parts: BarPart[] = [];
   let x = missing;
   hits.forEach((h, i) => {

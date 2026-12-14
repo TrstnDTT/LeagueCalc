@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Hit } from '../engine/handlers/types.ts';
 import type { Champion, Item } from '../engine/types.ts';
-import { assumptionUnverified, barLayout, bySourceLabel, hitLabel, killStatus, passiveIgnored } from './result.ts';
+import { assumptionUnverified, barLayout, bySource, hitLabel, killStatus, mockTopBuilds, passiveIgnored, pctOf } from './result.ts';
 
 const hit = (step: number, source: string, physical = 0, magic = 0, tru = 0): Hit => {
   const dealt = { physical, magic, true: tru };
@@ -10,7 +10,7 @@ const hit = (step: number, source: string, physical = 0, magic = 0, tru = 0): Hi
 const champion = { abilities: { P: { name: 'Get Excited!' }, Q: { name: 'Switcheroo!' }, W: { name: 'Zap!' } } } as unknown as Champion;
 const item = (id: string, values: Record<string, number>): Item => ({ id, name: `Item ${id}`, cost: 0, completed: true, stats: {}, values });
 
-describe('hitLabel and bySourceLabel', () => {
+describe('hitLabel and bySource', () => {
   const steps = ['Q', 'auto', 'W'] as const;
   const hits = [hit(1, 'Q', 100), hit(1, 'item:3071', 10), hit(2, 'W', 50), hit(2, 'P', 0, 5)];
   const label = (h: Hit) => hitLabel(h, [...steps], champion, [item('3071', {})]);
@@ -19,9 +19,11 @@ describe('hitLabel and bySourceLabel', () => {
     expect(hits.map(label)).toEqual(['Auto attack (Switcheroo!)', 'Item 3071', 'W Zap!', 'P Get Excited!']);
   });
 
-  it('sums per label in first-seen order', () => {
-    const more = [...hits, hit(1, 'Q', 30)];
-    expect(bySourceLabel(more, label)).toEqual([['Auto attack (Switcheroo!)', 130], ['Item 3071', 10], ['W Zap!', 50], ['P Get Excited!', 5]]);
+  it('sums per label and damage type in first-seen order', () => {
+    const more = [...hits, hit(1, 'Q', 30, 20)];
+    expect(bySource(more, label).map((r) => [r.label, r.dealt.physical, r.dealt.magic, r.total])).toEqual([
+      ['Auto attack (Switcheroo!)', 130, 20, 150], ['Item 3071', 10, 0, 10], ['W Zap!', 50, 0, 50], ['P Get Excited!', 0, 5, 5],
+    ]);
   });
 });
 
@@ -45,6 +47,13 @@ describe('barLayout', () => {
     expect(b.parts[0]).toEqual({ hit: 0, type: 'true', from: 0, width: 1 });
   });
 
+  it('lengthens the track to fit a larger compared total', () => {
+    // max 1000, current 800, own 100 damage, compared 1300: track 200 + 1300 = 1500, kill line at 1000/1500.
+    const b = barLayout([hit(0, 'Q', 100)], 1000, 800, 1300);
+    expect(b.killAt).toBeCloseTo(2 / 3);
+    expect(b.parts[0]).toEqual({ hit: 0, type: 'physical', from: 200 / 1500, width: 100 / 1500 });
+  });
+
   it('counts exactly lethal damage as a kill', () => {
     expect(killStatus(1500, 1500)).toEqual({ kills: true, status: 'kills, 0 overkill' });
     expect(killStatus(1499.4, 1500)).toEqual({ kills: false, status: '1 HP left' }); // 0.6 rounds to 1
@@ -64,5 +73,23 @@ describe('flags', () => {
     expect(assumptionUnverified('3 ticks: 3 s damage-over-time window at 1/s (tick rate assumed)')).toBe(true);
     expect(assumptionUnverified('max travel')).toBe(false);
     expect(assumptionUnverified('assumed: the enemy is Poisoned')).toBe(false);
+  });
+});
+
+describe('pctOf and mockTopBuilds', () => {
+  it('rounds damage to a whole percent of max HP', () => {
+    expect(pctOf(1583, 2140)).toBe('74%'); // 73.97
+    expect(pctOf(2500, 2000)).toBe('125%');
+  });
+
+  it('keeps locked items and fills by cost among items with the stat, shifting one per build', () => {
+    const pool = [
+      { ...item('a', {}), cost: 3000, stats: { ad: 50 } }, { ...item('b', {}), cost: 3200, stats: { ad: 40 } },
+      { ...item('c', {}), cost: 2800, stats: { ad: 30 } }, { ...item('d', {}), cost: 3500, stats: { ap: 90 } },
+      { ...item('e', {}), cost: 1000, stats: { ad: 10 }, completed: false },
+    ];
+    // AD items by cost: b 3200, a 3000, c 2800. Locked c, size 3: build 1 = c, b, a; build 2 = c, a (too short, dropped).
+    expect(mockTopBuilds(pool, ['c'], 'ad', 2, 3)).toEqual([['c', 'b', 'a']]);
+    expect(mockTopBuilds(pool, [], 'ad', 2, 2)).toEqual([['b', 'a'], ['a', 'c']]);
   });
 });

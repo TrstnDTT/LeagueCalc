@@ -7,11 +7,11 @@ import { stepKey } from './result.ts';
 const KINDS = ['auto', 'Q', 'W', 'E', 'R'] as const;
 const letter = (k: string) => (k === 'auto' ? 'A' : k);
 
-export function ComboStrip({ champion, steps, onChange }: { champion: Champion; steps: ComboStep[]; onChange: (s: ComboStep[]) => void }) {
+export function ComboStrip({ champion, steps, onChange }: { champion?: Champion; steps: ComboStep[]; onChange: (s: ComboStep[]) => void }) {
   const keys = useRef<(HTMLButtonElement | null)[]>([]);
   const firstAdd = useRef<HTMLButtonElement>(null);
   const focusAfter = useRef<number | null>(null);
-  const name = (k: string) => (k === 'auto' ? 'Auto attack' : `${k} ${champion.abilities[k as 'Q'].name}`);
+  const name = (k: string) => (k === 'auto' ? 'Auto attack' : `${k} ${champion?.abilities[k as 'Q'].name ?? ''}`.trim());
 
   // Keep focus on the step the keyboard just moved, or on its neighbour after a removal (the first Add key once none is left).
   useEffect(() => {
@@ -41,7 +41,7 @@ export function ComboStrip({ champion, steps, onChange }: { champion: Champion; 
   return (
     <section className="combo" aria-labelledby="combo-title">
       <div className="combo-head">
-        <h2 id="combo-title">Combo</h2>
+        <h3 id="combo-title">Combo</h3>
         <div className="add" role="group" aria-label="Add a step">
           <span className="muted">Add</span>
           {KINDS.map((k) => (
@@ -72,7 +72,7 @@ export function ComboStrip({ champion, steps, onChange }: { champion: Champion; 
             );
           })}
         </ol>
-      ) : <p className="empty">Add a step to see the damage.</p>}
+      ) : <p className="empty">No steps yet. Add Q, W, E, R or an auto attack.</p>}
       <p className="hint">On a step: Alt + ← → moves it, Delete or Backspace removes it.</p>
     </section>
   );

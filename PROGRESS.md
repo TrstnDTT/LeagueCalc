@@ -175,3 +175,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: NOTES next step ("percent value" blockers). 42 of the 50 were shares of the target's health written with a % sign.
 - Verified: typecheck clean, lint clean, 162 tests pass. Garen, Lux, Jinx rebuild byte-identical to `public/data`. Scan of all 70 health-share tokens: 69 resolve with plausible rank-1 shares (Gragas W 7%, Garen R 25% missing, Xin Zhao R 15% current, Fiddlesticks Q feared 8%); reviewer agent found no 100x or max/missing/current errors. Coverage 44 -> 57 automatic, 93 -> 80 need work, "percent value" 50 -> 8. Reviewer findings fixed: real-data test for Garen R / Jinx R shares, 100% check on the product of a part's factors and the sum of parts, x100 multiplier not treated as a percent formula, tests for level/stat scaling and formula chains.
 - Next / open questions: the 8 remaining are multipliers or other units' health (need handlers). Next candidates: "no damage type" (28) or "formula part" (23).
+
+## 2026-12-14 18:43 - UI redesign merged to main
+- Changed: merged main (tooling, CLAUDE.md session rules, ROADMAP.md) into the redesign branch, no conflicts; `NOTES.md` (Phase 4 redesign in Done, step 0 updated, "Frontend > UI structure and design" rewritten for the redesigned page); `ROADMAP.md` Phase 4 (direction pick and redesign main screen ticked, 3/7).
+- Why: take over the Phase 4 redesign (PR #1, branch `ui`) and get it onto main.
+- Verified: typecheck clean, lint clean, 170 tests pass, `npm run build` ok. Not re-checked in the browser this session.
+- Next / open questions: user test of the redesigned page; then engine requests, per-hit choice UI, `dotWindow` input.

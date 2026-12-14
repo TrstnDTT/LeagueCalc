@@ -175,3 +175,39 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: NOTES next step ("percent value" blockers). 42 of the 50 were shares of the target's health written with a % sign.
 - Verified: typecheck clean, lint clean, 162 tests pass. Garen, Lux, Jinx rebuild byte-identical to `public/data`. Scan of all 70 health-share tokens: 69 resolve with plausible rank-1 shares (Gragas W 7%, Garen R 25% missing, Xin Zhao R 15% current, Fiddlesticks Q feared 8%); reviewer agent found no 100x or max/missing/current errors. Coverage 44 -> 57 automatic, 93 -> 80 need work, "percent value" 50 -> 8. Reviewer findings fixed: real-data test for Garen R / Jinx R shares, 100% check on the product of a part's factors and the sum of parts, x100 multiplier not treated as a percent formula, tests for level/stat scaling and formula chains.
 - Next / open questions: the 8 remaining are multipliers or other units' health (need handlers). Next candidates: "no damage type" (28) or "formula part" (23).
+
+## 2026-12-14 18:30 - UI redesign step 2: direction A main screen (branch ui)
+- Changed (worktree `../LeagueCalc-ui`, branch `ui`): `src/ui/tokens.css`, `src/index.css`, `src/App.tsx`; new `src/ui/fuzzy.ts` (+test), `Search.tsx`, `ItemSlots.tsx`, `Builds.tsx`; rewritten `form.ts`, `result.ts` (+tests), `Result.tsx`, `HpBar.tsx`, `AttackerPanel.tsx`, `TargetPanel.tsx`, `controls.tsx`; `ItemsPanel.tsx` removed. Main checkout: `.claude/launch.json` "ui" config (port 5176). No engine or data files touched.
+- Why: user picked direction A and a worktree.
+- Verified: in the worktree typecheck clean, lint clean, 162 tests pass, build ok. Browser pane: result on first load (Garen 11 vs Lux 11: 997 = 69% of 1,449); fuzzy item search, lock, pin, compare; empty combo, invalid target level, forced champion load failure + Retry; 375 px mobile without horizontal scroll; no console errors. Not checked: screen reader pass, disclaimer wording against Riot's page.
+- Next / open questions: user test.
+
+## 2026-12-14 18:40 - Commit UI redesign on ui
+- Changed: committed the step 2 UI files as 9fdc3e6 on branch `ui` (only `src/` UI files). Re-added this and the step 2 entry here and in NOTES: they were lost when main's NOTES/PROGRESS were committed from another session's copy.
+- Why: user asked to commit on the ui branch.
+- Verified: worktree `git status` clean after the commit; the checks above ran on exactly these files.
+- Next / open questions: push and merge into main not done; `.claude/launch.json` "ui" config is uncommitted on main.
+
+## 2026-12-14 18:50 - PR for the UI redesign
+- Changed: merged origin/main (4f23ca5) into `ui` as eafcf2e, keeping the redesigned `src/App.tsx` (its per-id loader already never refetches a loaded champion); pushed `ui`; opened PR #1 into main, ready for review.
+- Why: user chose Create PR.
+- Verified: after the merge, typecheck and lint clean, 162 tests pass, build ok; GitHub reports the PR mergeable with no CI checks run (the CI workflow commit dfea04c is on local main, not on origin).
+- Next / open questions: review and merge PR #1; local main has 3 unpushed commits (73f4d66, dfea04c, 077ab9d) that also touch NOTES/PROGRESS.
+
+## 2026-12-14 18:36 - "Your move" line in every reply
+- Changed: CLAUDE.md: every reply ends with "**Your move:** <best next action for the user>".
+- Why: user wants their next step stated every time.
+- Verified: n/a (instruction only).
+- Next / open questions: CLAUDE.md change uncommitted.
+
+## 2026-12-14 18:55 - Push main
+- Changed: pushed local main to origin (fast-forward 4f23ca5..077ab9d: 73f4d66, dfea04c, 077ab9d). Uncommitted NOTES/PROGRESS/launch.json edits stay local.
+- Why: user asked to push local main.
+- Verified: `git status` shows main even with origin/main.
+- Next / open questions: review and merge PR #1.
+
+## 2026-12-14 18:37 - Commit and push "Your move" rule
+- Changed: committed CLAUDE.md (96ac025); pushed main to origin.
+- Why: user asked.
+- Verified: main even with origin/main.
+- Next / open questions: first CI run result.

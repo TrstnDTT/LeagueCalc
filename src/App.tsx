@@ -19,6 +19,8 @@ export default function App() {
   const [champion, setChampion] = useState<Champion>();
   const [loadError, setLoadError] = useState<string>();
   const [form, setForm] = useState<FormState>(initialForm);
+  // The live region reads a load error once, when it appears; later form edits read only the new total.
+  const [errorFresh, setErrorFresh] = useState(false);
 
   useEffect(() => {
     loadManifest()
@@ -36,7 +38,7 @@ export default function App() {
     let live = true;
     loadChampion(manifest, pick.id)
       .then((c) => { if (live) { setChampion(c); setLoadError(undefined); } })
-      .catch((e: Error) => live && setLoadError(e.message));
+      .catch((e: Error) => { if (live) { setErrorFresh(true); setLoadError(e.message); } });
     return () => { live = false; };
   }, [manifest, pick]);
 
@@ -45,8 +47,9 @@ export default function App() {
   // Only before the first champion: later switches keep the form mounted (and focused) while the next one loads.
   if (!manifest || !champion) return <main className="page"><p className="muted">Loading game data…</p></main>;
 
-  const set: SetForm = (patch) => setForm((f) => ({ ...f, ...patch }));
-  const setTarget = (patch: Partial<FormState['target']>) => setForm((f) => ({ ...f, target: { ...f.target, ...patch } }));
+  const edit = (next: (f: FormState) => FormState) => { setErrorFresh(false); setForm(next); };
+  const set: SetForm = (patch) => edit((f) => ({ ...f, ...patch }));
+  const setTarget = (patch: Partial<FormState['target']>) => edit((f) => ({ ...f, target: { ...f.target, ...patch } }));
 
   const currentHp = form.target.currentHp ?? form.target.maxHp;
   let result: ComboResult | undefined;
@@ -61,7 +64,7 @@ export default function App() {
   }
   const error = [loadError, formError].filter(Boolean).join(' ');
   const totalText = result && `${fmt(result.total)} damage, ${killStatus(result.total, currentHp).status}`;
-  // Shown next to the dropdown, which keeps the loaded champion until the picked one arrives.
+  // While a pick loads, the dropdown shows it and a note says so; on failure the dropdown goes back to the loaded champion.
   const loading = pick && pick.id !== champion.id && !loadError ? manifest.champions.find((c) => c.id === pick.id)?.name : undefined;
 
   return (
@@ -74,7 +77,7 @@ export default function App() {
 
       <div className="layout">
         <section className="inputs" aria-label="Inputs">
-          <AttackerPanel manifest={manifest} championId={champion.id} onChampion={(id) => { setLoadError(undefined); setPick({ id }); }} loading={loading} champion={champion} form={form} set={set} />
+          <AttackerPanel manifest={manifest} championId={loading && pick ? pick.id : champion.id} onChampion={(id) => { setLoadError(undefined); setPick({ id }); }} loading={loading} champion={champion} form={form} set={set} />
           <ItemsPanel items={items} itemIds={form.itemIds} set={set} />
           <TargetPanel target={form.target} setTarget={setTarget} />
         </section>
@@ -82,7 +85,9 @@ export default function App() {
         <section className="output" aria-label="Result">
           <ComboStrip champion={champion} steps={form.steps} onChange={(steps) => set({ steps })} />
           {/* The page's only live region, always mounted so screen readers announce the total again after an error clears. */}
-          <p className="sr-only" aria-live="polite">{[loadError, formError ?? totalText].filter(Boolean).join(' ')}</p>
+          <p className="sr-only" aria-live="polite">
+            {loading ? `Loading ${loading}…` : loadError && errorFresh ? loadError : formError ?? totalText}
+          </p>
           {error && <p className="error">{error}</p>}
           {result && (
             <Result result={result} champion={champion} items={items} steps={form.steps}

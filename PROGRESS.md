@@ -122,8 +122,20 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Verified: typecheck clean, lint clean, 141 tests pass (includes the other session's tests), `npm run build` ok. Browser pane: Lux delayed 1 s -> "Loading Lux…" with the dropdown on Garen, then Lux 797; Lux forced to 500 -> live region "load error + 1,357 damage, 643 HP left", Q rank 4 updates it to 1,334; picking Jinx (delayed) clears the error and shows "Loading Jinx…", then 509; empty combo with W rank 9 -> "Jinx level 18: W rank must be 0..5, got 9"; hint text includes Backspace.
 - Next / open questions: user test; commit when asked. Re-picking the already loaded champion cannot clear a load error, because a native select fires no change for the same value.
 
+## 2026-12-14 - Commit and push UI fixes
+- Changed: committed reviewer findings 1-7 as b577678; pushed main to origin (a10d0b6..b577678, includes eb587e3 and the other session's e8f5d5b).
+- Why: user asked to commit and push.
+- Verified: `git status` shows main even with origin/main after the push; checks as in the previous entry.
+- Next / open questions: user test of the page; next UI work (per-hit choices, `dotWindow` input) not started.
+
 ## 2026-12-14 15:50 - Passive damage types from the string table; health shares (uncommitted)
 - Changed: `src/data/cdragon/adapter.ts` (`RawChampion.strings`, `stringKeys()`, passive hits from the string table text, health-share tokens -> `targetHealth` parts via `ofHealth()` or unresolved); `src/engine/types.ts`, `formula.ts`, `src/data/schema.ts` (`times` on target-health parts); `src/data/overrides.ts` (Lux P override removed); `scripts/data-update.ts` (downloads the string table, keeps passive entries, fixtures keep them and the tooltip key); `scripts/coverage.ts` (same tooltip checks for passives, per-token check from token to next token); all fixtures regenerated; `src/data/build.test.ts` (10 tests); `COVERAGE.md`, `NOTES.md`.
 - Why: NOTES next step (string table for passives). The health-share fix is a pre-existing bug found on the way: 49 "@X@ max Health" tokens were counted as flat damage (Vi W, Malzahar R).
 - Verified: typecheck clean, lint clean, 149 tests pass. Hand-computed: Malzahar R 10% / 22.5% with 100 AP, Vi W 7.5% with 100 bonus AD, Aatrox P 4% -> 10% by level, Riven P 30% AD at level 1; Lux P values unchanged (70 / 235.5). Garen, Lux, Jinx rebuild byte-identical to `public/data`. Coverage 32 -> 44 automatic, 8 -> 9 covered (Ambessa), "no damage type" 103 -> 28. Corki, Jarvan IV, Jhin, Wukong, Renata left "automatic" because their passives (or Wukong R's health share) are now checked. All 70 health-share tokens checked by script: none means the caster's own health. Reviewer agent: code sound; fixed its findings (docs, coverage slice, error location, tests).
 - Next / open questions: next step choice: separateHits entries (86) or "percent value" blockers (50).
+
+## 2026-12-14 - Reviewer findings 1-5 on b577678
+- Changed: `src/App.tsx` (live region reads "Loading <champion>…" during a switch, a new load error once, then the form error or the total; `errorFresh` state cleared on any form edit; dropdown shows the picked champion while it loads, the loaded one otherwise); `src/ui/form.test.ts` (rank test uses four different ranks); NOTES.md Frontend lines for loading, Backspace and the live region.
+- Why: reviewer agent findings 1-5; the user approved the dropdown following the pick (5). 6 is covered by this NOTES update, 7 (error text built twice) became moot because the live text now differs from the visible error.
+- Verified: typecheck clean, lint clean, 149 tests pass (includes the other session's tests), `npm run build` ok. Browser pane: Lux delayed 1 s -> dropdown Lux, note and live "Loading Lux…"; picking Garen during the load cancels it (still Garen 1,357 after the Lux response); Lux forced to 500 -> dropdown Garen, live reads the error, Q rank 4 then reads only "1,334 damage, 666 HP left" while the error stays visible; retry Lux loads 797 and clears the error.
+- Next / open questions: user test of the page; commit when asked.

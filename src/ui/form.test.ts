@@ -19,7 +19,7 @@ describe('toComboInput', () => {
   });
 
   it('keeps each rank on its own ability', () => {
-    expect(toComboInput(form({ ranks: { Q: 1, W: 2, E: 3, R: 1 } }), champion, items).ranks).toEqual({ Q: 1, W: 2, E: 3, R: 1 });
+    expect(toComboInput(form({ ranks: { Q: 1, W: 2, E: 3, R: 4 } }), champion, items).ranks).toEqual({ Q: 1, W: 2, E: 3, R: 4 });
   });
 
   it('passes a set current HP through', () => {

@@ -617,8 +617,14 @@ describe('tooltip references and includes', () => {
     expect(hits.map((h) => [h.id, !!h.condition, !!h.repeat])).toEqual([['Base', false, false], ['spell.ZyraP:PlantDamage', true, false], ['spell.ZyraP:Tick', false, true]]);
   });
 
-  it('"@X@ Attack Damage" in a damage tag is a stat gain, not a hit (Gnar P, Riven R)', () => {
-    expect(effectsFromTooltip('gains <physicalDamage>@Base@ Attack Damage</physicalDamage> and <physicalDamage>@Base@ bonus AD</physicalDamage>', ctx)).toEqual([]);
+  it('"@X@ Attack Damage" in a damage tag is a stat gain, not a hit (Gnar P, Riven R, Trundle Q)', () => {
+    expect(effectsFromTooltip('gains <physicalDamage>@Base@ Attack Damage</physicalDamage> and <physicalDamage>@Base@ bonus AD</physicalDamage> and <physicalDamage>@Base*-1@ Attack Damage</physicalDamage>', ctx)).toEqual([]);
+  });
+
+  it('a percent token before "AD" is a scaling, not a stat gain, and stays unresolved', () => {
+    expect(effectsFromTooltip('<physicalDamage>@Base*100@% bonus AD</physicalDamage>', ctx)).toEqual([
+      { id: 'Base', damageType: 'physical', parts: [], unresolved: 'percentage token @Base*100@%' },
+    ]);
   });
 
   it('an included tooltip resolves its tokens against this spell (Gangplank Q)', () => {

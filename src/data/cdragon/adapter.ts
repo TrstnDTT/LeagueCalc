@@ -307,7 +307,8 @@ export function effectsFromTooltip(text: string, ctx: SpellContext): DraftEffect
       const calcName = Object.keys(ctx.calcs).find((k) => k.toLowerCase() === id.toLowerCase());
       // "@X@ max Health" / "@X@ of the target's missing Health": a share of the target's health, not flat damage.
       const after = tag[2].slice(tok.index + text.length);
-      if (AD_STAT_RE.test(after)) continue;
+      // "@X@ AD" and "@X*-1@ AD" (Trundle Q) are stat gains; "@Ratio*100@% bonus AD" is a scaling and must stay unresolved.
+      if (!pct && AD_STAT_RE.test(after)) continue;
       const health = after.match(HEALTH_SHARE_RE);
       // "@spell.PantheonQ:HoldDamageCalc@" in Pantheon R: a value of another spell, at that spell's rank. Not modeled; an override must say what it is.
       if (id.includes(':')) out.set(id, { id, damageType, parts: [], unresolved: `another spell's value ${text}` });

@@ -229,3 +229,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: user asked, so new worktree sessions pick up the rules.
 - Verified: git show --stat lists only those 3 files.
 - Next / open questions: not pushed; first worktree session is the real test of auto-merge and titles.
+
+## 2026-12-14 18:40 - Session branch `backend`; review fixes for "no damage type"
+- Changed: committed the leftover "no damage type" work on new branch `backend` (worktree `.claude/worktrees/backend`; main's `.claude/launch.json` "ui" config left for the UI session). Review fixes: `adapter.ts` a "%" token before "AD" stays unresolved instead of being skipped as a stat gain; `scripts/coverage.ts` "unused formula" matches formula names ignoring case (Caitlyn W, Aurora Q were false hints) and its `use` helper renamed (lint took it for a React hook); 1 test; `COVERAGE.md`; NOTES stale lines (includes, tooling, Elise R).
+- Why: user asked for a session branch and a reviewer pass on the uncommitted work.
+- Verified: typecheck, lint, 173 tests, build (see merge). Coverage unchanged except the 2 dropped false hints (58 abilities). Trundle Q "@SappedAD*-1@ Attack Damage" and Yone P "@YoneCritToAD*.01@ Bonus AD" checked: stat gains, still skipped.
+- Next / open questions: reviewer lows left as notes (include depth cap, coarse `notDamage` stale check). Next: "unused formula" pass.

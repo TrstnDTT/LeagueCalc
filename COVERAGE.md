@@ -11,7 +11,7 @@ Each ability is split into hits from its tooltip wording (src/data/cdragon/struc
 | | Champions |
 |---|---|
 | Resolve automatically | 63 |
-| Already covered with overrides/handlers | 32 (Ambessa, Anivia, Akali, Aphelios, Darius, Ekko, Fizz, Garen, Ivern, Jinx, Leblanc, Lucian, Lulu, Lux, Malphite, Malzahar, MissFortune, Nautilus, Nilah, Renata, Sejuani, Shaco, Taliyah, Sylas, Swain, Talon, TwistedFate, Velkoz, Viktor, Zac, Ziggs, Zoe) |
+| Already covered with overrides/handlers | 32 (Anivia, Ambessa, Akali, Aphelios, Darius, Ekko, Fizz, Garen, Ivern, Jinx, Leblanc, Lucian, Lulu, Malzahar, Malphite, Lux, MissFortune, Nautilus, Nilah, Renata, Sejuani, Shaco, Swain, Taliyah, Talon, Sylas, TwistedFate, Velkoz, Viktor, Zac, Ziggs, Zoe) |
 | Need overrides or handlers | 78 |
 | Total | 173 |
 
@@ -150,8 +150,8 @@ Blocking = must be fixed before the champion can be shipped. Hints = likely need
 | Yorick | 2 | 1 | **E** unused formula: Calc_MinimumDamage, Calc_MonsterCapDamage (other form, recast, crit or minion variant?)<br>**R** several hits: RMarkDamagePercent after YorickBigGhoulDamage: no condition or "per second" wording<br>**P** no damage type: formula(s) YorickPassiveGhoulDamage, AOEDamageModifier but no damage tag in the passive text |
 | Yuumi | 2 | 1 | **R** unused formula: TotalSingleTargetDamage (other form, recast, crit or minion variant?)<br>**Q** ranks: 6 ranks instead of 5<br>**Q** several hits: OnHitDamageCalc after TotalMissileDamage: no condition or "per second" wording |
 | Zed | 2 | 1 | **P** unused formula: TotalDamage, FinalDamage (other form, recast, crit or minion variant?)<br>**Q** several hits: PassThroughDamage after TotalDamage: no condition or "per second" wording<br>**P** percent value: @MaxHPDamage@ in "@MaxHPDamage@ max Health magic damage" |
+| Caitlyn | 2 | 2 | **Q** unused formula: SecondaryDamage (other form, recast, crit or minion variant?)<br>**P** unused formula: HeadShotMinionBonusDamage (other form, recast, crit or minion variant?)<br>**P** other spell: @spell.CaitlynW:HeadshotBonusDamage@ in "@spell.CaitlynW:HeadshotBonusDamage@ physical damage"<br>**P** several hits: spell.CaitlynW:HeadshotBonusDamage after HeadShotBonusDamage: no condition or "per second" wording |
 | Galio | 2 | 2 | **Q** unused formula: SuperQMonsterMaxDamageTotal (other form, recast, crit or minion variant?)<br>**W** unused formula: MagicDamageReduction, PhysicalDamageReduction (other form, recast, crit or minion variant?)<br>**Q** several hits: PercentSuperQDamageTT after QMissileDamage: no condition or "per second" wording<br>**E** several hits: PVEDamage after TotalDamage: no condition or "per second" wording |
-| Caitlyn | 2 | 3 | **Q** unused formula: SecondaryDamage (other form, recast, crit or minion variant?)<br>**W** unused formula: HeadShotBonusDamage (other form, recast, crit or minion variant?)<br>**P** unused formula: HeadShotMinionBonusDamage (other form, recast, crit or minion variant?)<br>**P** other spell: @spell.CaitlynW:HeadshotBonusDamage@ in "@spell.CaitlynW:HeadshotBonusDamage@ physical damage"<br>**P** several hits: spell.CaitlynW:HeadshotBonusDamage after HeadShotBonusDamage: no condition or "per second" wording |
 | Gwen | 2 | 3 | **Q** unused formula: MaxDamage (other form, recast, crit or minion variant?)<br>**R** unused formula: MaxDamage (other form, recast, crit or minion variant?)<br>**P** unused formula: MonsterDamageCap, ExecuteDamage (other form, recast, crit or minion variant?)<br>**Q** several hits: FinalSwipeDamage after MiniSwipeDamage: no condition or "per second" wording<br>**R** several hits: TotalDamage3; TotalDamage5 after TotalDamage: no condition or "per second" wording |
 | Pantheon | 2 | 3 | **W** unused formula: DamageCalc (other form, recast, crit or minion variant?)<br>**E** unused formula: EmpoweredDamageCalc (other form, recast, crit or minion variant?)<br>**R** unused formula: MinDamage (other form, recast, crit or minion variant?)<br>**R** other spell: @spell.PantheonQ:HoldDamageCalc@ in "@spell.PantheonQ:HoldDamageCalc@ physical damage"<br>**R** several hits: DamageCalc after spell.PantheonQ:HoldDamageCalc: no condition or "per second" wording |
 | Fiora | 3 | 0 | **Q** missing value: BADRatio<br>**E** percent value: @AttackTwopercentTAD*100@% in "@AttackTwopercentTAD*100@% damage"<br>**R** other spell: @spell.FioraPassive:RDamageTotal@ in "@spell.FioraPassive:RDamageTotal@ max Health true damage" |
@@ -176,15 +176,14 @@ Blocking = must be fixed before the champion can be shipped. Hints = likely need
 
 ## Resolve automatically (63)
 
-No hints (31): Alistar, Braum, Cassiopeia, Evelynn, JarvanIV, Jhin, Kalista, Karthus, Kayle, Khazix, Leona, Nami, Neeko, Olaf, Orianna, Rakan, Renekton, Riven, Sion, Soraka, Taric, Teemo, Trundle, Tryndamere, Urgot, Vayne, Veigar, Vladimir, Warwick, Xerath, Zilean
+No hints (32): Alistar, Aurora, Braum, Cassiopeia, Evelynn, JarvanIV, Jhin, Kalista, Karthus, Kayle, Khazix, Leona, Nami, Neeko, Olaf, Orianna, Rakan, Renekton, Riven, Sion, Soraka, Taric, Teemo, Trundle, Tryndamere, Urgot, Vayne, Veigar, Vladimir, Warwick, Xerath, Zilean
 
-With hints, probably need a handler (32):
+With hints, probably need a handler (31):
 
 | Champion | Hints |
 |---|---|
 | Aatrox | **Q** unused formula: QMinionDamage (other form, recast, crit or minion variant?)<br>**P** unused formula: MonsterDamageCap (other form, recast, crit or minion variant?) |
 | Annie | **R** unused formula: TibbersAADamage (other form, recast, crit or minion variant?) |
-| Aurora | **Q** unused formula: Damage (other form, recast, crit or minion variant?) |
 | Azir | **W** unused formula: SecondaryTargetDamageMod (other form, recast, crit or minion variant?) |
 | Draven | **R** unused formula: RPassiveTrueDamage (other form, recast, crit or minion variant?) |
 | Ezreal | **R** unused formula: DamageMinionMonster (other form, recast, crit or minion variant?) |

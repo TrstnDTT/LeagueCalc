@@ -50,13 +50,14 @@ function analyze(raw: RawChampion): ChampionCoverage {
       if (!ab.hits.length) continue;
       const calcs = a.spells[ab.key].calcs;
       const used = new Set<string>();
-      const use = (n: string) => {
+      const markUsed = (n: string) => {
         if (used.has(n)) return;
         used.add(n);
         const json = JSON.stringify(calcs[n] ?? '');
-        for (const m of Object.keys(calcs)) if (json.includes(`"${m}"`)) use(m);
+        for (const m of Object.keys(calcs)) if (json.includes(`"${m}"`)) markUsed(m);
       };
-      for (const h of ab.hits) for (const v of h.variants) for (const e of v.effects) use(e.id);
+      for (const h of ab.hits) for (const v of h.variants) for (const e of v.effects)
+        markUsed(Object.keys(calcs).find((k) => k.toLowerCase() === e.id.toLowerCase()) ?? e.id); // tooltips may spell a formula in another case
       const notDamage = OVERRIDES.flatMap((o) => (o.champion === raw.id && o.notDamage?.key === ab.key ? o.notDamage.formulas : []));
       const unused = Object.keys(calcs).filter((n) => /damage/i.test(n) && !used.has(n) && !notDamage.includes(n));
       if (unused.length) add(ab.key, 'unused formula', `${unused.join(', ')} (other form, recast, crit or minion variant?)`, false);

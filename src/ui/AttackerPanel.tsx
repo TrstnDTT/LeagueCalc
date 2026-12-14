@@ -1,31 +1,46 @@
-import type { Champion, Manifest } from '../engine/types.ts';
-import { NumberField } from './controls.tsx';
-import type { FormState, SetForm } from './form.ts';
+import type { Champion, Item, Manifest } from '../engine/types.ts';
+import { ComboStrip } from './ComboStrip.tsx';
+import { Icon, NumberField } from './controls.tsx';
+import { maxRanks, standardRanks, type FormState, type SetForm } from './form.ts';
+import { ItemSlots } from './ItemSlots.tsx';
+import { Search } from './Search.tsx';
 
 const KEYS = ['Q', 'W', 'E', 'R'] as const;
 
-export function AttackerPanel({ manifest, championId, onChampion, loading, champion, form, set }: {
-  manifest: Manifest; championId: string; onChampion: (id: string) => void; loading?: string; champion: Champion; form: FormState; set: SetForm;
+export function AttackerPanel({ manifest, items, champion, form, set }: {
+  manifest: Manifest; items: Item[]; champion?: Champion; form: FormState; set: SetForm;
 }) {
+  const name = manifest.champions.find((c) => c.id === form.championId)?.name ?? form.championId;
+  const setLevel = (level: number) =>
+    set(form.ranksAuto && Number.isInteger(level) && level >= 1 && level <= 18 ? { level, ranks: standardRanks(level, maxRanks(champion)) } : { level });
+
   return (
-    <fieldset className="panel">
-      <legend>Attacker</legend>
-      <div className="row">
+    <section className="panel" aria-labelledby="you-title">
+      <h2 id="you-title">You</h2>
+      <div className="pick">
+        <Icon patch={manifest.patch} kind="champion" id={form.championId} name={name} size={44} />
         <label className="field grow">
           <span>Champion</span>
-          <select value={championId} onChange={(e) => onChampion(e.target.value)}>
-            {manifest.champions.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-          </select>
+          <Search label="Your champion" options={manifest.champions} value={name} onPick={(championId) => set({ championId })}
+            icon={(o) => <Icon patch={manifest.patch} kind="champion" id={o.id} name={o.name} size={24} />} />
         </label>
-        <NumberField label="Level" value={form.level} min={1} max={18} onChange={(level) => set({ level })} />
+        <NumberField label="Level" value={form.level} min={1} max={18} onChange={setLevel} className="field field-short" />
       </div>
-      {loading && <p className="muted loading">Loading {loading}…</p>}
-      <div className="row ranks">
+
+      <div className="ranks">
         {KEYS.map((k) => (
-          <NumberField key={k} label={`${k} rank`} value={form.ranks[k]} max={champion.abilities[k].maxRank}
-            onChange={(v) => set({ ranks: { ...form.ranks, [k]: v } })} />
+          <NumberField key={k} label={`${k} rank`} value={form.ranks[k]} max={champion?.abilities[k].maxRank}
+            onChange={(v) => set({ ranks: { ...form.ranks, [k]: v }, ranksAuto: false })} />
         ))}
+        {form.ranksAuto
+          ? <p className="hint ranks-note">Standard skill order</p>
+          : <button type="button" className="quiet ranks-note" onClick={() => set({ ranks: standardRanks(form.level, maxRanks(champion)), ranksAuto: true })}>Use standard order</button>}
       </div>
-    </fieldset>
+
+      <ItemSlots who="Your" patch={manifest.patch} items={items} ids={form.itemIds} onChange={(itemIds) => set({ itemIds })}
+        locked={form.locked} onLock={(locked) => set({ locked })} />
+
+      <ComboStrip champion={champion} steps={form.steps} onChange={(steps) => set({ steps })} />
+    </section>
   );
 }

@@ -20,8 +20,8 @@ Progress = (resolve automatically + covered with overrides/handlers) / all champ
 ## Phase 4: UI
 - [x] First page: combo calculator
 - [ ] User test of the first page
-- [ ] Pick a redesign direction (A Field instrument, B Bench sheet, C Broadcast)
-- [ ] Redesign: main screen with target champion, item search, builds, Data Dragon icons, disclaimer
+- [x] Pick a redesign direction (A Field instrument, B Bench sheet, C Broadcast)
+- [x] Redesign: main screen with target champion, item search, builds, Data Dragon icons, disclaimer
 - [ ] Engine requests for the UI (unverified flag, toggled-attack source, hit id)
 - [ ] Per-hit choice UI
 - [ ] `dotWindow` input

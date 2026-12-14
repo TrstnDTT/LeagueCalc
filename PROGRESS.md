@@ -271,3 +271,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: user asked.
 - Verified: main even with origin/main.
 - Next / open questions: first CI run result.
+
+## 2026-12-14 18:43 - UI redesign merged to main
+- Changed: merged main (tooling, CLAUDE.md session rules, ROADMAP.md) into the redesign branch (second merge for 2966087: NOTES/PROGRESS conflicts, both sides kept); `NOTES.md` (Phase 4 redesign in Done, step 0 updated, "Frontend > UI structure and design" rewritten for the redesigned page); `ROADMAP.md` Phase 4 (direction pick and redesign main screen ticked, 3/7).
+- Why: take over the Phase 4 redesign (PR #1, branch `ui`) and get it onto main.
+- Verified: typecheck clean, lint clean, 170 tests pass, `npm run build` ok. Not re-checked in the browser this session.
+- Next / open questions: user test of the redesigned page; then engine requests, per-hit choice UI, `dotWindow` input.

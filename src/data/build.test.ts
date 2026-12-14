@@ -248,6 +248,52 @@ describe('separateHits overrides (how an unclear separate hit lands)', () => {
     expect(() => mergeHigh(clash)).toThrow(/Calc_Damage_Low already has a version Calc_Damage_High/);
   });
 
+  const withOverrides = (id: string) => {
+    const a = adaptChampion(rawChampion(id));
+    for (const o of OVERRIDES.filter((x) => x.champion === id)) o.apply(a);
+    return a;
+  };
+  const sum = (effects: { id: string; damageType: 'physical' | 'magic' | 'true'; parts: Part[] }[], rank: number, stats: ChampionStats, target?: { maxHp: number; currentHp: number }) =>
+    effects.reduce((t, e) => t + effectValue(e, { rank, level: 1, stats, target }), 0);
+
+  it('partOf: Tahm Kench R base and max-health share are one hit; rank 1, 100 AP, 2000 max HP = 100 + (15% + 0.07% x 100) x 2000 = 540', () => {
+    const r = withOverrides('TahmKench').champion.abilities.R.hits;
+    expect(shape({ abilities: { R: { hits: r } } }, 'R')).toEqual([{ id: 'BaseDamage', versions: ['base'] }]);
+    const st = { base: {}, bonus: {}, total: { ap: 100 } } as unknown as ChampionStats;
+    expect(sum(r[0].variants[0].effects, 1, st, { maxHp: 2000, currentHp: 2000 })).toBeCloseTo(540, 3);
+  });
+
+  it('versionOf, two entries: Twisted Fate W cards; Gold rank 1 with 100 AD, 100 AP, 50% crit = (15 + 100 + 50) x (1 + 0.25 x 0.5) = 185.625', () => {
+    const w = withOverrides('TwistedFate').champion.abilities.W.hits;
+    expect(shape({ abilities: { W: { hits: w } } }, 'W')).toEqual([{ id: 'BlueDamage', versions: ['base', 'RedDamage', 'GoldDamage'], default: 'GoldDamage' }]);
+    const st = { base: {}, bonus: {}, total: { ad: 100, ap: 100, critChance: 0.5 } } as unknown as ChampionStats;
+    expect(sum(w[0].variants.find((v) => v.id === 'GoldDamage')!.effects, 1, st)).toBeCloseTo(185.625, 3);
+  });
+
+  it('partOf refuses a target that is itself or unclear, and a hit with a condition', () => {
+    const tahm = () => adaptChampion(rawChampion('TahmKench'));
+    const join = (a: ReturnType<typeof tahm>, partOf: string) => separateHits('TahmKench', 'R', 'test', { PercentHPDamage: { partOf } }).apply(a);
+    expect(() => join(tahm(), 'PercentHPDamage')).toThrow(/partOf PercentHPDamage must be another, already classified hit/);
+    const unclearBase = tahm();
+    unclearBase.champion.abilities.R.hits[0].unclear = 'test';
+    expect(() => join(unclearBase, 'BaseDamage')).toThrow(/must be another, already classified hit/);
+    const conditional = tahm();
+    conditional.champion.abilities.R.hits[1].condition = { label: 'x', default: true };
+    expect(() => join(conditional, 'BaseDamage')).toThrow(/hit PercentHPDamage has versions, a range, repeat or condition/);
+    expect(() => join(tahm(), 'Nope')).toThrow(/partOf Nope must be another, already classified hit/);
+    const repeating = tahm();
+    repeating.champion.abilities.R.hits[0].repeat = { ticksPerSecond: 1, tickRateFromData: false };
+    expect(() => join(repeating, 'BaseDamage')).toThrow(/BaseDamage repeats or has a condition, which PercentHPDamage would take on/);
+  });
+
+  it('partOf into a hit with several versions: every version gets the effect', () => {
+    const a = adaptChampion(rawChampion('TahmKench'));
+    const base = a.champion.abilities.R.hits[0];
+    base.variants.push({ id: 'Other', effects: [...base.variants[0].effects] });
+    separateHits('TahmKench', 'R', 'test', { PercentHPDamage: { partOf: 'BaseDamage' } }).apply(a);
+    expect(base.variants.map((v) => v.effects.map((e) => e.id))).toEqual([['BaseDamage', 'PercentHPDamage'], ['BaseDamage', 'PercentHPDamage']]);
+  });
+
   it('stale or wrong entries fail loudly', () => {
     const annie = () => adaptChampion(rawChampion('Annie'));
     expect(() => separateHits('Annie', 'R', 'test', { TibbersAuraDamage: { always: true } }).apply(annie()))

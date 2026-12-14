@@ -11,6 +11,11 @@ function shapesOf(id: string, key: string) {
 }
 
 describe('hitShapes (tooltip wording -> hits)', () => {
+  it('a version "instead to structures" is dropped like a minion-only one (Ziggs P wording)', () => {
+    const tt = 'next Attack deals an additional <magicDamage>@TotalDamage@ magic damage</magicDamage>. It deals <magicDamage>@StructureDamage@ damage</magicDamage> instead to structures.';
+    expect(hitShapes(tt, ['TotalDamage', 'StructureDamage'])).toEqual([{ id: 'TotalDamage', effects: ['TotalDamage'], variants: [], unclear: false }]);
+  });
+
   it('Veigar R "between Min and Max … missing Health … below 33% Health": one hit, missing-health range', () => {
     expect(shapesOf('Veigar', 'r')).toEqual([{
       id: 'MinDamage', effects: ['MinDamage'], variants: [{ id: 'max', effects: ['MaxDamage'] }],

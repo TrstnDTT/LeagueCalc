@@ -11,16 +11,16 @@ Each ability is split into hits from its tooltip wording (src/data/cdragon/struc
 | | Champions |
 |---|---|
 | Resolve automatically | 44 |
-| Already covered with overrides/handlers | 9 (Anivia, Ambessa, Garen, Ivern, Jinx, Malphite, Malzahar, Lux, Swain) |
-| Need overrides or handlers | 120 |
+| Already covered with overrides/handlers | 36 (Anivia, Ambessa, Akali, Caitlyn, Darius, Ekko, Garen, Ivern, Jinx, Leblanc, Lucian, Malphite, Lulu, Lux, Malzahar, MissFortune, Nautilus, Nilah, Nocturne, Pantheon, Renata, Sejuani, Shaco, Sona, Swain, Sylas, TahmKench, Taliyah, Talon, TwistedFate, Velkoz, Viktor, Zeri, Ziggs, Zac, Zoe) |
+| Need overrides or handlers | 93 |
 | Total | 173 |
 
 Blocking issues by kind, across champions that need work:
 
 | Kind | Issues |
 |---|---|
-| several hits | 86 |
 | percent value | 50 |
+| several hits | 48 |
 | no damage type | 28 |
 | formula part | 23 |
 | missing value | 12 |
@@ -88,21 +88,19 @@ Blocking issues by kind, across champions that need work:
 | 29 | **unknown** | 1: Pyke | 6 | Pyke |
 | 31 | **unknown** | – | 3 | Urgot |
 
-## Champions that need work (120, least work first)
+## Champions that need work (93, least work first)
 
 Blocking = must be fixed before the champion can be shipped. Hints = likely needs a handler but does not stop the build.
 
 | Champion | Blocking | Hints | What is missing |
 |---|---|---|---|
 | Ahri | 1 | 0 | **R** missing value: rAPCoefficient |
-| Akali | 1 | 0 | **E** several hits: E2DamageCalc after E1Damage: no condition or "per second" wording |
 | Ashe | 1 | 0 | **P** no damage type: formula(s) DamageBonus but no damage tag in the passive text |
 | Blitzcrank | 1 | 0 | **R** formula part: AbilityResourceByCoefficientCalculationPart |
-| Caitlyn | 1 | 0 | **Q** several hits: SecondaryDamage after InitialDamage: no condition or "per second" wording |
 | Diana | 1 | 0 | **R** missing value: MultiHitAmp |
-| Ekko | 1 | 0 | **Q** several hits: RecallDamage after InitialDamage: no condition or "per second" wording |
 | Fizz | 1 | 0 | **P** no damage type: formula(s) DamageReductionCalc, MonsterDamageReductionCalc but no damage tag in the passive text |
 | Gragas | 1 | 0 | **W** percent value: @MaxHPPercentDamage@% in "@MaxHPPercentDamage@% max Health magic damage" |
+| Graves | 1 | 0 | **P** several hits: MultiBulletDamage after SingleBulletDamage: no condition or "per second" wording |
 | Illaoi | 1 | 0 | **Q** no damage type: formula(s) TentacleDamageTotal, DamageIncreaseTooltip but no damage tag in the tooltip |
 | Janna | 1 | 0 | **P** stat code: unknown code 7 |
 | JarvanIV | 1 | 0 | **P** percent value: @TooltipCurrentHealthDamage*100@% in "@TooltipCurrentHealthDamage*100@% current Health physical da" |
@@ -117,36 +115,21 @@ Blocking = must be fixed before the champion can be shipped. Hints = likely need
 | KSante | 1 | 0 | **P** formula part: {ee18a47b} |
 | Lillia | 1 | 0 | **P** percent value: @DotPercentTooltip@ in "@DotPercentTooltip@ max Health magic damage" |
 | Lissandra | 1 | 0 | **Q** missing value: Damage |
-| Lulu | 1 | 0 | **Q** several hits: BonusMissileDamage after TotalDamage: no condition or "per second" wording |
 | Milio | 1 | 0 | **P** formula part: {ee18a47b} |
 | MonkeyKing | 1 | 0 | **R** percent value: @PercentHPDamageTT@ in "@TotalDamageTT@ plus @PercentHPDamageTT@ max Health physical" |
 | Mordekaiser | 1 | 0 | **P** percent value: @PercentHealthForAura@% in "@AuraDamagePerStack@ plus @PercentHealthForAura@% max Health" |
 | Morgana | 1 | 0 | **W** missing value: BaseApRatio |
-| Nautilus | 1 | 0 | **R** several hits: SecondaryTargetDamage after PrimaryTargetDamage: no condition or "per second" wording |
-| Nilah | 1 | 0 | **R** several hits: DamageCalc after DamagePerTickCalcTooltip: no condition or "per second" wording |
-| Nocturne | 1 | 0 | **Q** several hits: BonusTrailAD after TotalDamage: no condition or "per second" wording |
 | Ornn | 1 | 0 | **W** percent value: @MaxPercentHPPerTickTooltip@% in "@MaxPercentHPPerTickTooltip@% max Health magic damage" |
 | Rammus | 1 | 0 | **P** no damage type: formula(s) TotalDamage but no damage tag in the passive text |
 | Rell | 1 | 0 | **W** no damage type: formula(s) DismountDamage, FlipDamage but no damage tag in the tooltip |
-| Renata | 1 | 0 | **P** several hits: PercentAmpCalc after PercentAmpCalcSelf: no condition or "per second" wording |
 | Singed | 1 | 0 | **E** percent value: @MaxHPDamage@% in "@BaseDamage@ plus @MaxHPDamage@% max Health magic damage" |
 | Skarner | 1 | 0 | **Q** percent value: @MaxHPPercent*100@% in "@MaxHPPercent*100@% max Health physical damage" |
-| Sona | 1 | 0 | **Q** several hits: TotalStaccatoDamage after TotalDamage: no condition or "per second" wording |
-| TahmKench | 1 | 0 | **R** several hits: PercentHPDamage after BaseDamage: no condition or "per second" wording |
-| Taliyah | 1 | 0 | **E** several hits: DetonationDamage after ScatterDamage: no condition or "per second" wording |
-| Talon | 1 | 0 | **W** several hits: TotalReturnDamage after TotalInitialDamage: no condition or "per second" wording |
 | Thresh | 1 | 0 | **E** formula part: BuffCounterByCoefficientCalculationPart |
 | Tristana | 1 | 0 | **E** several hits: ActiveDamage after PassiveDamage: no condition or "per second" wording |
-| TwistedFate | 1 | 0 | **W** several hits: RedDamage; GoldDamage after BlueDamage: no condition or "per second" wording |
 | Twitch | 1 | 0 | **E** several hits: MagicDamagePerStack after BaseDamage: no condition or "per second" wording |
-| Velkoz | 1 | 0 | **W** several hits: SecondaryDamage after InitialDamage: no condition or "per second" wording |
 | Vex | 1 | 0 | **R** no damage type: formula(s) RDamageCalc, RecastDamageCalc but no damage tag in the tooltip |
 | Volibear | 1 | 0 | **E** percent value: @PercentDamage*100@% in "@TotalDamageTooltip@ plus @PercentDamage*100@% max Health ma" |
 | Warwick | 1 | 0 | **Q** percent value: @TargetPercentHPDamage@% in "@BaseBiteDamage@ plus @TargetPercentHPDamage@% max Health ma" |
-| Zac | 1 | 0 | **R** several hits: DamagePerSubsequentBounce after DamagePerBounce: no condition or "per second" wording |
-| Zeri | 1 | 0 | **R** several hits: ChainPhysicalDamage after TotalActiveDamage: no condition or "per second" wording |
-| Ziggs | 1 | 0 | **R** several hits: BlastDamage after EmpoweredDamage: no condition or "per second" wording |
-| Zoe | 1 | 0 | **E** several hits: BreakDamageTooltip after TotalDamageTooltip: no condition or "per second" wording |
 | Bard | 1 | 1 | **P** several hits: TooltipChimeDamageCheckpoint after MeepDamageNoChime + DamagePerCheckpoint: no condition or "per second" wording<br>**P** runtime value: tooltip shows a value the game computes (@fN@), often hit count or stacks |
 | Akshan | 2 | 0 | **W** no damage type: formula(s) SecondAutoDamage but no damage tag in the tooltip<br>**E** stat code: unknown code 4 |
 | Amumu | 2 | 0 | **W** percent value: @TotalHealthDamage@% in "@BaseDamage@ plus @TotalHealthDamage@% max Health magic dama"<br>**P** percent value: @DamageAmp*100@% in "@DamageAmp*100@% true damage" |
@@ -154,30 +137,21 @@ Blocking = must be fixed before the champion can be shipped. Hints = likely need
 | Camille | 2 | 0 | **Q** missing value: tADRatio<br>**R** percent value: @RPercentCurrentHPDamage@% in "@RPercentCurrentHPDamage@% current Health magic damage" |
 | Chogath | 2 | 0 | **E** formula part: BuffCounterByNamedDataValueCalculationPart<br>**R** several hits: RMonsterDamage after RDamage: no condition or "per second" wording |
 | Corki | 2 | 0 | **P** percent value: @AttackConversion*100@% in "@AttackConversion*100@% bonus true damage"<br>**P** several hits: BasicAttackTOOLTIP; CriticalStrikeTOOLTIP after AttackConversion: no condition or "per second" wording |
-| Darius | 2 | 0 | **Q** several hits: HandleDamage after BladeDamage: no condition or "per second" wording<br>**R** several hits: MaximumDamage after Damage: no condition or "per second" wording |
 | Fiora | 2 | 0 | **Q** missing value: BADRatio<br>**E** percent value: @AttackTwopercentTAD*100@% in "@AttackTwopercentTAD*100@% damage" |
 | Gangplank | 2 | 0 | **Q** no damage type: formula(s) ShotDamage but no damage tag in the tooltip<br>**R** several hits: DeathsDaughterDamage after OneWaveDamage: no condition or "per second" wording |
 | Irelia | 2 | 0 | **R** several hits: ZoneDamage after MissileDamage: no condition or "per second" wording<br>**P** formula part: {b22609db} |
 | Kayn | 2 | 0 | **P** no damage type: formula(s) KaynAssBonusDamage but no damage tag in the passive text<br>**P** formula part: {ee18a47b} |
-| Leblanc | 2 | 0 | **Q** several hits: MarkDamage after Damage: no condition or "per second" wording<br>**R** several hits: RQ2Damage; RWDamage; RE1Damage; RE2Damage after RQ1Damage: no condition or "per second" wording |
 | LeeSin | 2 | 0 | **Q** several hits: RecastDamage after InitialDamage: no condition or "per second" wording<br>**R** percent value: @PercentHPCarryThrough@% in "@Damage@ plus @PercentHPCarryThrough@% of the kicked enemy's" |
-| Lucian | 2 | 0 | **R** several hits: TotalDamage after DamagePerBullet: no condition or "per second" wording<br>**P** several hits: MinionDamage after TotalDamage: no condition or "per second" wording |
 | Maokai | 2 | 0 | **Q** percent value: @BasePercentHealth*100@% in "@TotalDamage@ plus @BasePercentHealth*100@% max Health magic"<br>**E** missing value: BaseApRatio |
-| MissFortune | 2 | 0 | **E** several hits: TotalDamage after TotalDamagePerSecond: no condition or "per second" wording<br>**R** several hits: TotalPhysicalDamage after PhysicalDamagePerWave: no condition or "per second" wording |
 | Nidalee | 2 | 0 | **R** ranks: 4 ranks instead of 3<br>**R** no damage type: formula(s) TotalPounceDamage, TotalSwipeDamage, TotalTakedownDamage but no damage tag in the tooltip |
-| Pantheon | 2 | 0 | **Q** several hits: HoldDamageCalc after TapDamageCalc: no condition or "per second" wording<br>**E** several hits: ShieldDamageCalc after DamageCalc: no condition or "per second" wording |
 | Poppy | 2 | 0 | **Q** percent value: @HealthDamagePercent@% in "@HealthDamagePercent@% max Health physical damage"<br>**R** several hits: HalfDamage after Damage: no condition or "per second" wording |
 | Pyke | 2 | 0 | **R** stat code: unknown code 29<br>**P** no damage type: formula(s) DamageStorageMax but no damage tag in the passive text |
 | Rumble | 2 | 0 | **Q** percent value: @HealthDamage*100@% in "@FlatDamage@ plus @HealthDamage*100@% max Health magic damag"<br>**P** percent value: @OverheatPercBonusDamage*100@% in "@TotalBaseDamage@ plus @OverheatPercBonusDamage*100@% max He" |
-| Sejuani | 2 | 0 | **W** several hits: SecondHitDamageTooltip after FirstHitDamageTooltip: no condition or "per second" wording<br>**R** several hits: TotalDamageTooltip after MinorDamageTooltip: no condition or "per second" wording |
 | Senna | 2 | 0 | **P** percent value: @BonusCurentHealthDamage@% in "@BonusCurentHealthDamage@% current Health physical damage"<br>**P** several hits: ADPerStack after BonusCurentHealthDamage: no condition or "per second" wording |
-| Shaco | 2 | 0 | **W** several hits: STDamage after AoEDamage: no condition or "per second" wording<br>**R** several hits: AoEDamage; STDamage after ExplosionTotalDamage: no condition or "per second" wording |
 | Shyvana | 2 | 0 | **Q** missing value: BASE_DAMAGE<br>**E** percent value: @Calc_Max_Health_Dragon_Damage@ in "@Calc_Dragon_Damage@  + @Calc_Max_Health_Dragon_Damage@ Max " |
 | Sion | 2 | 0 | **W** percent value: @MaxHPDamageRatio@% in "@TotalDamage@ plus @MaxHPDamageRatio@% max Health magic dama"<br>**P** percent value: @PercentMaxHP*100@% in "@PercentMaxHP*100@% max Health physical damage" |
-| Sylas | 2 | 0 | **Q** several hits: ExplosionDamage after Damage: no condition or "per second" wording<br>**P** several hits: PassiveAoEDamage after PassiveDamage: no condition or "per second" wording |
 | Trundle | 2 | 0 | **Q** scaled value: @SappedAD*-1@ in "@SappedAD*-1@ Attack Damage"<br>**Q** several hits: BonusAD; SappedAD after TotalDamage: no condition or "per second" wording |
 | Viego | 2 | 0 | **Q** several hits: SecondAttackDamage; TotalDamage after TotalPercentHealthOnHit: no condition or "per second" wording<br>**R** percent value: @TotalPercentHealth@% in "@TotalDamage@ + @TotalPercentHealth@% missing Health physica" |
-| Viktor | 2 | 0 | **Q** several hits: AttackTotalDMG after TotalMissileDamage: no condition or "per second" wording<br>**E** several hits: AftershockDamage after LaserDamage: no condition or "per second" wording |
 | Xayah | 2 | 0 | **Q** several hits: MultiHitDamage after TotalDamage: no condition or "per second" wording<br>**E** missing value: BADRatio |
 | Yasuo | 2 | 0 | **E** several hits: BonusDamagePerStack after TotalDamage: no condition or "per second" wording<br>**P** scaled value: @YasuoCritToAD*.01@ in "@YasuoCritToAD*.01@ Bonus Attack Damage" |
 | Yorick | 2 | 0 | **R** percent value: @RMarkDamagePercent@% in "@RMarkDamagePercent@% max Health magic damage"<br>**R** several hits: RMarkDamagePercent after YorickBigGhoulDamage: no condition or "per second" wording |
@@ -194,7 +168,6 @@ Blocking = must be fixed before the champion can be shipped. Hints = likely need
 | Fiddlesticks | 3 | 0 | **Q** percent value: @TotalPercentHealthDamageFeared@ in "@TotalPercentHealthDamageFeared@ current Health magic damage"<br>**W** percent value: @PercentForTooltip@% in "@PercentForTooltip@% missing Health magic damage"<br>**W** several hits: PercentForTooltip after DrainDamageCalc: no condition or "per second" wording |
 | Galio | 3 | 0 | **Q** percent value: @PercentSuperQDamageTT@% in "@PercentSuperQDamageTT@% max Health magic damage"<br>**Q** several hits: PercentSuperQDamageTT after QMissileDamage: no condition or "per second" wording<br>**E** several hits: PVEDamage after TotalDamage: no condition or "per second" wording |
 | Gnar | 3 | 0 | **Q** no damage type: formula(s) MiniTotalDamage, MegaTotalDamage but no damage tag in the tooltip<br>**W** no damage type: formula(s) MiniTotalDamage, MegaTotalDamage but no damage tag in the tooltip<br>**E** no damage type: formula(s) MiniTotalDamage, MegaTotalDamage but no damage tag in the tooltip |
-| Graves | 3 | 0 | **Q** several hits: TotalDetonationDamage after TotalDamage: no condition or "per second" wording<br>**R** several hits: FalloffDamage after Damage: no condition or "per second" wording<br>**P** several hits: MultiBulletDamage after SingleBulletDamage: no condition or "per second" wording |
 | Gwen | 3 | 0 | **Q** several hits: FinalSwipeDamage after MiniSwipeDamage: no condition or "per second" wording<br>**R** several hits: TotalDamage3; TotalDamage5 after TotalDamage: no condition or "per second" wording<br>**P** percent value: @PercentHealth1000Cuts@ in "@PercentHealth1000Cuts@ Max Health magic damage" |
 | Heimerdinger | 3 | 0 | **Q** no damage type: formula(s) Damage, DamageBeam but no damage tag in the tooltip<br>**W** several hits: TotalDamage after Damage: no condition or "per second" wording<br>**R** several hits: QUltDamageBeam; WUltDamage; WUltTotalDamage; EUltDamage after QUltDamage: no condition or "per second" wording |
 | Jax | 3 | 0 | **E** percent value: @PercentHealthDamage@% in "@TotalDamage@ + @PercentHealthDamage@% max Health magic dama"<br>**E** percent value: @MaxPercentHealthDamage@% in "@MaxDamage@ + @MaxPercentHealthDamage@% max Health"<br>**R** several hits: SwingDamageTotal after OnHitDamage: no condition or "per second" wording |

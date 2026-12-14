@@ -10,7 +10,8 @@ const ALT_SENTENCE_RE = /\b(?:instead|increased to|reduced to|empowered|Max Fero
 const ALT_NAME_RE = /(?:Min|Max|Emp|Empowered|Charged|SweetSpot|Big|Crit|SingleTarget)(?![a-z])(?!Health|HP)/;
 // Lookahead so "A plus B plus C" yields both pairs.
 const SAME_HIT_RE = /⟨(\w+)⟩[^⟨]{0,30}?(?:\bplus|\+) (?=⟨(\w+)⟩)/g;
-const MINION_RE = /\b(?:minions?|monsters?)\b/i;
+// Versions for minions, monsters or structures never apply to a champion target (Ziggs P vs structures).
+const MINION_RE = /\b(?:minions?|monsters?|structures?|turrets?)\b/i;
 
 export interface HitShape {
   /** First effect of the base version; used as the hit's id. */

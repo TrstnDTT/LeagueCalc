@@ -1,0 +1,1038 @@
+{
+ "id": "TahmKench",
+ "bin": {
+  "Characters/TahmKench/Spells/TahmKenchQAbility/TahmKenchQ": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       30,
+       75,
+       120,
+       165,
+       210,
+       255,
+       300
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SlowAmount",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SlowDuration",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StunDuration",
+      "values": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PercentHealthHealing",
+      "values": [
+       0.04500000178813934,
+       0.05000000074505806,
+       0.054999999701976776,
+       0.05999999865889549,
+       0.06499999761581421,
+       0.07000000029802322,
+       0.07500000298023224
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BaseHeal",
+      "values": [
+       0,
+       10,
+       20,
+       30,
+       40,
+       50,
+       60
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 1,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_ImmobilizingCCSpell",
+     "Trait_DamageAbility",
+     "Trait_ActiveHeal",
+     "Trait_SignatureSpell"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_TahmKenchQ_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/TahmKench/Spells/TahmKenchWAbility/TahmKenchW": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       65,
+       100,
+       135,
+       170,
+       205,
+       240,
+       275
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "KnockUpDuration",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AoEDelayFromChannelStart",
+      "values": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "TotalTime",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ChannelTime",
+      "values": [
+       1.350000023841858,
+       1.350000023841858,
+       1.350000023841858,
+       1.350000023841858,
+       1.350000023841858,
+       1.350000023841858,
+       1.350000023841858
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "EnemyWarningDelayFromChannelStart",
+      "values": [
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ChampRefund",
+      "values": [
+       0.375,
+       0.4000000059604645,
+       0.42500001192092896,
+       0.44999998807907104,
+       0.4749999940395355,
+       0.5,
+       0.5249999761581421
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 1.5,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "PositiveEffect_MoveBlock",
+     "Trait_ImmobilizingCCSpell",
+     "Trait_PlayerSelectedDashDirection",
+     "Trait_DamageAbility",
+     "Trait_Target_Area",
+     "Trait_Ranged_StopsFirstHit"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_TahmKenchW_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/TahmKench/Spells/TahmKenchPassiveAbility/TahmKenchPassive": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "Duration",
+      "values": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxStacks",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PerStackDecayTimer",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "APRatioPer100BonusHP",
+      "values": [
+       0.012500000186264515,
+       0.012500000186264515,
+       0.012500000186264515,
+       0.012500000186264515,
+       0.012500000186264515,
+       0.012500000186264515,
+       0.012500000186264515
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "DamageType": 1,
+      "mFormulaParts": [
+       {
+        "mLevel1Value": 5,
+        "mInitialBonusPerLevel": 5,
+        "mBreakpoints": [
+         {
+          "mLevel": 12,
+          "mAdditionalBonusAtThisLevel": 5,
+          "__type": "Breakpoint"
+         }
+        ],
+        "__type": "ByCharLevelBreakpointsCalculationPart"
+       },
+       {
+        "mStat": 12,
+        "mStatFormula": 2,
+        "mCoefficient": 0.03999999910593033,
+        "__type": "StatByCoefficientCalculationPart"
+       },
+       {
+        "mSubpart": {
+         "mPart1": {
+          "mStat": 12,
+          "mStatFormula": 2,
+          "mDataValue": "APRatioPer100BonusHP",
+          "__type": "StatByNamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mNumber": 0.009999999776482582,
+          "__type": "NumberCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        },
+        "__type": "StatBySubPartCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_TahmKenchPassive_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/TahmKench/Spells/TahmKenchRWrapperAbility/TahmKenchR2": {
+   "mSpell": {
+    "mSpellTags": [
+     "Trait_Ultimate",
+     "Trait_FreeRecast"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_TahmKenchR2_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/TahmKench/Spells/TahmKenchRWrapperAbility/TahmKenchRTargetAlly": {
+   "mSpell": {}
+  },
+  "Characters/TahmKench/Spells/TahmKenchRWrapperAbility/TahmKenchR": {
+   "mSpell": {
+    "mSpellTags": [
+     "Trait_Ultimate",
+     "Trait_ImmobilizingCCSpell"
+    ]
+   }
+  },
+  "Characters/TahmKench/Spells/TahmKenchRWrapperAbility/TahmKenchRWrapper": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "EnemyDuration",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BaseDamage",
+      "values": [
+       -50,
+       100,
+       250,
+       400,
+       550,
+       700,
+       850
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AllyDuration",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BaseShield",
+      "values": [
+       500,
+       650,
+       800,
+       950,
+       1100,
+       1250,
+       1400
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SlowAmount",
+      "values": [
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BasePercentHPDamage",
+      "values": [
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DataCooldown",
+      "values": [
+       140,
+       120,
+       100,
+       80,
+       60,
+       40,
+       20
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DataManaCost",
+      "values": [
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SpitOutRangeAlly",
+      "values": [
+       300,
+       300,
+       300,
+       300,
+       300,
+       300,
+       300
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SpitOutRangeEnemy",
+      "values": [
+       300,
+       300,
+       300,
+       300,
+       300,
+       300,
+       300
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "CastTime",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MinimumAllyDuration",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AllySpeedAmount",
+      "values": [
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ShieldDecayPerSecond",
+      "values": [
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "PercentHPDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BasePercentHPDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.000699999975040555,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "__type": "GameCalculation"
+     },
+     "TotalShield": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseShield",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 1,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "CDCalc": {
+      "mSimpleTooltipCalculationDisplay": 5,
+      "mExpandedTooltipCalculationDisplay": 5,
+      "mFormulaParts": [
+       {
+        "mPart1": {
+         "mDataValue": "DataCooldown",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "mPart2": {
+         "__type": "CooldownMultiplierCalculationPart"
+        },
+        "__type": "ProductOfSubPartsCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_Ultimate",
+     "Trait_ImmobilizingCCSpell",
+     "Trait_DamageAbility",
+     "Trait_Shield"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_TahmKenchR_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/TahmKench/Spells/TahmKenchEAbility/TahmKenchE": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "ShieldDuration",
+      "values": [
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "OOCTimer",
+      "values": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "GreyHealthRatio",
+      "values": [
+       0.07000000029802322,
+       0.15000000596046448,
+       0.23000000417232513,
+       0.3100000023841858,
+       0.38999998569488525,
+       0.4699999988079071,
+       0.550000011920929
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxHPHealRatio",
+      "values": [
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "GreyHealthRatioEnhanced",
+      "values": [
+       0.4000000059604645,
+       0.41999998688697815,
+       0.4399999976158142,
+       0.46000000834465027,
+       0.47999998927116394,
+       0.5,
+       0.5199999809265137
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "EnhancedThreshold",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ThresholdRadius",
+      "values": [
+       2400,
+       2400,
+       2400,
+       2400,
+       2400,
+       2400,
+       2400
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "GreyHealthHealingRatio": {
+      "mFormulaParts": [
+       {
+        "mStartValue": 0.6000000238418579,
+        "mEndValue": 1,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "__type": "GameCalculation"
+     },
+     "GreyHealthMaximum": {
+      "mFormulaParts": [
+       {
+        "mStat": 12,
+        "mCoefficient": 3,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "PositiveEffect_Boon",
+     "Trait_Shield"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_TahmKenchE_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/TahmKench/Spells/TahmKenchBasicAttack3": {
+   "mSpell": {}
+  },
+  "Characters/TahmKench/Spells/TahmKenchBasicAttack2": {
+   "mSpell": {}
+  },
+  "Characters/TahmKench/Spells/TahmKenchCritAttack": {
+   "mSpell": {}
+  },
+  "Characters/TahmKench/Spells/TahmKenchBasicAttack": {
+   "mSpell": {}
+  },
+  "Characters/TahmKench/CharacterRecords/Root": {
+   "mCharacterName": "TahmKench",
+   "baseHPModifiable": {
+    "baseValue": 640,
+    "__type": "ModifiableFloat"
+   },
+   "hpPerLevelModifiable": {
+    "baseValue": 103,
+    "__type": "ModifiableFloat"
+   },
+   "baseStaticHPRegenModifiable": {
+    "baseValue": 1.2999999523162842,
+    "__type": "ModifiableFloat"
+   },
+   "hpRegenPerLevelModifiable": {
+    "baseValue": 0.10999999940395355,
+    "__type": "ModifiableFloat"
+   },
+   "healthBarHeight": 105,
+   "primaryAbilityResource": {
+    "arType": 0,
+    "{726ee5cd}": {
+     "baseValue": 325,
+     "__type": "ModifiableFloat"
+    },
+    "{6216bf7b}": {
+     "baseValue": 50,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 1.600000023841858,
+     "__type": "ModifiableFloat"
+    },
+    "{3a509002}": {
+     "baseValue": 0.20000000298023224,
+     "__type": "ModifiableFloat"
+    },
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "baseDamageModifiable": {
+    "baseValue": 56,
+    "__type": "ModifiableFloat"
+   },
+   "damagePerLevelModifiable": {
+    "baseValue": 3.200000047683716,
+    "__type": "ModifiableFloat"
+   },
+   "baseArmorModifiable": {
+    "baseValue": 39,
+    "__type": "ModifiableFloat"
+   },
+   "armorPerLevelModifiable": {
+    "baseValue": 4.699999809265137,
+    "__type": "ModifiableFloat"
+   },
+   "baseMR": {
+    "baseValue": 32,
+    "__type": "ModifiableFloat"
+   },
+   "mrPerLevel": {
+    "baseValue": 2.049999952316284,
+    "__type": "ModifiableFloat"
+   },
+   "critDamageMultiplier": 2,
+   "baseMoveSpeedModifiable": {
+    "baseValue": 335,
+    "__type": "ModifiableFloat"
+   },
+   "attackRangeModifiable": {
+    "baseValue": 175,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedModifiable": {
+    "baseValue": 0.6579999923706055,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedRatioModifiable": {
+    "baseValue": 0.6579999923706055,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedPerLevelModifiable": {
+    "baseValue": 2.5,
+    "__type": "ModifiableFloat"
+   },
+   "acquisitionRange": 600,
+   "basicAttack": {
+    "mAttackTotalTime": 1.5190000534057617,
+    "mAttackCastTime": 0.3799999952316284,
+    "mAttackProbability": 0.5,
+    "__type": "AttackSlotData"
+   },
+   "extraAttacks": [
+    {
+     "mAttackProbability": 0.5,
+     "mAttackName": "TahmKenchBasicAttack2",
+     "__type": "AttackSlotData"
+    },
+    {
+     "mAttackName": "TahmKenchBasicAttack3",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "critAttacks": [
+    {
+     "mAttackName": "TahmKenchCritAttack",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "spellNames": [
+    "TahmKenchQAbility/TahmKenchQ",
+    "TahmKenchWAbility/TahmKenchW",
+    "TahmKenchEAbility/TahmKenchE",
+    "TahmKenchRWrapperAbility/TahmKenchRWrapper"
+   ],
+   "spells": [
+    "Characters/TahmKench/Spells/TahmKenchQAbility/TahmKenchQ",
+    "Characters/TahmKench/Spells/TahmKenchWAbility/TahmKenchW",
+    "Characters/TahmKench/Spells/TahmKenchEAbility/TahmKenchE",
+    "Characters/TahmKench/Spells/TahmKenchRWrapperAbility/TahmKenchRWrapper"
+   ],
+   "extraSpells": [
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell"
+   ],
+   "extraSpellsList": [
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell"
+   ],
+   "mAbilities": [
+    "Characters/TahmKench/Spells/TahmKenchRWrapperAbility",
+    "Characters/TahmKench/Spells/TahmKenchEAbility",
+    "Characters/TahmKench/Spells/TahmKenchQAbility",
+    "Characters/TahmKench/Spells/TahmKenchWAbility",
+    "Characters/TahmKench/Spells/TahmKenchPassiveAbility"
+   ],
+   "passiveName": "Spell_TahmKenchPassive_Name",
+   "passiveLuaName": "",
+   "passiveToolTip": "Spell_TahmKenchPassive_Summary",
+   "passiveSpell": "TahmKenchPassive",
+   "passive1IconName": "assets/characters/tahmkench/hud/icons2d/tahmkenchp.dds",
+   "name": "game_character_displayname_TahmKench",
+   "weaponMaterials": [
+    "TahmKenchBasicAttack"
+   ],
+   "selectionHeight": 190,
+   "selectionRadius": 125,
+   "pathfindingCollisionRadius": 50,
+   "overrideGameplayCollisionRadius": 80,
+   "{eb74898c}": 0,
+   "unitTagsString": "Champion",
+   "mEducationToolData": {
+    "firstItem": 1054,
+    "__type": "ToolEducationData"
+   },
+   "characterToolData": {
+    "mapAIPresence": {
+     "0": {
+      "__type": "ToolAiPresence"
+     },
+     "3": {
+      "__type": "ToolAiPresence"
+     },
+     "4": {
+      "__type": "ToolAiPresence"
+     }
+    },
+    "passiveData": [
+     {
+      "name": "game_character_passiveName_TahmKench",
+      "__type": "ToolPassiveData"
+     }
+    ],
+    "searchTags": "tank",
+    "searchTagsSecondary": "support",
+    "{d1df3c3f}": "tank",
+    "{f693457b}": "support",
+    "championId": 223,
+    "roles": "TANK",
+    "magicRank": 6,
+    "difficultyRank": 5,
+    "description": "game_character_description_TahmKench",
+    "defenseRank": 9,
+    "classification": "Strong",
+    "ChasingAttackRangePercent": 0.5,
+    "{aa75da9d}": false,
+    "attackRank": 3,
+    "__type": "CharacterToolData"
+   },
+   "platformEnabled": true,
+   "flags": 8398088,
+   "purchaseIdentities": [
+    "Melee"
+   ],
+   "mPreferredPerkStyle": "Perks/Styles/Resolve",
+   "mCharacterPassiveSpell": "Characters/TahmKench/Spells/TahmKenchPassiveAbility/TahmKenchPassive",
+   "mCharacterPassiveBuffs": [
+    {
+     "mParentPassiveBuff": "Characters/TahmKench/Spells/TahmKenchPassiveAbility/TahmKenchPassive",
+     "__type": "CharacterPassiveData"
+    }
+   ],
+   "{c5c48b41}": 1,
+   "__type": "CharacterRecord"
+  }
+ },
+ "rcp": {
+  "id": 223,
+  "name": "Tahm Kench",
+  "alias": "TahmKench",
+  "passive": {
+   "name": "An Acquired Taste",
+   "description": "Tahm Kench puts the heft of his immense body behind his attacks, gaining extra damage based on his total health. Damaging enemy champions builds stacks of <spellName>An Acquired Taste</spellName>. At three stacks, he can use <spellName>Devour</spellName> on an enemy champion."
+  },
+  "spells": [
+   {
+    "spellKey": "q",
+    "name": "Tongue Lash",
+    "dynamicDescription": "Deals <magicDamage>@TotalDamage@ magic damage</magicDamage> to the first enemy hit and <status>Slows</status> them by @SlowAmount*100@% for @SlowDuration@ seconds. <br><br>On champion hit, heals Tahm for <healing>@BaseHeal@ +@PercentHealthHealing*100@% of his missing Health</healing> and applies a stack of <spellName>An Acquired Taste</spellName> dealing <magicDamage>@Spell.TahmKenchPassive:TotalDamage@ extra magic damage</magicDamage>. If that champion already had 3 stacks of <spellName>An Acquired Taste</spellName>, they will also be <status>Stunned</status> for @StunDuration@ seconds, consuming the stacks.<br><br>Activate <font color='#0bf7de'>Devour</font> while your tongue is in midair to devour enemy champions who already have 3 stacks of <spellName>An Acquired Taste</spellName> from a distance when you hit them.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "w",
+    "name": "Abyssal Dive",
+    "dynamicDescription": "Dive down and then re-appear at target location, dealing <magicDamage>@TotalDamage@ magic damage</magicDamage> and <status>Knock Up</status> all enemies in an area for @KnockupDuration@ second. Hitting at least one enemy champion refunds @ChampRefund*100@% of the Cooldown and <scaleMana>Mana</scaleMana> cost. <br><br><font color='#0bf7de'>Devoured</font> allies can be taken along for the ride (but can always hop out early).@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "e",
+    "name": "Thick Skin",
+    "dynamicDescription": "<passive>Passive:</passive> @GreyHealthRatio*100@% of damage Tahm Kench takes is stored by his <spellName>Thick Skin</spellName>, increased to @GreyHealthRatioEnhanced*100@% if there are at least @EnhancedThreshold@ nearby enemy champions. If Kench has not taken damage within @OOCTimer@ seconds, <spellName>Thick Skin</spellName> will rapidly be consumed to heal Tahm for @GreyHealthHealingRatio@ of its value.<br><br><active>Active:</active> Convert all your stored <spellName>Thick Skin</spellName> into a <shield>Shield</shield>, lasting @ShieldDuration@ seconds.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "r",
+    "name": "Devour",
+    "dynamicDescription": "Tahm Kench devours a champion for a few seconds. He can <recast>Recast</recast> to spit them out.<br><br><specialRules>Enemy Champions:</specialRules> Require 3 stacks of <spellName>An Acquired Taste</spellName>. Are devoured for up to @EnemyDuration@ seconds and take <magicDamage>@BaseDamage@ (+@PercentHPDamage@ of their Max Health) magic damage</magicDamage>. Tahm Kench is <status>Slowed</status> by @SlowAmount*100@% and <keywordName>Grounded</keywordName> during this effect.<br><br><specialRules>Ally Champions:</specialRules> Are devoured for up to @AllyDuration@ seconds and are granted <shield>@TotalShield@ Shield</shield> which decays gradually after being spit out. Allies can also choose to exit early. Tahm Kench is <status>Grounded</status> during this effect, but can cast <keywordName>Abyssal Dive</keywordName> and gains <speed>@AllySpeedAmount*100@% Move Speed</speed> for @AllyDuration@ seconds.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   }
+  ]
+ },
+ "strings": {
+  "spell_tahmkenchpassive_tooltip": "Attacks deal <magicDamage>@TotalDamage@ bonus magic damage</magicDamage>. Against champions, they add a stack of <spellName>{{ Spell_TahmKenchPassive_Name }}</spellName> for @Duration@ seconds, up to @MaxStacks@ times.<br><br>At @MaxStacks@ stacks, <spellName>Tongue Lash</spellName> and <font color='#0bf7de'>Devour</font> become empowered against that champion."
+ }
+}

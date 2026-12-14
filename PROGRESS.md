@@ -139,3 +139,15 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: reviewer agent findings 1-5; the user approved the dropdown following the pick (5). 6 is covered by this NOTES update, 7 (error text built twice) became moot because the live text now differs from the visible error.
 - Verified: typecheck clean, lint clean, 149 tests pass (includes the other session's tests), `npm run build` ok. Browser pane: Lux delayed 1 s -> dropdown Lux, note and live "Loading Lux…"; picking Garen during the load cancels it (still Garen 1,357 after the Lux response); Lux forced to 500 -> dropdown Garen, live reads the error, Q rank 4 then reads only "1,334 damage, 666 HP left" while the error stays visible; retry Lux loads 797 and clears the error.
 - Next / open questions: user test of the page; commit when asked.
+
+## 2026-12-14 17:10 - separateHits for the 30 champions blocked only by "several hits"
+- Changed: `src/data/overrides.ts` (new `partOf` kind; 41 separateHits entries; Sona Q ally on-hit and Shaco W monster-only bonus removed); `src/data/cdragon/structure.ts` (versions "instead to structures/turrets" dropped, only Ziggs P affected across all 173); `scripts/data-update.ts` + fixtures TahmKench, TwistedFate; tests in `src/data/build.test.ts`, `structure.test.ts`; `COVERAGE.md`, `NOTES.md`.
+- Why: NOTES next step 1. Picked the champions for which these blockers were the only ones, so each entry unlocks a champion.
+- Verified: typecheck clean, lint clean, 154 tests pass. Hand-computed: Tahm Kench R rank 1, 100 AP, 2000 HP = 540; Twisted Fate Gold rank 1 = 185.625. Coverage 9 -> 36 covered, 120 -> 93 need work, "several hits" 86 -> 48. Reviewer agent: fixed Ziggs P structure default, Shaco W monster bonus, Sona Q ally on-hit, partOf repeat/condition check, two partOf tests.
+- Next / open questions: user decision on overstating defaults (Pantheon Q/W, Shaco E/P, Miss Fortune Q, Lucian P); unsure entries listed under NOTES "Unconfirmed". None checked in game.
+
+## 2026-12-14 17:20 - Decision: strongest hit defaults stay on
+- Changed: `NOTES.md` (key decision recorded, next step removed and renumbered).
+- Why: user decided to keep Pantheon Q/W, Shaco E/P, Miss Fortune Q and Lucian P on their strongest default versions and conditions.
+- Verified: docs only; no code changed.
+- Next / open questions: separateHits work still uncommitted; next step is the 48 remaining "several hits" or the 50 "percent value" blockers.

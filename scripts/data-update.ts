@@ -4,7 +4,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { z } from 'zod';
-import { adaptItems, stringKeys } from '../src/data/cdragon/adapter.ts';
+import { adaptItems, stringsFor } from '../src/data/cdragon/adapter.ts';
 import { buildChampion } from '../src/data/build.ts';
 import type { RawChampion } from '../src/data/cdragon/adapter.ts';
 import { coverageReport } from './coverage.ts';
@@ -75,7 +75,7 @@ async function main() {
     .parse(await get(`${DDRAGON}/cdn/${patch}/data/en_US/champion.json`)).data;
   const ddItems = await get(`${DDRAGON}/cdn/${patch}/data/en_US/item.json`);
   const cdItems = (await get(`${CDRAGON}/game/items.cdtb.bin.json`)) as Record<string, unknown>;
-  // 33 MB; only the passive tooltips are kept (see stringKeys).
+  // 33 MB; only the entries a champion uses are kept (see stringsFor).
   const stringTable = z.object({ entries: z.record(z.string(), z.string()) })
     .parse(await get(`${CDRAGON}/game/en_us/data/menu/en_us/lol.stringtable.json`)).entries;
 
@@ -84,13 +84,8 @@ async function main() {
     if (!key) throw new Error(`${id} is not a Data Dragon champion id`);
     const alias = id.toLowerCase();
     const bin = (await get(`${CDRAGON}/game/data/characters/${alias}/${alias}.bin.json`)) as Record<string, unknown>;
-    const strings = Object.fromEntries(stringKeys(bin).filter((k) => k in stringTable).map((k) => [k, stringTable[k]]));
-    return {
-      id,
-      bin,
-      rcp: await get(`${CDRAGON}/plugins/rcp-be-lol-game-data/global/default/v1/champions/${key}.json`),
-      strings,
-    };
+    const rcp = await get(`${CDRAGON}/plugins/rcp-be-lol-game-data/global/default/v1/champions/${key}.json`);
+    return { id, bin, rcp, strings: stringsFor(bin, rcp as { spells: { dynamicDescription: string }[] }, stringTable) };
   };
 
   if (process.argv.includes('--coverage')) {

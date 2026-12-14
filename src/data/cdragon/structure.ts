@@ -3,13 +3,16 @@
 import type { RangeParam } from '../../engine/types.ts';
 
 /** @Name@, @Name*100@, optionally followed by %. */
-export const TOKEN_RE = /@([\w.]+)(\*-?[\d.]+)?@(%)?/g;
+// The id may name another spell ("spell.RellW_Dismount:DismountDamage"); ownTooltip() strips the prefix when it is the ability's own spell.
+export const TOKEN_RE = /@([\w.:]+)(\*-?[\d.]+)?@(%)?/g;
 
-const RANGE_RE = /between ⟨(\w+)⟩[^⟨]*? and ⟨(\w+)⟩|⟨(\w+)⟩[^⟨]{0,40}?\b(?:to|max) ⟨(\w+)⟩/g;
+const RANGE_RE = /between ⟨([\w.:]+)⟩[^⟨]*? and ⟨([\w.:]+)⟩|⟨([\w.:]+)⟩[^⟨]{0,40}?\b(?:to|max) ⟨([\w.:]+)⟩/g;
 const ALT_SENTENCE_RE = /\b(?:instead|increased to|reduced to|empowered|Max Ferocity|Fury Bonus)\b/i;
 const ALT_NAME_RE = /(?:Min|Max|Emp|Empowered|Charged|SweetSpot|Big|Crit|SingleTarget)(?![a-z])(?!Health|HP)/;
 // Lookahead so "A plus B plus C" yields both pairs.
-const SAME_HIT_RE = /⟨(\w+)⟩[^⟨]{0,30}?(?:\bplus|\+) (?=⟨(\w+)⟩)/g;
+// Ids may name another spell ("spell.PantheonQ:HoldDamageCalc"), so placeholders allow . and :, and ids built into a RegExp are escaped.
+const esc = (id: string) => id.replace(/\./g, '\\.');
+const SAME_HIT_RE = /⟨([\w.:]+)⟩[^⟨]{0,30}?(?:\bplus|\+) (?=⟨([\w.:]+)⟩)/g;
 // Versions for minions, monsters or structures never apply to a champion target (Ziggs P vs structures).
 const MINION_RE = /\b(?:minions?|monsters?|structures?|turrets?)\b/i;
 
@@ -41,10 +44,10 @@ export function hitShapes(tooltip: string, ids: string[]): HitShape[] {
       const id = byLower.get(name.toLowerCase());
       return id ? `⟨${id}⟩` : `{${name}}`;
     }));
-  const tokensIn = (s: string) => [...new Set([...s.matchAll(/⟨(\w+)⟩/g)].map((m) => m[1]))];
+  const tokensIn = (s: string) => [...new Set([...s.matchAll(/⟨([\w.:]+)⟩/g)].map((m) => m[1]))];
   const text = sentences.join('. ');
   // "an additional X" / "X bonus damage" adds to the base instead of replacing it (Cassiopeia E, Vayne E).
-  const additive = (x: string) => new RegExp(`(?:additional|bonus) ⟨${x}⟩|⟨${x}⟩ bonus`, 'i').test(text);
+  const additive = (x: string) => new RegExp(`(?:additional|bonus) ⟨${esc(x)}⟩|⟨${esc(x)}⟩ bonus`, 'i').test(text);
 
   const alts = new Map<string, { base: string; range: boolean; sentence: number }>();
   const addAlt = (base: string, alt: string, range: boolean, sentence: number) => {
@@ -95,7 +98,7 @@ export function hitShapes(tooltip: string, ids: string[]): HitShape[] {
       if (param && !shape.range) shape.range = { to: id, param };
     }
 
-    if (effects.some((e) => new RegExp(`⟨${e}⟩[^⟨.]{0,40}per second`).test(s)))
+    if (effects.some((e) => new RegExp(`⟨${esc(e)}⟩[^⟨.]{0,40}per second`).test(s)))
       shape.perSecond = { durationValue: s.match(/\b(?:for|over) (?:the next )?\{(\w+)\} seconds/i)?.[1] };
 
     if (gi > 0) {
@@ -118,4 +121,4 @@ function rangeParam(sentence: string, text: string): RangeParam | undefined {
   return undefined;
 }
 
-const clean = (s: string) => s.replace(/⟨(\w+)⟩|\{(\w+)\}/g, '$1$2').replace(/@[^@\s]+@/g, '').replace(/\s+/g, ' ').trim().slice(0, 100);
+const clean = (s: string) => s.replace(/⟨([\w.:]+)⟩|\{(\w+)\}/g, '$1$2').replace(/@[^@\s]+@/g, '').replace(/\s+/g, ' ').trim().slice(0, 100);

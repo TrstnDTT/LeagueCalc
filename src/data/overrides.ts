@@ -9,6 +9,8 @@ export interface Override {
   champion: string;
   why: string;
   apply(a: AdaptedChampion): void;
+  /** Set by notDamage: these damage-named formulas of the ability are not damage, so the build and COVERAGE.md do not ask for a damage type. */
+  notDamage?: { key: AbilityKey; formulas: string[] };
 }
 
 const notFound = (a: AdaptedChampion, key: AbilityKey, id: string) =>
@@ -97,6 +99,25 @@ export function separateHits(champion: string, key: AbilityKey, why: string, how
   };
 }
 
+/**
+ * Formulas named like damage that deal no damage to the target from this ability ("no damage type" in COVERAGE.md):
+ * a stat or a damage reduction, or a value another ability's tooltip uses. The reason is required.
+ * Throws if a formula is gone or the ability now has damage hits, so a changed tooltip cannot hide damage.
+ */
+export function notDamage(champion: string, key: AbilityKey, why: string, formulas: string[]): Override {
+  return {
+    champion,
+    why: `${key}: ${why}`,
+    notDamage: { key, formulas },
+    apply(a) {
+      const ctx = a.spells[key];
+      const fail = (msg: string) => new AdapterError(`override ${champion} ${key}: ${msg}; revisit src/data/overrides.ts`);
+      for (const f of formulas) if (!(f in ctx.calcs) && !ctx.values[f]) throw fail(`formula ${f} not found`);
+      if (a.champion.abilities[key].hits.length) throw fail('the ability has damage hits now; remove this entry');
+    },
+  };
+}
+
 export const OVERRIDES: Override[] = [
   {
     champion: 'Garen',
@@ -142,6 +163,14 @@ export const OVERRIDES: Override[] = [
   separateHits('Ambessa', 'W', '"increases to" High if she braced against an enemy champion: the same slam, stronger.', {
     Calc_Damage_High: { versionOf: 'Calc_Damage_Low', isDefault: true },
   }),
+  // Formulas named like damage that are not damage from this ability (2026-12-14).
+  notDamage('Fizz', 'P', 'a reduction of the damage Fizz takes.', ['DamageReductionCalc', 'MonsterDamageReductionCalc']),
+  notDamage('Pyke', 'P', 'the cap on stored damage Pyke regenerates as health.', ['DamageStorageMax']),
+  notDamage('Rammus', 'P', 'Attack Damage Rammus gains from his resistances (a stat, not modeled).', ['TotalDamage']),
+  notDamage('Aphelios', 'P', 'Attack Damage from his rank-ups (a stat, not modeled).', ['AttackDamage', 'AttackDamageMax']),
+  notDamage('Elise', 'R', 'spider-form attack damage, which her passive tooltip shows.', ['PassiveTotalDamage']),
+  notDamage('Yunara', 'R', 'the upgraded W laser damage, which her W tooltip shows.', ['Calc_RW_Damage']),
+
   // Patch 16.24 batch: the champions whose only blockers were "several hits". From the tooltip wording; none checked in game.
   // Left out: Tristana E (max damage grouped with the on-kill splash) and Twitch E (per-stack hits, max grouped with the base) need a stack handler;
   // Graves P needs a bullet count (repeat is per second only).
@@ -176,9 +205,6 @@ export const OVERRIDES: Override[] = [
   }),
   separateHits('Nilah', 'R', 'the whirl always ends with the burst.', {
     DamageCalc: { always: true },
-  }),
-  separateHits('Nocturne', 'Q', 'the trail grants Attack Damage, tagged like damage in the tooltip.', {
-    BonusTrailAD: { ignore: 'an Attack Damage buff on the trail, not damage (not modeled)' },
   }),
   separateHits('Renata', 'P', 'an ally consumes the mark.', {
     PercentAmpCalc: { when: 'an ally consumes the mark', default: false },

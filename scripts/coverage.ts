@@ -1,7 +1,7 @@
 // Coverage report: how much of each champion the adapter resolves on its own.
 // Used by `npm run data:coverage` (scripts/data-update.ts --coverage). Report only, changes no data.
 import {
-  DAMAGE_TAG_RE, SUPPORTED_PART_TYPES, TOKEN_RE, adaptChampion, effectsFromTooltip, resolveCalc, spellContext,
+  AD_STAT_RE, DAMAGE_TAG_RE, SUPPORTED_PART_TYPES, TOKEN_RE, adaptChampion, effectsFromTooltip, expandIncludes, ownTooltip, resolveCalc, spellContext,
   type RawChampion, type SpellContext,
 } from '../src/data/cdragon/adapter.ts';
 import { hitShapes } from '../src/data/cdragon/structure.ts';
@@ -44,6 +44,23 @@ function analyze(raw: RawChampion): ChampionCoverage {
     const a = adaptChampion(raw);
     for (const o of OVERRIDES) if (o.champion === raw.id) try { o.apply(a); } catch { /* reported by the build */ }
     stillUnclear = new Set(Object.values(a.champion.abilities).flatMap((ab) => ab.hits.filter((h) => h.unclear).map((h) => `${ab.key}:${h.id}`)));
+    // A damage-named formula no hit uses, directly or inside a used formula, in an ability that has hits: other forms (Gnar Mega),
+    // recasts (Rell W flip), crit or minion variants. The build only refuses abilities with no hits at all, so this is a hint.
+    for (const ab of Object.values(a.champion.abilities)) {
+      if (!ab.hits.length) continue;
+      const calcs = a.spells[ab.key].calcs;
+      const used = new Set<string>();
+      const use = (n: string) => {
+        if (used.has(n)) return;
+        used.add(n);
+        const json = JSON.stringify(calcs[n] ?? '');
+        for (const m of Object.keys(calcs)) if (json.includes(`"${m}"`)) use(m);
+      };
+      for (const h of ab.hits) for (const v of h.variants) for (const e of v.effects) use(e.id);
+      const notDamage = OVERRIDES.flatMap((o) => (o.champion === raw.id && o.notDamage?.key === ab.key ? o.notDamage.formulas : []));
+      const unused = Object.keys(calcs).filter((n) => /damage/i.test(n) && !used.has(n) && !notDamage.includes(n));
+      if (unused.length) add(ab.key, 'unused formula', `${unused.join(', ')} (other form, recast, crit or minion variant?)`, false);
+    }
   } catch { /* fall back to the raw tooltip below */ }
   const result = { id: raw.id, issues, hasOverrides, builds };
 
@@ -57,17 +74,20 @@ function analyze(raw: RawChampion): ChampionCoverage {
   const damageCalcs = (ctx: SpellContext) => Object.keys(ctx.calcs).filter((n) => /damage/i.test(n));
 
   /** Per-token, hit-structure and damage-type checks for one spell's tagged tooltip. */
-  const checkTooltip = (key: string, ctx: SpellContext, tooltip: string, untagged: string) => {
+  const checkTooltip = (key: string, ctx: SpellContext, text: string, untagged: string) => {
+    const tooltip = ownTooltip(text, ctx);
     let tokens = 0;
     for (const tag of tooltip.matchAll(DAMAGE_TAG_RE)) {
       const toks = [...tag[2].matchAll(TOKEN_RE)];
       toks.forEach((tok, i) => {
+        if (AD_STAT_RE.test(tag[2].slice(tok.index + tok[0].length))) return;
         tokens++;
         try {
           // From this token to the next, so the wording after it (e.g. "max Health") is seen and only this token is resolved.
           const [e] = effectsFromTooltip(`<${tag[1]}>${tag[2].slice(tok.index, toks[i + 1]?.index)}</${tag[1]}>`, ctx);
           // tok[3] = trailing %, tok[2] = *N display multiplier (e.g. *4 ticks, *0.5)
-          if (e?.unresolved) add(key, tok[3] || e.unresolved.startsWith('health share') ? 'percent value' : 'scaled value', `${tok[0]} in "${tag[2].replace(/<[^>]+>/g, '').slice(0, 60)}"`);
+          const kind = e?.unresolved?.startsWith('another spell') ? 'other spell' : tok[3] || e?.unresolved?.startsWith('health share') ? 'percent value' : 'scaled value';
+          if (e?.unresolved) add(key, kind, `${tok[0]} in "${tag[2].replace(/<[^>]+>/g, '').slice(0, 60)}"`);
         } catch (err) {
           const c = classify((err as Error).message);
           add(key, c.kind, c.detail);
@@ -79,7 +99,9 @@ function analyze(raw: RawChampion): ChampionCoverage {
     const shapes = hitShapes(tooltip, ids);
     const unclear = shapes.filter((h) => h.unclear && (!stillUnclear || stillUnclear.has(`${key}:${h.id}`)));
     if (unclear.length) add(key, 'several hits', `${unclear.map((h) => h.effects.join(' + ')).join('; ')} after ${shapes[0].effects.join(' + ')}: no condition or "per second" wording`);
-    if (!tokens && damageCalcs(ctx).length) add(key, 'no damage type', `formula(s) ${damageCalcs(ctx).join(', ')} but ${untagged}`);
+    const notDamage = OVERRIDES.flatMap((o) => (o.champion === raw.id && o.notDamage?.key === key ? o.notDamage.formulas : []));
+    const undeclared = damageCalcs(ctx).filter((n) => !notDamage.includes(n));
+    if (!tokens && undeclared.length) add(key, 'no damage type', `formula(s) ${undeclared.join(', ')} but ${untagged}`);
     if (tokens && /@f\d+@/.test(tooltip)) add(key, 'runtime value', 'tooltip shows a value the game computes (@fN@), often hit count or stacks', false);
     return tokens;
   };
@@ -93,7 +115,7 @@ function analyze(raw: RawChampion): ChampionCoverage {
     }
     const levelCount = (raw.bin[path] as Json)?.mSpell?.mClientData?.mTooltipData?.mLists?.LevelUp?.levelCount;
     if (levelCount && levelCount !== STANDARD_RANKS[key]) add(key, 'ranks', `${levelCount} ranks instead of ${STANDARD_RANKS[key]}`);
-    const tooltip: string = rcp.spells.find((s: Json) => s.spellKey === key.toLowerCase())?.dynamicDescription ?? '';
+    const tooltip = expandIncludes(rcp.spells.find((s: Json) => s.spellKey === key.toLowerCase())?.dynamicDescription ?? '', raw.strings);
     checkTooltip(key, ctx, tooltip, 'no damage tag in the tooltip');
   });
 
@@ -103,7 +125,7 @@ function analyze(raw: RawChampion): ChampionCoverage {
     add('P', 'blocked', 'passive spell record not found');
   }
   if (p) {
-    const tooltip = (p.tooltipKey && raw.strings?.[p.tooltipKey]) || '';
+    const tooltip = expandIncludes((p.tooltipKey && raw.strings?.[p.tooltipKey]) || '', raw.strings);
     const tokens = checkTooltip('P', p, tooltip, tooltip ? 'no damage tag in the passive text' : 'no passive text in the string table');
     // Untagged passive formulas are still worth resolving, so their other blockers show up too.
     if (!tokens) for (const n of damageCalcs(p)) {

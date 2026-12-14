@@ -170,8 +170,62 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Verified: typecheck clean, lint clean, 154 tests pass (includes the other session's tests), `npm run build` ok. Browser pane: Garen fetch forced to 500 and Lux delayed 1 s; picking Garen during the Lux load made no Garen request, showed no error and kept 1,357; failed Lux still reads the error, retry loads 797.
 - Next / open questions: user test of the page; next UI work (per-hit choices, `dotWindow` input) not started.
 
+## 2026-12-14 18:15 - Push 4f23ca5
+- Changed: pushed main to origin (aeb48c1..4f23ca5, includes the other session's 05aedcf); NOTES status updated.
+- Why: user asked to push.
+- Verified: `git status` shows main even with origin/main.
+- Next / open questions: user test of the page; next UI work (per-hit choices, `dotWindow` input) not started.
+
 ## 2026-12-14 18:30 - Percent values: health shares from "%" tokens
 - Changed: `src/data/cdragon/adapter.ts` (`healthShare()`: "@X*k@%" -> X x k / 100, "@X@%" -> X / 100, "@X@" with mDisplayAsPercent; `shownAsPercent()` follows formula x multiplier unless x100 or more; "missing-Health" wording; shares above 100% unresolved); `src/data/overrides.ts` (Garen R and Jinx R missing-health overrides removed, Jinx R travel-range guard kept); `src/data/build.test.ts` (8 tests); `COVERAGE.md`, `NOTES.md`.
 - Why: NOTES next step ("percent value" blockers). 42 of the 50 were shares of the target's health written with a % sign.
 - Verified: typecheck clean, lint clean, 162 tests pass. Garen, Lux, Jinx rebuild byte-identical to `public/data`. Scan of all 70 health-share tokens: 69 resolve with plausible rank-1 shares (Gragas W 7%, Garen R 25% missing, Xin Zhao R 15% current, Fiddlesticks Q feared 8%); reviewer agent found no 100x or max/missing/current errors. Coverage 44 -> 57 automatic, 93 -> 80 need work, "percent value" 50 -> 8. Reviewer findings fixed: real-data test for Garen R / Jinx R shares, 100% check on the product of a part's factors and the sum of parts, x100 multiplier not treated as a percent formula, tests for level/stat scaling and formula chains.
 - Next / open questions: the 8 remaining are multipliers or other units' health (need handlers). Next candidates: "no damage type" (28) or "formula part" (23).
+
+## 2026-12-14 18:20 - Claude Code tooling: hook, /patch-update, CI
+- Changed: `.claude/settings.json` (PostToolUse hook: typecheck + lint + vitest after .ts/.tsx edits, exit 2 with output on failure); `.claude/commands/patch-update.md`; `.github/workflows/ci.yml` (typecheck, lint, tests on push and PR); NOTES Done.
+- Why: user asked to finish the remaining items from the Claude Code feature list (CLAUDE.md, browser tool, worktrees, /status and reviewer were already there).
+- Verified: hook run by hand: ignores .md, blocks a planted type error (exit 2), passes typecheck/lint. It also reports 3 failing Tahm Kench tests in `src/data/build.test.ts`, caused by the uncommitted adapter.ts/structure.ts work in progress (162/162 pass with those changes stashed). CI workflow not run yet (needs a push).
+- Next / open questions: the in-progress adapter change must fix Tahm Kench Q (`@Spell.TahmKenchPassive:TotalDamage@`) or every .ts edit will show those failures. Claude GitHub app not installed (user step: `/install-github-app`).
+
+## 2026-12-14 18:23 - Commit Claude Code tooling
+- Changed: committed .claude/settings.json, .claude/commands/patch-update.md, .github/workflows/ci.yml (nothing else).
+- Why: user asked.
+- Verified: git show --stat lists only those 3 files.
+- Next / open questions: not pushed; CI runs on the first push.
+
+## 2026-12-14 18:24 - Ignore session worktrees
+- Changed: .gitignore ignores .claude/worktrees/ (where the desktop app puts per-session worktrees).
+- Why: user wants each session on its own branch; without this, worktrees show as untracked files in main.
+- Verified: git check-ignore matches .claude/worktrees/x.
+- Next / open questions: not committed.
+
+## 2026-12-14 18:26 - Auto-merge and progress titles for session branches
+- Changed: CLAUDE.md: worktree sessions commit, merge main in, run typecheck/lint/tests/build, then fast-forward main; main itself still commits only when asked. Session title kept as "<task> · <n>%".
+- Why: user wants finished, green tasks merged without asking, and each session's task and progress visible.
+- Verified: the main-folder path command returns the main checkout. Not yet exercised by a real worktree session.
+- Next / open questions: CLAUDE.md and .gitignore must be committed to main before new worktree sessions see them.
+
+## 2026-12-14 18:30 - UI redesign step 2: direction A main screen (branch ui)
+- Changed (worktree `../LeagueCalc-ui`, branch `ui`, uncommitted): `src/ui/tokens.css`, `src/index.css`, `src/App.tsx`; new `src/ui/fuzzy.ts` (+test), `Search.tsx`, `ItemSlots.tsx`, `Builds.tsx`; rewritten `form.ts` (+test: standard ranks, target champion stats, health %), `result.ts` (+test: `bySource`, `pctOf`, `mockTopBuilds`, `barLayout` fit), `Result.tsx`, `HpBar.tsx`, `AttackerPanel.tsx`, `TargetPanel.tsx`, `controls.tsx` (Icon, Mock badge); `ComboStrip.tsx` works before the champion loads; `ItemsPanel.tsx` removed. Main checkout: `.claude/launch.json` gained a "ui" config (port 5176). No engine or data files touched.
+- Why: user picked direction A and a worktree.
+- Verified: in the worktree typecheck clean, lint clean, 162 tests pass, build ok. Browser pane (port 5176): result on first load (Garen 11 vs Lux 11: 997 = 69% of 1,449); "bork" + Enter adds Blade of The Ruined King, "ie" adds Infinity Edge; lock keeps it in every top build; pin and compare add markers and breakdown columns; empty combo, invalid target level, Jinx load forced to 500 then Retry all show the right state; 375 px mobile fits without horizontal scroll (fixed: sr-only labels widened the page) with the sticky result bar; no console errors. Not checked: screen reader pass, Riot disclaimer wording against Riot's current page.
+- Next / open questions: user test; commit on `ui` when asked; whether to update NOTES "Frontend" now or at merge.
+
+## 2026-12-14 20:10 - "no damage type": spell references, includes, notDamage
+- Changed: `src/data/cdragon/adapter.ts` (`ownTooltip`, `SpellContext.spell`, other-spell tokens unresolved, `expandIncludes`, `stringsFor` replacing `stringKeys`, `AD_STAT_RE` skips "@X@ Attack Damage"); `src/data/cdragon/structure.ts` (`TOKEN_RE` and placeholders allow `.`/`:`, ids escaped in RegExps); `src/data/build.ts` and `scripts/coverage.ts` (skip `notDamage` formulas; coverage kind "other spell", hint "unused formula"); `src/data/overrides.ts` (`notDamage` + 6 entries, Nocturne Q override removed); `scripts/data-update.ts` (`stringsFor`); fixtures TahmKench, TwistedFate regenerated; `src/data/build.test.ts` (14 tests); `COVERAGE.md`, `NOTES.md`.
+- Why: NOTES next step ("no damage type", 28). Most were tooltips writing "@spell.KhazixQ:X@" or "{{includes}}", which the adapter could not read.
+- Verified: typecheck clean, lint clean, 172 tests pass. Garen, Lux, Jinx rebuild byte-identical to `public/data`. Coverage: automatic 57 -> 63, covered 36 -> 32, need work 80 -> 78, "no damage type" 28 -> 11 (the 11 left are real missing damage: forms, summons, multipliers, runtime includes). Caitlyn, Pantheon, Sona, Tahm Kench, Zeri left "covered" and Zyra left "automatic": their tooltips use another spell's value, which was silently dropped before. Reviewer agent: fixed Elise R spiderlings wrongly declared not damage, "@X@ Attack Damage" stat tokens counted as damage (Gnar P and 14 more), added the "unused formula" hint and the missing tests.
+- Next / open questions: Gnar (Mega form) and Rell (W flip) are automatic but miss damage; the "unused formula" hint (60 abilities, including shipped Garen E `CriticalDamage`) needs a per-formula pass before it can block.
+
+## 2026-12-14 18:28 - Session titles show the project phase
+- Changed: new ROADMAP.md (phases as checklists, taken from NOTES.md; coverage % from COVERAGE.md); CLAUDE.md title rule is now "<phase> · <n>%", "Tooling" for setup work.
+- Why: user wants the big-picture phase and its progress per session, not the per-task step count.
+- Verified: this session renamed to "Tooling". Current values: Phase 4 UI 1/7 = 15%, Champion coverage (63+32)/173 = 55%.
+- Next / open questions: user to confirm ROADMAP.md phases/items; CLAUDE.md, ROADMAP.md, .gitignore uncommitted.
+
+## 2026-12-14 18:30 - Commit session-branch rules
+- Changed: committed CLAUDE.md, ROADMAP.md, .gitignore (nothing else).
+- Why: user asked, so new worktree sessions pick up the rules.
+- Verified: git show --stat lists only those 3 files.
+- Next / open questions: not pushed; first worktree session is the real test of auto-merge and titles.

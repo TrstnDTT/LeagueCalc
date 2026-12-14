@@ -14,9 +14,29 @@ Read the "Current status / next steps" section at the top of `NOTES.md` first. I
 ## Working agreement
 
 - Stop after each phase so the user can test it.
-- Commit only when asked.
+- On `main` itself: commit only when asked. On a session branch (worktree): commit and merge automatically, see below.
 - Tests use hand-computed expected values, never values copied from the code under test.
 - Before declaring a task done, run typecheck, lint and tests.
+
+## Session branches: merge automatically when the checks pass
+
+When this session runs in a worktree on its own branch (`git branch --show-current` is not `main`), finish every task like this, without being asked:
+
+1. Update `NOTES.md` and `PROGRESS.md` (see below), then commit everything for the task on the session branch.
+2. `git merge main` to bring in what other sessions merged. If a conflict is more than lines in `NOTES.md`/`PROGRESS.md`, abort the merge and stop: report it to the user.
+3. Run `npm run typecheck`, `npm run lint`, `npm test -- --run`, `npm run build`. If any fails, fix it on the branch and rerun; if you can't, stop and report. Never merge a failing branch.
+4. All green: `git -C "$(git worktree list | head -1 | cut -d' ' -f1)" merge --ff-only <session branch>` (updates `main` in the main folder).
+   If it refuses (main moved, or the main folder has uncommitted changes in those files), repeat from step 2 once, then stop and report. Never force, reset or stash anything in the main folder.
+5. Do not push. Report the merge commit in the final summary.
+
+## Phase and progress in the session title
+
+The user wants to see, per session, which big-picture phase of the project it is on and how far that phase is. Phases and their progress are in `ROADMAP.md`.
+
+- Keep the session title as `<phase> · <n>%` (e.g. `Phase 4: UI · 15%`, `Champion coverage · 55%`), n computed as `ROADMAP.md` says for that phase. Rename with `mcp__ccd_session_mgmt__set_session_title` (session_id `"self"`) when the session starts work and after each merge that ticks an item or changes coverage. Add ` ✗ blocked` when stopped on a blocker.
+- When the work moves to a different phase, say so on the first line of the reply (`Moving from <phase> to <phase>`) and retitle.
+- Work that is in no phase (tooling, setup): title `Tooling`, no percentage.
+- If the tool is unavailable, put the title text on the first line of the reply instead.
 
 ## Keeping the status current (important)
 

@@ -1033,6 +1033,7 @@
   ]
  },
  "strings": {
-  "spell_tahmkenchpassive_tooltip": "Attacks deal <magicDamage>@TotalDamage@ bonus magic damage</magicDamage>. Against champions, they add a stack of <spellName>{{ Spell_TahmKenchPassive_Name }}</spellName> for @Duration@ seconds, up to @MaxStacks@ times.<br><br>At @MaxStacks@ stacks, <spellName>Tongue Lash</spellName> and <font color='#0bf7de'>Devour</font> become empowered against that champion."
+  "spell_tahmkenchpassive_tooltip": "Attacks deal <magicDamage>@TotalDamage@ bonus magic damage</magicDamage>. Against champions, they add a stack of <spellName>{{ Spell_TahmKenchPassive_Name }}</spellName> for @Duration@ seconds, up to @MaxStacks@ times.<br><br>At @MaxStacks@ stacks, <spellName>Tongue Lash</spellName> and <font color='#0bf7de'>Devour</font> become empowered against that champion.",
+  "spell_tahmkenchpassive_name": "An Acquired Taste"
  }
 }

@@ -1491,6 +1491,7 @@
   ]
  },
  "strings": {
-  "spell_secondsight_tooltip": "{{ Spell_SecondSight_Tooltip_@GameModeInteger@ }}"
+  "spell_secondsight_tooltip": "{{ Spell_SecondSight_Tooltip_@GameModeInteger@ }}",
+  "spell_secondsight_tooltip_1": "Upon killing a unit, Twisted Fate rolls his 'lucky' dice receiving 1 to 6 bonus gold."
  }
 }

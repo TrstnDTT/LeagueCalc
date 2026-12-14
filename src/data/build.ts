@@ -14,7 +14,8 @@ export function buildChampion(raw: RawChampion, overrides: Override[] = OVERRIDE
       if (e.unresolved) throw new AdapterError(`${raw.id} ${ab.key}: ${e.unresolved} in a damage tooltip has no formula. Add an override in src/data/overrides.ts.`);
     for (const h of ab.hits)
       if (h.unclear) throw new AdapterError(`${raw.id} ${ab.key}: ${h.unclear}. Add an override in src/data/overrides.ts that says how it lands.`);
-    const damageCalcs = Object.keys(adapted.spells[ab.key].calcs).filter((n) => /damage/i.test(n));
+    const notDamage = overrides.flatMap((o) => (o.champion === raw.id && o.notDamage?.key === ab.key ? o.notDamage.formulas : []));
+    const damageCalcs = Object.keys(adapted.spells[ab.key].calcs).filter((n) => /damage/i.test(n) && !notDamage.includes(n));
     if (!ab.hits.length && damageCalcs.length)
       throw new AdapterError(`${raw.id} ${ab.key}: has damage formula(s) ${damageCalcs.join(', ')} but no damage type in its tooltip. Add an override in src/data/overrides.ts.`);
   }

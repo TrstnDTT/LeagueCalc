@@ -4,10 +4,10 @@ import { effectValue } from '../engine/formula.ts';
 import { statsAt, type ChampionStats } from '../engine/stats.ts';
 import type { AbilityKey, Champion, Item, Part } from '../engine/types.ts';
 import { rawChampion, rawItems } from './__fixtures__/load.ts';
-import { AdapterError, adaptChampion, adaptItems, effectsFromTooltip, resolveCalc, spellContext, type SpellContext } from './cdragon/adapter.ts';
+import { AdapterError, adaptChampion, adaptItems, effectsFromTooltip, expandIncludes, hitsFromTooltip, resolveCalc, spellContext, stringsFor, type SpellContext } from './cdragon/adapter.ts';
 import { buildChampion } from './build.ts';
 import { STAT_CODES } from './cdragon/statCodes.ts';
-import { OVERRIDES, separateHits } from './overrides.ts';
+import { OVERRIDES, notDamage, separateHits } from './overrides.ts';
 
 const { cdragon, ddragon } = rawItems();
 const items = adaptItems(cdragon, ddragon);
@@ -587,6 +587,75 @@ describe('passives from the string table, health shares', () => {
     expect(share('<magicDamage>@P@% max Health</magicDamage>', { P: { ...flat(0.04), mDisplayAsPercent: true } }).unresolved).toMatch(/a % sign on a percent formula/);
     expect(share('<magicDamage>@X*100@ max Health</magicDamage>', { X: { ...flat(0.04), mDisplayAsPercent: true } }).unresolved).toMatch(/a multiplier without a % sign/);
     expect(share('<magicDamage>@X@% max Health</magicDamage>', { X: flat(150) }).unresolved).toMatch(/a share of 1.5 is above 100%/);
+  });
+});
+
+describe('tooltip references and includes', () => {
+  const ctx: SpellContext = { where: 'Test Q', maxRank: 1, values: { Base: [40] }, tags: [], calcs: {}, spell: 'KhazixQ' };
+
+  it('"@spell.<own spell>:X@" reads X of this spell, in any case', () => {
+    const tt = '<physicalDamage>@spell.KhazixQ:Base@ physical damage</physicalDamage> and <physicalDamage>@Spell.khazixq:Base*2@ damage</physicalDamage>';
+    expect(effectsFromTooltip(tt, ctx)).toEqual([{ id: 'Base', damageType: 'physical', parts: [{ kind: 'rank', values: [40] }] }]);
+  });
+
+  it("another spell's value is an unresolved effect that keeps its hit, so the build refuses instead of dropping it (Pantheon R)", () => {
+    const tt = 'Deals <physicalDamage>@spell.PantheonQ:HoldDamageCalc@ physical damage</physicalDamage>. Then deals <magicDamage>@Base@ magic damage</magicDamage>.';
+    const effects = effectsFromTooltip(tt, ctx);
+    expect(effects[0]).toEqual({ id: 'spell.PantheonQ:HoldDamageCalc', damageType: 'physical', parts: [], unresolved: "another spell's value @spell.PantheonQ:HoldDamageCalc@" });
+    expect(hitsFromTooltip(tt, ctx, effects).map((h) => h.id)).toEqual(['spell.PantheonQ:HoldDamageCalc', 'Base']);
+  });
+
+  it('a longer spell name is another spell (KhazixQEvolved is not KhazixQ)', () => {
+    const [e] = effectsFromTooltip('<physicalDamage>@spell.KhazixQEvolved:Base@ damage</physicalDamage>', ctx);
+    expect(e.unresolved).toBe("another spell's value @spell.KhazixQEvolved:Base@");
+  });
+
+  it('ids with . and : work in the "additional" and "per second" wording checks', () => {
+    const tt = 'Deals <magicDamage>@Base@ magic damage</magicDamage>. Deals an additional <magicDamage>@spell.ZyraP:PlantDamage@ magic damage</magicDamage>. Then <magicDamage>@spell.ZyraP:Tick@ magic damage</magicDamage> per second for 2 seconds.';
+    const effects = effectsFromTooltip(tt, ctx);
+    const hits = hitsFromTooltip(tt, ctx, effects);
+    expect(hits.map((h) => [h.id, !!h.condition, !!h.repeat])).toEqual([['Base', false, false], ['spell.ZyraP:PlantDamage', true, false], ['spell.ZyraP:Tick', false, true]]);
+  });
+
+  it('"@X@ Attack Damage" in a damage tag is a stat gain, not a hit (Gnar P, Riven R, Trundle Q)', () => {
+    expect(effectsFromTooltip('gains <physicalDamage>@Base@ Attack Damage</physicalDamage> and <physicalDamage>@Base@ bonus AD</physicalDamage> and <physicalDamage>@Base*-1@ Attack Damage</physicalDamage>', ctx)).toEqual([]);
+  });
+
+  it('a percent token before "AD" is a scaling, not a stat gain, and stays unresolved', () => {
+    expect(effectsFromTooltip('<physicalDamage>@Base*100@% bonus AD</physicalDamage>', ctx)).toEqual([
+      { id: 'Base', damageType: 'physical', parts: [], unresolved: 'percentage token @Base*100@%' },
+    ]);
+  });
+
+  it('an included tooltip resolves its tokens against this spell (Gangplank Q)', () => {
+    const strings = { spell_q_tooltip_1: 'fires a bullet dealing <physicalDamage>@Base@ physical damage</physicalDamage>' };
+    const tt = expandIncludes('{{Spell_Q_Tooltip_@GameModeInteger@}}@SpellModifierDescriptionAppend@', strings);
+    expect(effectsFromTooltip(tt, ctx)).toEqual([{ id: 'Base', damageType: 'physical', parts: [{ kind: 'rank', values: [40] }] }]);
+  });
+
+  it('{{includes}} expand from the string table, game mode 1, nested; unknown ones stay', () => {
+    const strings = { spell_x_tooltip_1: 'deals <magicDamage>@D@ damage</magicDamage> ({{ Spell_X_Name }})', spell_x_name: 'Bolt' };
+    expect(expandIncludes('{{ Spell_X_Tooltip_@GameModeInteger@ }}!', strings)).toBe('deals <magicDamage>@D@ damage</magicDamage> (Bolt)!');
+    expect(expandIncludes('{{ game_spell_Kayn_P_main_@f1@ }}', strings)).toBe('{{ game_spell_Kayn_P_main_@f1@ }}');
+  });
+
+  it('stringsFor keeps the passive tooltip and every include it or an ability tooltip reaches', () => {
+    const tf = rawChampion('TwistedFate');
+    const table = { ...tf.strings, spell_a_1: 'A {{ spell_b }}', spell_b: 'B', unused: 'x' };
+    const rcp = { spells: [{ dynamicDescription: '{{ Spell_A_@GameModeInteger@ }}' }] };
+    expect(stringsFor(tf.bin, rcp, table)).toEqual({ ...tf.strings, spell_a_1: 'A {{ spell_b }}', spell_b: 'B' });
+  });
+});
+
+describe('notDamage overrides', () => {
+  it('Fizz P builds only with its reduction formulas declared as not damage', () => {
+    expect(buildChampion(rawChampion('Fizz')).abilities.P.hits).toEqual([]);
+    expect(() => buildChampion(rawChampion('Fizz'), OVERRIDES.filter((o) => !o.notDamage))).toThrow(/Fizz P: has damage formula\(s\) DamageReductionCalc, MonsterDamageReductionCalc but no damage type/);
+  });
+
+  it('fails loudly when a formula is gone or the ability now has damage hits', () => {
+    expect(() => notDamage('Fizz', 'P', 'test', ['Nope']).apply(adaptChampion(rawChampion('Fizz')))).toThrow(/override Fizz P: formula Nope not found/);
+    expect(() => notDamage('Fizz', 'Q', 'test', ['TotalDamage']).apply(adaptChampion(rawChampion('Fizz')))).toThrow(/override Fizz Q: the ability has damage hits now; remove this entry/);
   });
 });
 

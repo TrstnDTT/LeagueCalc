@@ -79,6 +79,15 @@ export interface SpellContext {
   effectAmounts?: (number[] | undefined)[];
   /** String table key of the spell's tooltip (lowercase). */
   tooltipKey?: string;
+  /** Spell name, the last part of the record path (KhazixQ); tooltips refer to its values as "@spell.KhazixQ:BaseDamage@". */
+  spell?: string;
+}
+
+/** The tooltip with "@spell.<own spell>:X@" written as "@X@". References to another spell stay and block as unknown tokens. */
+export function ownTooltip(tooltip: string, ctx: SpellContext): string {
+  if (!ctx.spell) return tooltip;
+  const own = `@spell.${ctx.spell.toLowerCase()}:`;
+  return tooltip.replace(/@spell\.[\w.]+:/gi, (m) => (m.toLowerCase() === own ? '@' : m));
 }
 
 // shortcut: rcp maxLevel is always 0, so assume the standard 5/5/5/3; champions with other rank counts (Udyr, Jayce...) need an override.
@@ -281,10 +290,14 @@ function shownAsPercent(ctx: SpellContext, name: string, depth = 0): boolean {
   return shownAsPercent(ctx, c.mModifiedGameCalculation, depth + 1);
 }
 
+/** "@BonusAD@ Attack Damage" inside a damage tag is an Attack Damage gain (Gnar P, Riven R, Vayne R), not a hit. */
+export const AD_STAT_RE = /^\s*(?:bonus\s+)?(?:Attack Damage|AD)\b/i;
+
 const HEALTH_SHARE_RE = /^\s*(?:of\s+(?:the\s+)?(?:target's\s+|their\s+)?)?(max(?:imum)?|missing|current)[\s-]+Health/i; // "missing-Health": Bel'Veth R
 
 /** One effect per @token@ inside <physicalDamage>/<magicDamage>/<trueDamage> tags. */
-export function effectsFromTooltip(tooltip: string, ctx: SpellContext): DraftEffect[] {
+export function effectsFromTooltip(text: string, ctx: SpellContext): DraftEffect[] {
+  const tooltip = ownTooltip(text, ctx);
   const out = new Map<string, DraftEffect>();
   for (const tag of tooltip.matchAll(DAMAGE_TAG_RE)) {
     const damageType = DAMAGE_TAGS[tag[1]];
@@ -293,8 +306,13 @@ export function effectsFromTooltip(tooltip: string, ctx: SpellContext): DraftEff
       if (out.has(id)) continue;
       const calcName = Object.keys(ctx.calcs).find((k) => k.toLowerCase() === id.toLowerCase());
       // "@X@ max Health" / "@X@ of the target's missing Health": a share of the target's health, not flat damage.
-      const health = tag[2].slice(tok.index + text.length).match(HEALTH_SHARE_RE);
-      if (health) out.set(id, healthShare(ctx, { id, damageType, text, calcName, scale: mult ? Number(mult.slice(1)) : 1, pct: !!pct, words: health[1] }));
+      const after = tag[2].slice(tok.index + text.length);
+      // "@X@ AD" and "@X*-1@ AD" (Trundle Q) are stat gains; "@Ratio*100@% bonus AD" is a scaling and must stay unresolved.
+      if (!pct && AD_STAT_RE.test(after)) continue;
+      const health = after.match(HEALTH_SHARE_RE);
+      // "@spell.PantheonQ:HoldDamageCalc@" in Pantheon R: a value of another spell, at that spell's rank. Not modeled; an override must say what it is.
+      if (id.includes(':')) out.set(id, { id, damageType, parts: [], unresolved: `another spell's value ${text}` });
+      else if (health) out.set(id, healthShare(ctx, { id, damageType, text, calcName, scale: mult ? Number(mult.slice(1)) : 1, pct: !!pct, words: health[1] }));
       else if (mult || pct) out.set(id, { id, damageType, parts: [], unresolved: `percentage token ${text}` });
       else if (calcName) out.set(id, { id, damageType, parts: resolveCalc(ctx, calcName) });
       else if (ctx.values[id]) out.set(id, { id, damageType, parts: [{ kind: 'rank', values: ctx.values[id] }] });
@@ -311,7 +329,8 @@ export type DraftHit = Omit<AbilityHit, 'variants'> & { variants: { id: string; 
 const TICK_SECONDS_RE = /^(?:TickRate|TickInterval|TickTime|TimeBetweenTicks|DamageTickRate)$/i;
 
 /** Group an ability's tooltip effects into hits (see structure.ts). Every default the combo may use is written down here. */
-export function hitsFromTooltip(tooltip: string, ctx: SpellContext, effects: DraftEffect[]): DraftHit[] {
+export function hitsFromTooltip(text: string, ctx: SpellContext, effects: DraftEffect[]): DraftHit[] {
+  const tooltip = ownTooltip(text, ctx);
   const byId = new Map(effects.map((e) => [e.id, e]));
   const get = (id: string) => byId.get(id)!;
   return hitShapes(tooltip, effects.map((e) => e.id)).map((s) => {
@@ -347,7 +366,7 @@ export function spellContext(bin: Record<string, unknown>, path: string, maxRank
   const values = Object.fromEntries(s.DataValues.filter((d) => d.values).map((d) => [d.name, d.values!.slice(1, maxRank + 1)]));
   const effectAmounts = s.mEffectAmount.map((e) => e.value?.slice(1, maxRank + 1));
   const tooltipKey = s.mClientData?.mTooltipData?.mLocKeys?.keyTooltip?.toLowerCase();
-  return { where, maxRank, values, calcs: s.mSpellCalculations, tags: s.mSpellTags, effectAmounts, ...(tooltipKey && { tooltipKey }) };
+  return { where, maxRank, values, calcs: s.mSpellCalculations, tags: s.mSpellTags, effectAmounts, spell: path.split('/').at(-1), ...(tooltipKey && { tooltipKey }) };
 }
 
 /** Passive spell record path of a raw champion, or undefined if the character record is missing. */
@@ -356,8 +375,31 @@ function passivePath(bin: Record<string, unknown>): string | undefined {
   return root?.mCharacterPassiveSpell;
 }
 
-/** String table keys the adapter reads for this champion (lowercase): the passive tooltip. The rcp passive text has no damage tags. */
-export function stringKeys(bin: Record<string, unknown>): string[] {
+// "{{ Spell_GangplankQWrapper_Tooltip_@GameModeInteger@ }}": text kept in the string table. Game mode 1 is Summoner's Rift.
+const INCLUDE_RE = /\{\{\s*([\w@.]+)\s*\}\}/g;
+const includeKey = (k: string) => k.replace(/@GameModeInteger@/gi, '1').toLowerCase();
+
+/** The text with {{includes}} replaced from the string table; an include it cannot find (a runtime one such as Kayn's "@f1@") stays. */
+export function expandIncludes(text: string, strings: Record<string, string> = {}, depth = 0): string {
+  if (depth > 3) return text;
+  return text.replace(INCLUDE_RE, (m, k: string) => (includeKey(k) in strings ? expandIncludes(strings[includeKey(k)], strings, depth + 1) : m));
+}
+
+/** The string table entries the adapter reads for a champion: the passive tooltip and every {{include}} of it and of the ability tooltips. */
+export function stringsFor(bin: Record<string, unknown>, rcp: { spells: { dynamicDescription: string }[] }, table: Record<string, string>): Record<string, string> {
+  const out: Record<string, string> = {};
+  const includes = (t: string) => [...t.matchAll(INCLUDE_RE)].map((m) => includeKey(m[1]));
+  const queue = [...stringKeys(bin), ...rcp.spells.flatMap((s) => includes(s.dynamicDescription))];
+  for (let k = queue.pop(); k !== undefined; k = queue.pop()) {
+    if (k in out || !(k in table)) continue;
+    out[k] = table[k];
+    queue.push(...includes(table[k]));
+  }
+  return out;
+}
+
+/** String table keys of the passive tooltip (lowercase). The rcp passive text has no damage tags. */
+function stringKeys(bin: Record<string, unknown>): string[] {
   const path = passivePath(bin);
   const rec = path ? SpellRecord.safeParse(bin[path]) : undefined;
   const key = rec?.success ? rec.data.mSpell.mClientData?.mTooltipData?.mLocKeys?.keyTooltip : undefined;
@@ -381,19 +423,19 @@ export function adaptChampion(raw: RawChampion): AdaptedChampion {
     const info = rcp.spells.find((s) => s.spellKey === key.toLowerCase())!;
     const ctx = spellContext(raw.bin, `Characters/${root.mCharacterName}/Spells/${root.spellNames[i]}`, MAX_RANK[key], `${raw.id} ${key}`);
     spells[key] = ctx;
+    const tooltip = expandIncludes(info.dynamicDescription, raw.strings);
     abilities[key] = {
       key, name: info.name, maxRank: MAX_RANK[key],
       ...(ctx.tags.includes('PositiveEffect_EmpowerAttack') && { empoweredAttack: 'next' as const }),
-      hits: hitsFromTooltip(info.dynamicDescription, ctx, effectsFromTooltip(info.dynamicDescription, ctx)),
+      hits: hitsFromTooltip(tooltip, ctx, effectsFromTooltip(tooltip, ctx)),
       values: ctx.values,
     };
   });
 
-  // The rcp passive text is untagged; the string table has the tagged one. shortcut: {{includes}} are not expanded,
-  // so a passive whose whole tooltip is an include (Kalista, Ornn, Twisted Fate, Zilean) gets no hits; expand them if one matters.
+  // The rcp passive text is untagged; the string table has the tagged one.
   const p = spellContext(raw.bin, root.mCharacterPassiveSpell, 1, `${raw.id} P`);
   spells.P = p;
-  const passiveTooltip = p.tooltipKey ? raw.strings?.[p.tooltipKey] : undefined;
+  const passiveTooltip = p.tooltipKey && raw.strings?.[p.tooltipKey] !== undefined ? expandIncludes(raw.strings[p.tooltipKey], raw.strings) : undefined;
   abilities.P = { key: 'P', name: rcp.passive.name, maxRank: 1, hits: passiveTooltip ? hitsFromTooltip(passiveTooltip, p, effectsFromTooltip(passiveTooltip, p)) : [], values: p.values };
 
   return {

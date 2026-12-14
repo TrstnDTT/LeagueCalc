@@ -16,7 +16,7 @@ const statValue = (ctx: EvalContext, r: StatRef) => (r.stat === 'critChance' ? M
 export function partValue(p: Part, ctx: EvalContext): number {
   if (p.kind === 'level') return byRank(p, ctx);
   let v = byRank(p, ctx) * (p.byLevel ? p.byLevel[ctx.level - 1] : 1);
-  if (p.kind === 'stat') for (const t of p.times ?? []) v *= statValue(ctx, t);
+  if (p.kind !== 'rank') for (const t of p.times ?? []) v *= statValue(ctx, t);
   return v;
 }
 

@@ -422,6 +422,64 @@ describe('stat codes 8 (crit chance) and 9 (crit damage)', () => {
   });
 });
 
+describe('passives from the string table, health shares', () => {
+  const stub = { base: { ad: 0 }, bonus: { ad: 100 }, total: { ad: 0, ap: 0 } } as unknown as ChampionStats;
+  const value = (parts: Part[], rank: number, maxHp: number, st = stub) => effectValue({ id: 'x', damageType: 'true', parts }, { rank, level: 1, stats: st, target: { maxHp, currentHp: maxHp } });
+  const effect = (c: { abilities: Record<string, { hits: { variants: { effects: { id: string; damageType: string; parts: Part[] }[] }[] }[] }> }, key: string) =>
+    c.abilities[key].hits.flatMap((h) => h.variants.flatMap((v) => v.effects));
+
+  it('Lux P is built from its tagged string table text, no override needed', () => {
+    const lux = buildChampion(rawChampion('Lux'), []);
+    expect(effect(lux, 'P').map((e) => [e.id, e.damageType])).toEqual([['TotalDamage', 'magic']]);
+  });
+
+  it('Riven P gets its damage type (physical) from the string table: 30% total AD at level 1', () => {
+    const [p] = effect(adaptChampion(rawChampion('Riven')).champion, 'P');
+    expect([p.id, p.damageType]).toEqual(['TotalDamage', 'physical']);
+    const st = { base: {}, bonus: {}, total: { ad: 200 } } as unknown as ChampionStats;
+    expect(effectValue({ id: 'x', damageType: 'physical', parts: p.parts }, { rank: 1, level: 1, stats: st })).toBeCloseTo(60, 3);
+  });
+
+  it('Malzahar R zone: 10/15/20% max health (+2.5% per 100 AP) from a percent formula', () => {
+    const [zone] = effect(buildChampion(rawChampion('Malzahar')), 'R').filter((e) => e.id === 'ZoneDamageTooltip');
+    expect(zone.parts.every((p) => p.kind === 'targetHealth' && p.of === 'max')).toBe(true);
+    expect(value(zone.parts, 1, 2000)).toBeCloseTo(200, 3); // 2 x 0.05 = 10% of 2000
+    expect(value(zone.parts, 3, 2000, { base: {}, bonus: {}, total: { ap: 100 } } as unknown as ChampionStats)).toBeCloseTo(450, 3); // (4 + 0.005 x 100) x 0.05 = 22.5%
+  });
+
+  it('Vi W: (4% + 3.5% per 100 bonus AD) max health keeps the AD ratio as a stat factor', () => {
+    const [w] = effect(buildChampion(rawChampion('Vi')), 'W');
+    expect(value(w.parts, 1, 2000)).toBeCloseTo(150, 3); // (4 + 0.035 x 100) x 0.01 = 7.5% of 2000
+  });
+
+  it('Aatrox P: 4% max health at level 1 rising to 10% at 18 (a level formula as a health share)', () => {
+    const [pd] = effect(adaptChampion(rawChampion('Aatrox')).champion, 'P');
+    expect(pd.parts).toMatchObject([{ kind: 'targetHealth', of: 'max', values: [1] }]);
+    const at = (level: number) => effectValue({ id: 'x', damageType: 'magic', parts: pd.parts }, { rank: 1, level, stats: stub, target: { maxHp: 2000, currentHp: 2000 } });
+    expect(at(1)).toBeCloseTo(80, 3);
+    expect(at(18)).toBeCloseTo(200, 3);
+  });
+
+  it('Ambessa Q "@A@ + @B@ max Health": only B is a health share', () => {
+    const ids = effect(adaptChampion(rawChampion('Ambessa')).champion, 'Q');
+    const kinds = (id: string) => ids.find((e) => e.id === id)!.parts.map((p) => p.kind);
+    expect(kinds('Calc_Damage_1_Max').every((k) => k !== 'targetHealth')).toBe(true);
+    expect(kinds('Calc_Damage_1_Percent_Max').every((k) => k === 'targetHealth')).toBe(true);
+  });
+
+  it("\"of the target's maximum Health\" is a max-health share", () => {
+    const ctx: SpellContext = { where: 'Test X', maxRank: 1, values: {}, tags: [], calcs: { Pct: { __type: 'GameCalculation', mDisplayAsPercent: true, mFormulaParts: [{ __type: 'NumberCalculationPart', mNumber: 0.1 }] } } };
+    const [e] = effectsFromTooltip("<magicDamage>@Pct@ of the target's maximum Health</magicDamage>", ctx);
+    expect(e.parts).toEqual([{ kind: 'targetHealth', of: 'max', values: [0.1] }]);
+  });
+
+  it('a health share that is not a percent formula stays unresolved', () => {
+    const ctx: SpellContext = { where: 'Test X', maxRank: 1, values: {}, tags: [], calcs: { Flat: { __type: 'GameCalculation', mFormulaParts: [{ __type: 'NumberCalculationPart', mNumber: 5 }] } } };
+    const [e] = effectsFromTooltip('<magicDamage>@Flat@ of the target\'s missing Health</magicDamage>', ctx);
+    expect(e.unresolved).toBe('health share @Flat@ missing Health');
+  });
+});
+
 describe('failures are loud', () => {
   const ctx = (part: object): SpellContext => ({
     where: 'Test X', maxRank: 1, values: {}, tags: [],
@@ -441,7 +499,8 @@ describe('failures are loud', () => {
   });
 
   it('damage formula without a damage type and without an override', () => {
-    expect(() => buildChampion(rawChampion('Lux'), [])).toThrow(/Lux P: has damage formula\(s\) TotalDamage but no damage type/);
+    // Lux P is typed by its string table text; without that text it has no damage type.
+    expect(() => buildChampion({ ...rawChampion('Lux'), strings: {} }, [])).toThrow(/Lux P: has damage formula\(s\) TotalDamage but no damage type/);
   });
 
   it('override fails if the data it expects is gone', () => {

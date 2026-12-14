@@ -443,6 +443,13 @@
       "mDisplayAsPercent": true,
       "__type": "GameCalculation"
      }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "game_character_passiveTooltip_Cassiopeia"
+      }
+     }
     }
    }
   },
@@ -487,6 +494,13 @@
        }
       ],
       "__type": "GameCalculation"
+     }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "game_character_passiveDescription_CassiopeiaFeats"
+      }
      }
     }
    }
@@ -658,7 +672,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_CassiopeiaQ_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Cassiopeia/Spells/CassiopeiaEAbility/CassiopeiaE": {
@@ -785,7 +806,14 @@
      "Trait_DamageAbility",
      "Trait_ActiveHeal",
      "Trait_SignatureSpell"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_CassiopeiaE_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Cassiopeia/Spells/CassiopeiaCritAttack": {
@@ -940,7 +968,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_CassiopeiaW_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Cassiopeia/Spells/CassiopeiaWAbility/CassiopeiaWSlow": {
@@ -1145,7 +1180,14 @@
      "Trait_ImmobilizingCCSpell",
      "Trait_DamageAbility",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_CassiopeiaR_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Cassiopeia/Spells/CassiopeiaBasicAttack2": {
@@ -1189,5 +1231,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "game_character_passivetooltip_cassiopeia": "Cassiopeia increases the effectiveness of all <speed>Move Speed</speed> bonuses by @PercentHasteMod@."
  }
 }

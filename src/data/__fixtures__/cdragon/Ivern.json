@@ -148,7 +148,14 @@
      "Trait_Ammo",
      "Trait_Target_Area",
      "Trait_Low_Damage"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_IvernW_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Ivern/Spells/IvernPAbility/IvernPCollection": {
@@ -426,7 +433,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_IvernP_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Ivern/Spells/IvernPAbility/IvernPNexusBlitz": {
@@ -523,7 +537,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_IvernRRecast_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Ivern/Spells/IvernRAbility/IvernRChargeGolem": {
@@ -819,7 +840,14 @@
      "Trait_DamageAbility",
      "Trait_Pet",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_IvernR_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Ivern/Spells/IvernRAbility/IvernRMissile": {
@@ -983,7 +1011,14 @@
      "Trait_DamageAbility",
      "Trait_SignatureSpell",
      "Trait_Ranged_StopsFirstHit"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_IvernQ_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Ivern/Spells/IvernEAbility/IvernE": {
@@ -1114,7 +1149,14 @@
      "Trait_DamageAbility",
      "Trait_Shield",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_IvernE_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Ivern/Spells/IvernBasicAttackRanged2": {
@@ -1352,5 +1394,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "spell_ivernp_tooltip": "Ivern will not hurt non-epic monsters. Instead, Ivern can right click a monster to grow a <font color='#55FF00'>Grove</font> that costs <healing>@HealthTooltip@ Health</healing> and <scaleMana>@ManaTooltip@ Mana</scaleMana>.<br><br><font color='#55FF00'>Groves</font>:<li> Grow over @HarvestDuration@ second(s)<li> Once fully grown, Ivern can harvest them, freeing the camp and earning gold and experience<li> Ivern can also <spellName>Smite</spellName> the <font color='#55FF00'>Groves</font> to instantly grow and free the camp, earning gold and experience@SpellModifierDescriptionAppend@"
  }
 }

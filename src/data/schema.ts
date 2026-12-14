@@ -13,7 +13,7 @@ const Part = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('rank'), values: arr, byLevel: levels.optional() }),
   z.strictObject({ kind: z.literal('stat'), stat, scope, values: arr, byLevel: levels.optional(), times: statRefs }),
   z.strictObject({ kind: z.literal('level'), values: levels }),
-  z.strictObject({ kind: z.literal('targetHealth'), of: z.enum(['max', 'missing', 'current']), values: arr, byLevel: levels.optional() }),
+  z.strictObject({ kind: z.literal('targetHealth'), of: z.enum(['max', 'missing', 'current']), values: arr, byLevel: levels.optional(), times: statRefs }),
 ]);
 
 const DamageEffect = z.strictObject({

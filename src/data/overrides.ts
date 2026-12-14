@@ -3,7 +3,7 @@
 // Entries read numbers from the ability's own data values, so they stay correct across patches,
 // and throw if the data no longer looks the way they expect.
 import type { AbilityKey } from '../engine/types.ts';
-import { AdapterError, resolveCalc, type AdaptedChampion, type DraftEffect, type DraftHit } from './cdragon/adapter.ts';
+import { AdapterError, type AdaptedChampion, type DraftEffect, type DraftHit } from './cdragon/adapter.ts';
 
 export interface Override {
   champion: string;
@@ -123,13 +123,6 @@ export const OVERRIDES: Override[] = [
     apply(a) {
       effect(a, 'Q', 'RocketDamage');
       a.champion.abilities.Q.empoweredAttack = 'toggle';
-    },
-  },
-  {
-    champion: 'Lux',
-    why: 'The passive tooltip in the rcp file is untagged plain text ("bonus magic damage"), so the adapter cannot see the damage type. The formula itself resolves.',
-    apply(a) {
-      a.champion.abilities.P.hits.push({ id: 'TotalDamage', variants: [{ id: 'base', effects: [{ id: 'TotalDamage', damageType: 'magic', parts: resolveCalc(a.spells.P, 'TotalDamage') }] }] });
     },
   },
 

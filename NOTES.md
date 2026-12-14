@@ -14,7 +14,8 @@ Read this first in a new session. Details for each item are in the sections belo
 - **`GameCalculationModified`** supported (formula x multiplier).
 - **Formula parts `SumOfSubParts`, `ProductOfSubParts`, `StatBySubPart`, `EffectValue`** supported (2026-12-12). Products are multiplied out; a part can carry `byLevel` (a factor per champion level, e.g. Riven P = AD x 30-45% by level). A stat part can carry more stat factors (`times`, e.g. Sivir Q's bonus AD x crit chance x crit damage); only a product with a target-health part is refused (formula data never produces one). `EffectValue` reads the spell's `mEffectAmount` (index counts from 1; fixtures now keep it).
 - **Separate-hit override format:** `separateHits(champion, key, why, { hitId: how })` in `src/data/overrides.ts`, where how is `{ always: true }`, `{ when: label, default? }`, `{ versionOf: hitId, isDefault? }` or `{ ignore: reason }`. Each entry throws if the hit is gone or no longer unclear, so a reworded tooltip can't leave a stale entry. Applied to Malphite W, Malzahar R, Anivia Q, Swain R, Ivern W, Ambessa W. The coverage report applies overrides before reporting "several hits".
-- **Coverage report:** `npm run data:coverage` writes `COVERAGE.md` (patch 16.24.1: 32 champions automatic, 8 via overrides/handlers, 133 need work; 77 "several hits" blockers, the biggest group after untyped passives).
+- **Passives from the string table (2026-12-12):** the rcp passive text is untagged, so the data script keeps each champion's passive tooltip from `lol.stringtable.json` (`RawChampion.strings`, `stringKeys()`); the adapter builds passive hits from it like Q/W/E/R. `{{includes}}` are not expanded (Kalista, Ornn, Twisted Fate, Zilean get no passive hits). Lux P no longer needs an override.
+- **Coverage report:** `npm run data:coverage` writes `COVERAGE.md` (patch 16.24.1: 44 champions automatic, 9 via overrides/handlers, 120 need work; 86 "several hits" and 50 "percent value" blockers are the biggest groups)
 - **Phase 4 (UI), first page (2026-12-12, committed in fe10bd0, awaiting user test):** `src/App.tsx` is a combo calculator: champion, level, ranks, up to 6 completed items, each once (stat-less ones such as wards, elixirs and jungle pets are hidden), target (max/current HP, armor, MR), a combo strip of keycaps (add auto/Q/W/E/R; Alt+Left/Right moves a step, Delete or Backspace removes it; labelled mouse buttons for touch screen readers). Output: HP bar, total, by damage type, by source, every hit in order, and the engine's `assumptions` with "unverified" badges. Form validation and engine errors show as messages (the UI checks ranks are numbers >= 0 and current HP >= 1; the engine checks rank limits); an empty combo shows only the "add a step" hint, but still reports impossible ranks; while a champion loads a "Loading …" note sits under the dropdown, which keeps showing the loaded champion; a failed load after the first shows inline next to any form error, keeps the last champion, clears on the next pick, and picking the failed one again retries; one always-mounted polite live region reads out the load error (if any) followed by the form error or the total. Restyled with `src/ui/tokens.css` (Archivo, self-hosted). Form-to-`ComboInput` logic in `src/ui/form.ts` (tested). Vite template files removed. `npm run dev` (also `.claude/launch.json` "dev").
 - **Not started:** Phase 3 (build optimizer in a Web Worker).
 - Working agreement: stop after each phase for testing; commit only when asked; tests use hand-computed expected values.
@@ -28,6 +29,7 @@ Read this first in a new session. Details for each item are in the sections belo
 - **Cast events not modeled yet:** `onAbility` runs after an ability step's damage, for every ability step. Spellblade items (Sheen, Lich Bane, Trinity Force) will need an `onCast` hook at the start of every ability step, damaging or not.
 - **Overrides read values from the ability's own data** and throw if the data changes shape, so a patch can't silently break them.
 - **Hit defaults (2026-12-12, user-approved):** ranges you control -> max (full charge, max travel); choices -> max/empowered version; conditions -> met; missing-health ranges -> read from the target; minion/monster-only versions dropped. Damage over time counts a 3 s window (`ComboInput.dotWindow`), capped by the duration in the tooltip, in real ticks when the data has a tick value (`TickRate` etc.), else 1 tick/s (marked as assumed). Separate hits are built automatically only for clear wording ("per second", "If …", "an additional …"); others need a `separateHits` override in `src/data/overrides.ts` (done for Anivia Q, Malphite W, Malzahar R, Swain R, Ivern W, Ambessa W; LeBlanc R and Zac R do not fit its four kinds yet).
+- **Health shares (2026-12-12):** "@X@ max/missing/current Health" in a damage tag is a share of the target's health. It becomes `targetHealth` parts (stat ratios as `times`) only when the formula has `mDisplayAsPercent` (Vi W, Malzahar R, Aatrox P: the value is the fraction); otherwise it is unresolved and blocks, like "@X@%". Before this, 49 ability tokens were silently counted as flat damage. All 70 such tokens in patch 16.24 mean the target's health.
 - **Stat products (2026-12-12):** pinning codes 8/9 alone unblocked nothing, because their formulas multiply stats (bonus AD x crit chance x crit damage), so stat parts got a list of extra stat factors instead of refusing.
 - **One way for ranges:** Jinx R's floor-to-max travel range now comes from the adapter; the old `ramp` field and minFraction check are gone. A range is a straight line between two versions, per damage type.
 
@@ -49,8 +51,8 @@ Read this first in a new session. Details for each item are in the sections belo
 
 0. Phase 4 frontend: steps 1-3 done 2026-12-12 (contract, design direction, restyle), awaiting the user's test. Engine requests for the UI are under "Frontend > Requests to the engine". Later: per-hit choice UI, `dotWindow` input. Committed in fe10bd0 together with the regenerated `public/data`. Reviewer nice-to-haves 5-10 and the follow-up review fixes committed in eb587e3; the reviewer's findings 1-7 on eb587e3 fixed afterwards (uncommitted).
 
-1. Write `separateHits` entries for the remaining 77 "several hits" blockers (needs a judgement per hit; LeBlanc R's mimicked spells and Zac R's repeated bounces don't fit the four kinds yet).
-2. Use the string table (`game/en_us/data/menu/en_us/lol.stringtable.json`, 33 MB, fine at build time) to get damage types for passives.
+1. Write `separateHits` entries for the remaining 86 "several hits" blockers (needs a judgement per hit; LeBlanc R's mimicked spells and Zac R's repeated bounces don't fit the four kinds yet).
+2. "percent value" blockers (50): `@X*100@%` tokens and health shares whose formula is not a percent formula (Wukong R, Jarvan IV P); each needs an override or a rule for what the number means.
 3. Rerun `npm run data:coverage` after each step and commit the updated `COVERAGE.md`.
 4. Practice-tool verification for Garen, Lux and Jinx (`PRACTICE_TOOL.md`), done by the user; fix expected values in `src/data/build.test.ts` where the game disagrees.
 
@@ -117,7 +119,8 @@ The contract between the UI (`src/App.tsx`, `src/ui/`) and the engine. The UI on
 ## Data pipeline
 
 - `npm run data:update`: fetches the current patch from Data Dragon and CommunityDragon, adapts, applies `src/data/overrides.ts`, validates with zod and writes `public/data/{patch}/` and `public/data/manifest.json`. Any unknown stat code, unresolvable formula or untyped damage fails the script, never the app.
-- `npm run data:fixtures`: refreshes the trimmed test fixtures in `src/data/__fixtures__/cdragon/`.
+- `npm run data:fixtures`: refreshes the trimmed test fixtures in `src/data/__fixtures__/cdragon/` (with each champion's string table entries).
+- The data script downloads `lol.stringtable.json` (33 MB) once per run and keeps only the passive tooltips.
 - Supported champions are listed in `scripts/data-update.ts` (`SUPPORTED`). Add one at a time once its tests pass.
 - GitHub Action `Update game data` (manual for now) runs the script and opens a PR.
 - `scripts/cdragon-spike.mjs`: debug tool that prints a champion bin's formulas.
@@ -129,7 +132,7 @@ The contract between the UI (`src/App.tsx`, `src/ui/`) and the engine. The UI on
 - Ability formulas from CommunityDragon: per-rank values, stat ratios (total/base/bonus), level tables, level breakpoints, constant multipliers.
 - Damage types from tooltip tags (`<physicalDamage>` and so on).
 - Empowered attacks: Garen Q (`next`) and Jinx Q rockets (`toggle`) are marked as replacing an auto.
-- Overrides: Garen R missing-health damage, Garen E nearest-enemy bonus (moved to the handler), Jinx R missing-health damage (travel range from the adapter), Jinx Q toggle, Lux passive damage type.
+- Overrides: Garen R missing-health damage, Garen E nearest-enemy bonus (moved to the handler), Jinx R missing-health damage (travel range from the adapter), Jinx Q toggle. (Lux passive damage type now comes from the string table.)
 - Handlers: Garen E spin count (default repeat, settable per step), nearest-enemy multiplier, armor shred.
 
 ## Implemented (Phase 2)

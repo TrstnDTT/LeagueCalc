@@ -311,7 +311,14 @@
     "mSpellTags": [
      "PositiveEffect_MoveBlock",
      "Trait_DamageAbility"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_XinZhaoE_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/XinZhao/Spells/XinZhaoQKnockup": {
@@ -597,7 +604,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_XinZhaoW_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/XinZhao/Spells/XinZhaoWAbility/XinZhaoWMissile": {
@@ -756,7 +770,14 @@
      "Trait_AttackBuff_Duration",
      "Trait_Melee_SmallWindup",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_XinZhaoR_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/XinZhao/Spells/XinZhaoQAbility/XinZhaoQ": {
@@ -825,7 +846,14 @@
      "Trait_ImmobilizingCCSpell",
      "Trait_DamageAbility",
      "Trait_Strike"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_XinZhaoQ_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/XinZhao/Spells/XinZhaoPAbility/XinZhaoP": {
@@ -968,6 +996,13 @@
        }
       ],
       "__type": "GameCalculation"
+     }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_XinZhaoP_Tooltip"
+      }
      }
     }
    }
@@ -1462,5 +1497,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "spell_xinzhaop_tooltip": "Every third Attack or strike with <spellName>Wind Becomes Lightning</spellName> deals an additional <physicalDamage>@TotalDamage@ physical damage</physicalDamage> and restores <healing>@TotalHealing@ Health</healing>."
  }
 }

@@ -23,7 +23,7 @@ export type Part =
   | { kind: 'stat'; stat: StatKey; scope: StatScope; values: number[]; byLevel?: number[]; times?: StatRef[] }
   | { kind: 'level'; values: number[] }
   /** Fraction (0.25 = 25%) of the target's health. */
-  | { kind: 'targetHealth'; of: 'max' | 'missing' | 'current'; values: number[]; byLevel?: number[] };
+  | { kind: 'targetHealth'; of: 'max' | 'missing' | 'current'; values: number[]; byLevel?: number[]; times?: StatRef[] };
 
 export interface StatRef { stat: StatKey; scope: StatScope }
 

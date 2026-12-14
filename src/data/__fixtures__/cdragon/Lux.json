@@ -129,7 +129,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_LuxW_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Lux/Spells/LuxPrismaticWaveAbility/LuxPrismaticWaveReturn": {
@@ -246,7 +253,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_LuxQ_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Lux/Spells/LuxIlluminationPassiveAbility/LuxIlluminatingFraulein": {
@@ -328,6 +342,13 @@
        }
       ],
       "__type": "GameCalculation"
+     }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Buff_LuxP_Tooltip"
+      }
      }
     }
    }
@@ -503,7 +524,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_LuxE_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Lux/Spells/LuxLightStrikeKugelAbility/LuxLightstrikeToggle": {
@@ -639,7 +667,14 @@
      "Trait_DamageAbility",
      "Trait_Ranged_Piercing",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_LuxR_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Lux/Spells/LuxRAbility/LuxRVfxMis": {
@@ -1047,5 +1082,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "buff_luxp_tooltip": "Lux's damaging Abilities mark enemies for @DebuffDuration@ seconds. Lux's Attacks consume the mark, dealing <magicDamage>@TotalDamage@ magic damage</magicDamage>.<br><br><spellName>Final Spark</spellName> will consume marks on enemies it hits and refresh them."
  }
 }

@@ -260,7 +260,14 @@
      "Trait_Untargetable",
      "Trait_SignatureSpell",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_FizzE_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Fizz/Spells/FizzEAbility/FizzEBuffer": {
@@ -508,7 +515,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_FizzPassive_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Fizz/Spells/FizzWAbility/FizzWBasicAttack": {
@@ -762,7 +776,14 @@
      "Trait_AttackBuff_Duration",
      "Trait_Strike",
      "Trait_Low_Damage"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_FizzW_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Fizz/Spells/FizzWAbility/FizzWAttack": {
@@ -1090,7 +1111,14 @@
      "Trait_ImmobilizingCCSpell",
      "Trait_DamageAbility",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_FizzR_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Fizz/Spells/FizzBasicAttack": {
@@ -1227,7 +1255,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_FizzQ_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Fizz/Spells/FizzBasicAttack2": {
@@ -1531,5 +1566,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "spell_fizzpassive_tooltip": "Fizz is Ghosted and takes @DamageReductionCalc@ reduced damage from all sources."
  }
 }

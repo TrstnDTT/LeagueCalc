@@ -170,7 +170,14 @@
      "Trait_DamageAbility",
      "Trait_Shield",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GalioR_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Galio/Spells/GalioCritAttack": {
@@ -551,7 +558,14 @@
      "Trait_SignatureSpell",
      "Trait_Low_Damage",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GalioW_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Galio/Spells/GalioPassiveAbility/GalioPassive": {
@@ -627,6 +641,13 @@
       ],
       "mPrecision": -1,
       "__type": "GameCalculation"
+     }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GalioPassive_Tooltip"
+      }
      }
     }
    }
@@ -769,7 +790,14 @@
      "Trait_DamageAbility",
      "Trait_DoT",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GalioQ_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Galio/Spells/GalioPassiveAttack": {
@@ -846,7 +874,14 @@
      "Trait_ImmobilizingCCSpell",
      "Trait_PlayerSelectedDashDirection",
      "Trait_DamageAbility"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GalioE_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Galio/CharacterRecords/Root": {
@@ -1149,5 +1184,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "spell_galiopassive_tooltip": "Galio's Attacks have increased attack speed and deal <magicDamage>@TotalDamage@ magic damage</magicDamage> to surrounding enemies. <br><br>This effect's cooldown is reduced by @ChargeRatePerHit@ seconds when Galio hits an enemy champion or epic monster with an ability, once per cast."
  }
 }

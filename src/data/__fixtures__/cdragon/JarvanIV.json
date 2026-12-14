@@ -71,6 +71,13 @@
       ],
       "__type": "GameCalculation"
      }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_JarvanIVMartialCadence_Tooltip"
+      }
+     }
     }
    }
   },
@@ -181,7 +188,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_JarvanIVDragonStrike_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/JarvanIV/Spells/JarvanIVBasicAttack": {
@@ -244,7 +258,14 @@
      "Trait_RecastOrReplaceSpell",
      "Trait_CreateTerrain",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_JarvanIVCataclysm_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/JarvanIV/Spells/JarvanIVCritAttack": {
@@ -380,7 +401,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_JarvanIVGoldenAegis_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/JarvanIV/Spells/JarvanIVDemacianStandardAbility/JarvanIVDemacianStandard": {
@@ -546,7 +574,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_JarvanIVDemacianStandard_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/JarvanIV/CharacterRecords/Root": {
@@ -861,5 +896,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "spell_jarvanivmartialcadence_tooltip": "Jarvan's Attacks deal an additional <physicalDamage>@TooltipCurrentHealthDamage*100@% current Health physical damage</physicalDamage>. This effect has a @TooltipCooldown@ second Cooldown per target."
  }
 }

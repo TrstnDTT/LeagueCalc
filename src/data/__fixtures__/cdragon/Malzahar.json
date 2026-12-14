@@ -229,7 +229,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_MalzaharW_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Malzahar/Spells/MalzaharWAbility/MalzaharWCancel": {
@@ -469,7 +476,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_MalzaharW_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Malzahar/Spells/MalzaharQAbility/MalzaharQ": {
@@ -594,7 +608,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_MalzaharQ_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Malzahar/Spells/MalzaharQAbility/MalzaharQMissile": {
@@ -703,7 +724,14 @@
     "mSpellTags": [
      "Trait_CCImmune",
      "Trait_Immune"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_MalzaharPassive_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Malzahar/Spells/MalzaharBasicAttack": {
@@ -948,7 +976,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_MalzaharR_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Malzahar/Spells/MalzaharEAbility/MalzaharE": {
@@ -1094,7 +1129,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_MalzaharE_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Malzahar/Spells/MalzaharBasicAttack2": {
@@ -1388,5 +1430,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "spell_malzaharpassive_tooltip": "Malzahar gains @DRPercent@% damage reduction and immunity from <status>Disabling</status> and <status>Immobilizing</status> effects, lingering for @LingerDuration@ seconds after taking damage or blocking one of those effects. This effect has a @ShieldCooldown@ second Cooldown."
  }
 }

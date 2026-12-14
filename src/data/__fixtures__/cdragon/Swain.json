@@ -438,14 +438,28 @@
      "Trait_ActiveHeal",
      "Trait_DoT",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_SwainR_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Swain/Spells/SwainRAbility/SwainRSoulFlare": {
    "mSpell": {
     "mSpellTags": [
      "Trait_Ultimate"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_SwainRSoulFlare_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Swain/Spells/SwainQAbility/SwainQ": {
@@ -553,7 +567,14 @@
      "Trait_SignatureSpell",
      "Trait_Ranged_Piercing",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_SwainQ_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Swain/Spells/SwainEAbility/SwainEReturnMissile": {
@@ -563,7 +584,14 @@
    "mSpell": {
     "mSpellTags": [
      "Trait_FreeRecast"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_SwainE2_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Swain/Spells/SwainEAbility/SwainE": {
@@ -668,7 +696,14 @@
      "Trait_DamageAbility",
      "Trait_Low_Damage",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_SwainE_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Swain/Spells/SwainPDummyCast": {
@@ -1100,6 +1135,13 @@
       ],
       "__type": "GameCalculation"
      }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_SwainPassive_Tooltip2"
+      }
+     }
     }
    }
   },
@@ -1242,7 +1284,14 @@
      "Trait_Target_Area",
      "Trait_Ranged_Zone",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_SwainW_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Swain/Spells/SwainRMegaNovaMissile": {
@@ -1827,5 +1876,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "spell_swainpassive_tooltip2": "Swain collects <font color='#FF3F3F' size='18'>Soul Fragments</font> from <spellName>Vision of Empire</spellName>, <spellName>Nevermove</spellName>, and enemy champion deaths. <font color='#FF3F3F' size='18'>Soul Fragments</font> restore<healing> @PassiveHealPercent@ maximum Health</healing> and permanently grant Swain <healing>@HealthIncrement@ max Health</healing>.<br><br>Soul Fragments collected: @f1@<br>Total Health gained: <scaleHealth>@MaxHealthGained@</scaleHealth>"
  }
 }

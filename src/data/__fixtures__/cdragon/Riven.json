@@ -136,7 +136,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_RivenTriCleave_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Riven/Spells/RivenTriCleaveAbility/RivenTriCleaveDamage": {
@@ -491,7 +498,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_RivenMartyr_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Riven/Spells/RivenWindslashMissileRight": {
@@ -683,7 +697,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_RivenFeint_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Riven/Spells/RivenWindslashMissileLeft": {
@@ -836,6 +857,13 @@
        }
       ],
       "__type": "GameCalculation"
+     }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_RivenPassive_Tooltip"
+      }
      }
     }
    }
@@ -1118,7 +1146,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_RivenFengShuiEngine_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Riven/CharacterRecords/Root": {
@@ -1433,5 +1468,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "spell_rivenpassive_tooltip": "Using an Ability grants Riven a charge for 6 seconds (max @Charges@). Her Attacks spend a charge to deal an additional <physicalDamage>@TotalDamage@ physical damage</physicalDamage>."
  }
 }

@@ -240,7 +240,14 @@
      "Trait_Target_Area",
      "Trait_Ranged_Zone",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GlacialStorm_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Anivia/Spells/RebirthMarkerAbility/RebirthMarker": {
@@ -301,6 +308,13 @@
       "mExpandedTooltipCalculationDisplay": 1,
       "mModifiedGameCalculation": "BonusResists",
       "__type": "GameCalculationModified"
+     }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_RebirthMarker_Tooltip"
+      }
      }
     }
    }
@@ -450,7 +464,14 @@
      "Trait_Ranged_StopsFirstHit",
      "Trait_Low_Damage",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_FlashFrost_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Anivia/Spells/AniviaBasicAttack": {
@@ -504,7 +525,14 @@
     "mSpellTags": [
      "Trait_DamageAbility",
      "Trait_SignatureSpell"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_Frostbite_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Anivia/Spells/AniviaCritAttack": {
@@ -631,7 +659,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_Crystallize_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Anivia/CharacterRecords/Root": {
@@ -927,5 +962,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "spell_rebirthmarker_tooltip": "Upon taking fatal damage, Anivia reverts to an egg, healing to full Health and receiving <Level>@BonusResists@</Level> <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR>. If she survives for 6 seconds, she is reborn."
  }
 }

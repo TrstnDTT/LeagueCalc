@@ -4,7 +4,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { z } from 'zod';
-import { adaptItems } from '../src/data/cdragon/adapter.ts';
+import { adaptItems, stringKeys } from '../src/data/cdragon/adapter.ts';
 import { buildChampion } from '../src/data/build.ts';
 import type { RawChampion } from '../src/data/cdragon/adapter.ts';
 import { coverageReport } from './coverage.ts';
@@ -39,8 +39,9 @@ function trimBin(bin: Record<string, unknown>) {
     const rec = v as { __type?: string; mSpell?: Record<string, unknown> };
     if (rec.__type === 'CharacterRecord') out[k] = v;
     else if (rec.mSpell) {
-      const { DataValues, mSpellCalculations, mSpellTags, mEffectAmount } = rec.mSpell;
-      out[k] = { mSpell: { DataValues, mSpellCalculations, mSpellTags, mEffectAmount } };
+      const { DataValues, mSpellCalculations, mSpellTags, mEffectAmount, mClientData } = rec.mSpell as Record<string, any>;
+      const keyTooltip = mClientData?.mTooltipData?.mLocKeys?.keyTooltip;
+      out[k] = { mSpell: { DataValues, mSpellCalculations, mSpellTags, mEffectAmount, ...(keyTooltip && { mClientData: { mTooltipData: { mLocKeys: { keyTooltip } } } }) } };
     }
   }
   return out;
@@ -74,15 +75,21 @@ async function main() {
     .parse(await get(`${DDRAGON}/cdn/${patch}/data/en_US/champion.json`)).data;
   const ddItems = await get(`${DDRAGON}/cdn/${patch}/data/en_US/item.json`);
   const cdItems = (await get(`${CDRAGON}/game/items.cdtb.bin.json`)) as Record<string, unknown>;
+  // 33 MB; only the passive tooltips are kept (see stringKeys).
+  const stringTable = z.object({ entries: z.record(z.string(), z.string()) })
+    .parse(await get(`${CDRAGON}/game/en_us/data/menu/en_us/lol.stringtable.json`)).entries;
 
   const fetchChampion = async (id: string) => {
     const key = ddChampions[id]?.key;
     if (!key) throw new Error(`${id} is not a Data Dragon champion id`);
     const alias = id.toLowerCase();
+    const bin = (await get(`${CDRAGON}/game/data/characters/${alias}/${alias}.bin.json`)) as Record<string, unknown>;
+    const strings = Object.fromEntries(stringKeys(bin).filter((k) => k in stringTable).map((k) => [k, stringTable[k]]));
     return {
       id,
-      bin: (await get(`${CDRAGON}/game/data/characters/${alias}/${alias}.bin.json`)) as Record<string, unknown>,
+      bin,
       rcp: await get(`${CDRAGON}/plugins/rcp-be-lol-game-data/global/default/v1/champions/${key}.json`),
+      strings,
     };
   };
 
@@ -106,7 +113,7 @@ async function main() {
     const dir = join(ROOT, 'src/data/__fixtures__/cdragon');
     for (const id of [...SUPPORTED, ...FIXTURE_ONLY]) {
       const raw = await fetchChampion(id);
-      await writeJson(join(dir, `${id}.json`), { id, bin: trimBin(raw.bin), rcp: trimRcp(raw.rcp) }, true);
+      await writeJson(join(dir, `${id}.json`), { id, bin: trimBin(raw.bin), rcp: trimRcp(raw.rcp), strings: raw.strings }, true);
     }
     const items = Object.fromEntries(Object.entries(cdItems).filter(([, v]) => FIXTURE_ITEMS.includes(String((v as { itemID?: number }).itemID))));
     await writeJson(join(dir, 'items.json'), items, true);

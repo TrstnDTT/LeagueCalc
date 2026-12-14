@@ -56,6 +56,34 @@ function analyze(raw: RawChampion): ChampionCoverage {
 
   const damageCalcs = (ctx: SpellContext) => Object.keys(ctx.calcs).filter((n) => /damage/i.test(n));
 
+  /** Per-token, hit-structure and damage-type checks for one spell's tagged tooltip. */
+  const checkTooltip = (key: string, ctx: SpellContext, tooltip: string, untagged: string) => {
+    let tokens = 0;
+    for (const tag of tooltip.matchAll(DAMAGE_TAG_RE)) {
+      const toks = [...tag[2].matchAll(TOKEN_RE)];
+      toks.forEach((tok, i) => {
+        tokens++;
+        try {
+          // From this token to the next, so the wording after it (e.g. "max Health") is seen and only this token is resolved.
+          const [e] = effectsFromTooltip(`<${tag[1]}>${tag[2].slice(tok.index, toks[i + 1]?.index)}</${tag[1]}>`, ctx);
+          // tok[3] = trailing %, tok[2] = *N display multiplier (e.g. *4 ticks, *0.5)
+          if (e?.unresolved) add(key, tok[3] || e.unresolved.startsWith('health share') ? 'percent value' : 'scaled value', `${tok[0]} in "${tag[2].replace(/<[^>]+>/g, '').slice(0, 60)}"`);
+        } catch (err) {
+          const c = classify((err as Error).message);
+          add(key, c.kind, c.detail);
+        }
+      });
+    }
+    let ids: string[] = [];
+    try { ids = effectsFromTooltip(tooltip, ctx).map((e) => e.id); } catch { /* already reported per token */ }
+    const shapes = hitShapes(tooltip, ids);
+    const unclear = shapes.filter((h) => h.unclear && (!stillUnclear || stillUnclear.has(`${key}:${h.id}`)));
+    if (unclear.length) add(key, 'several hits', `${unclear.map((h) => h.effects.join(' + ')).join('; ')} after ${shapes[0].effects.join(' + ')}: no condition or "per second" wording`);
+    if (!tokens && damageCalcs(ctx).length) add(key, 'no damage type', `formula(s) ${damageCalcs(ctx).join(', ')} but ${untagged}`);
+    if (tokens && /@f\d+@/.test(tooltip)) add(key, 'runtime value', 'tooltip shows a value the game computes (@fN@), often hit count or stacks', false);
+    return tokens;
+  };
+
   KEYS.forEach((key, i) => {
     const path = `Characters/${root.mCharacterName}/Spells/${root.spellNames[i]}`;
     let ctx: SpellContext;
@@ -65,40 +93,22 @@ function analyze(raw: RawChampion): ChampionCoverage {
     }
     const levelCount = (raw.bin[path] as Json)?.mSpell?.mClientData?.mTooltipData?.mLists?.LevelUp?.levelCount;
     if (levelCount && levelCount !== STANDARD_RANKS[key]) add(key, 'ranks', `${levelCount} ranks instead of ${STANDARD_RANKS[key]}`);
-
     const tooltip: string = rcp.spells.find((s: Json) => s.spellKey === key.toLowerCase())?.dynamicDescription ?? '';
-    let tokens = 0;
-    for (const tag of tooltip.matchAll(DAMAGE_TAG_RE))
-      for (const tok of tag[2].matchAll(TOKEN_RE)) {
-        tokens++;
-        try {
-          const [e] = effectsFromTooltip(`<${tag[1]}>${tok[0]}</${tag[1]}>`, ctx);
-          // tok[3] = trailing %, tok[2] = *N display multiplier (e.g. *4 ticks, *0.5)
-          if (e?.unresolved) add(key, tok[3] ? 'percent value' : 'scaled value', `${tok[0]} in "${tag[2].replace(/<[^>]+>/g, '').slice(0, 60)}"`);
-        } catch (err) {
-          const c = classify((err as Error).message);
-          add(key, c.kind, c.detail);
-        }
-      }
-    let ids: string[] = [];
-    try { ids = effectsFromTooltip(tooltip, ctx).map((e) => e.id); } catch { /* already reported per token */ }
-    const shapes = hitShapes(tooltip, ids);
-    const unclear = shapes.filter((h) => h.unclear && (!stillUnclear || stillUnclear.has(`${key}:${h.id}`)));
-    if (unclear.length) add(key, 'several hits', `${unclear.map((h) => h.effects.join(' + ')).join('; ')} after ${shapes[0].effects.join(' + ')}: no condition or "per second" wording`);
-    if (!tokens && damageCalcs(ctx).length) add(key, 'no damage type', `formula(s) ${damageCalcs(ctx).join(', ')} but no damage tag in the tooltip`);
-    if (tokens && /@f\d+@/.test(tooltip)) add(key, 'runtime value', 'tooltip shows a value the game computes (@fN@), often hit count or stacks', false);
+    checkTooltip(key, ctx, tooltip, 'no damage tag in the tooltip');
   });
 
-  // The rcp passive text is never tagged, so any passive damage formula needs an override for its damage type.
-  try {
-    const p = spellContext(raw.bin, root.mCharacterPassiveSpell, 1, `${raw.id} P`);
-    const calcs = damageCalcs(p);
-    if (calcs.length) add('P', 'no damage type', `passive formula(s) ${calcs.join(', ')} (rcp passive text is untagged)`);
-    for (const n of calcs) {
+  // The rcp passive text is untagged; the tagged one comes from the string table (raw.strings).
+  let p: SpellContext | undefined;
+  try { p = spellContext(raw.bin, root.mCharacterPassiveSpell, 1, `${raw.id} P`); } catch {
+    add('P', 'blocked', 'passive spell record not found');
+  }
+  if (p) {
+    const tooltip = (p.tooltipKey && raw.strings?.[p.tooltipKey]) || '';
+    const tokens = checkTooltip('P', p, tooltip, tooltip ? 'no damage tag in the passive text' : 'no passive text in the string table');
+    // Untagged passive formulas are still worth resolving, so their other blockers show up too.
+    if (!tokens) for (const n of damageCalcs(p)) {
       try { resolveCalc(p, n); } catch (err) { const c = classify((err as Error).message); add('P', c.kind, c.detail); }
     }
-  } catch {
-    add('P', 'blocked', 'passive spell record not found');
   }
   // "Automatic" and "covered" must mean it builds: surface any build failure the checks above did not explain (a broken override included).
   if (!builds && !issues.some((i) => i.blocking)) add('-', 'other', `build failed: ${buildError.replace(/\s+/g, ' ').slice(0, 140)}`);

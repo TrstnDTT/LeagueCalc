@@ -47,6 +47,13 @@
       "mPrecision": 1,
       "__type": "GameCalculation"
      }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GarenPassive_Tooltip"
+      }
+     }
     }
    }
   },
@@ -246,7 +253,14 @@
      "Trait_Shield",
      "Trait_Parry",
      "Trait_AttackBuff_Duration"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GarenW_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Garen/Spells/GarenQAbility/GarenQAttack": {
@@ -407,11 +421,26 @@
      "SpecialCase_DelayedCooldown",
      "Trait_Strike",
      "PositiveEffect_EmpowerAttack"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GarenQ_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Garen/Spells/GarenEAbility/GarenECancel": {
-   "mSpell": {}
+   "mSpell": {
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GarenECancel_Tooltip"
+      }
+     }
+    }
+   }
   },
   "Characters/Garen/Spells/GarenEAbility/GarenE": {
    "mSpell": {
@@ -611,7 +640,14 @@
      "Trait_DoT",
      "Trait_SignatureSpell",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GarenE_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Garen/Spells/GarenCritAttack": {
@@ -663,7 +699,14 @@
     "mSpellTags": [
      "Trait_Ultimate",
      "Trait_DamageAbility"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GarenR_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Garen/Spells/GarenBasicAttack": {
@@ -986,5 +1029,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "spell_garenpassive_tooltip": "Garen regenerates <healing>@RegenCalc@ max Health</healing> every 5 seconds if he has not been damaged or hit with enemy Abilities in the last @DamageTimer@ seconds."
  }
 }

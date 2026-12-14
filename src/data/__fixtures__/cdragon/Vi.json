@@ -140,7 +140,14 @@
      "Trait_ChannelSpell",
      "Trait_ImmobilizingCCSpell",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_ViR_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Vi/Spells/ViEFx": {
@@ -458,7 +465,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_ViQ_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Vi/Spells/ViEAbility/ViE": {
@@ -642,7 +656,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_ViE_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Vi/Spells/ViPassiveAbility/ViPassive": {
@@ -706,6 +727,13 @@
        }
       ],
       "__type": "GameCalculation"
+     }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_ViPassive_Tooltip"
+      }
      }
     }
    }
@@ -1130,7 +1158,14 @@
      "Trait_PassiveSlot",
      "Trait_NoCooldown",
      "Trait_Low_Damage"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_ViW_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Vi/Spells/ViBasicAttack": {
@@ -1496,5 +1531,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "spell_vipassive_tooltip": "Vi gains <shield>@TotalShield@ Shield</shield> for @ShieldDuration@ seconds after hitting an enemy or structure with an activated Ability."
  }
 }

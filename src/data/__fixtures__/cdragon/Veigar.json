@@ -100,7 +100,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_VeigarBalefulStrike_Tooltip"
+      }
+     }
+    }
    }
   },
   "{5723d947}": {
@@ -249,6 +256,13 @@
       ],
       "__type": "GameCalculation"
      }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_VeigarPassive_Tooltip"
+      }
+     }
     }
    }
   },
@@ -336,7 +350,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_VeigarEventHorizon_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Veigar/Spells/VeigarBasicAttack": {
@@ -466,7 +487,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_VeigarDarkMatter_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Veigar/Spells/VeigarBasicAttack2": {
@@ -541,7 +569,14 @@
     "mSpellTags": [
      "Trait_Ultimate",
      "Trait_DamageAbility"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_VeigarR_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Veigar/Spells/VeigarCritAttack": {
@@ -938,5 +973,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "spell_veigarpassive_tooltip": "Veigar's Abilities grant him @dAbilityStacks@ stack of <keywordMajor>Phenomenal Evil</keywordMajor> when they strike enemy champions. Takedowns on champions grant an additional @dTakedownStacks@ stacks.<br><br>Each stack of <keywordMajor>Phenomenal Evil</keywordMajor> grants Veigar <scaleAP>@APPerStack@ Ability Power</scaleAP>."
  }
 }

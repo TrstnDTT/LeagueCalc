@@ -266,7 +266,14 @@
      "Trait_DamageAbility",
      "Trait_Ranged_Piercing",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_SivirQ_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Sivir/Spells/SivirQAbility/SivirQMissile": {
@@ -449,7 +456,14 @@
      "PositiveEffect_Boon",
      "Trait_AttackBuff_Duration",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_SivirR_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Sivir/Spells/SivirPassiveAbility/SivirPassive": {
@@ -511,6 +525,13 @@
        }
       ],
       "__type": "GameCalculation"
+     }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_SivirPassive_Tooltip"
+      }
      }
     }
    }
@@ -659,7 +680,14 @@
      "Trait_Strike",
      "Trait_SignatureSpell",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_SivirW_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Sivir/Spells/SivirQMissileReturnDead": {
@@ -839,7 +867,14 @@
      {
       "__type": "SpellEffectAmount"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_SivirE_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Sivir/Spells/SivirBasicAttack2": {
@@ -1356,5 +1391,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "spell_sivirpassive_tooltip": "Sivir's Attacks and Abilities grant her a burst of <speed>@FlatMS@ Decaying Move Speed</speed> for @HasteDuration@ seconds when they damage enemy champions.<br>"
  }
 }

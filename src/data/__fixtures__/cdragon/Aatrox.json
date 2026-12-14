@@ -208,7 +208,14 @@
     "mSpellTags": [
      "Trait_Ultimate",
      "Trait_AttackBuff_Duration"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_AatroxR_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Aatrox/Spells/AatroxRAbility/AatroxRAttack1": {
@@ -393,7 +400,14 @@
      "Trait_Target_Directional",
      "Trait_Melee_BigWindup",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_AatroxQ_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Aatrox/Spells/AatroxQAbility/AatroxQ3": {
@@ -667,6 +681,13 @@
       ],
       "__type": "GameCalculation"
      }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Passive_AatroxPassive_Tooltip"
+      }
+     }
     }
    }
   },
@@ -763,7 +784,14 @@
      "Trait_DamageAbility",
      "Trait_Ranged_StopsFirstHit",
      "Trait_Low_Damage"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_AatroxW_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Aatrox/Spells/AatroxBasicAttack3": {
@@ -936,7 +964,14 @@
      "PositiveEffect_MoveBlock",
      "Trait_AttackReset",
      "Trait_PlayerSelectedDashDirection"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_AatroxE_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Aatrox/CharacterRecords/Root": {
@@ -1264,5 +1299,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "passive_aatroxpassive_tooltip": "Aatrox's Attacks deal an additional <magicDamage>@PDamage@ max Health magic damage</magicDamage> and restore <healing>@PHealingRatio*100@% of damage dealt as Health</healing>, reduced to @PHealingMinionMod*100@% against minions. This effect has a @PCooldown@ second cooldown.<br><br>Attack and Ability hits against champions and large jungle monsters reduce this effect's cooldown by 2 seconds. Hits with the edge of <spellName>The Darkin Blade</spellName> reduce it by 4 seconds instead."
  }
 }

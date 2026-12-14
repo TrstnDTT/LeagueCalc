@@ -453,7 +453,14 @@
      "Trait_DoT",
      "Trait_Pet",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_AnnieR_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Annie/Spells/AnnieRAbility/AnnieRController": {
@@ -577,7 +584,14 @@
     },
     "mSpellTags": [
      "Trait_ImmobilizingCCSpell"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_AnniePassive_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Annie/Spells/AnnieQAbility/AnnieQ": {
@@ -628,7 +642,14 @@
     "mSpellTags": [
      "Trait_DamageAbility",
      "Trait_SignatureSpell"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_AnnieQ_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Annie/Spells/AnnieEAbility/AnnieE": {
@@ -772,7 +793,14 @@
      "Trait_Shield",
      "Trait_Target_Directional",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_AnnieE_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Annie/Spells/InfernalGuardian": {
@@ -1077,7 +1105,14 @@
     "mSpellTags": [
      "Trait_DamageAbility",
      "Trait_Low_Damage"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_AnnieW_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Annie/Spells/AnnieCritAttack": {
@@ -1407,5 +1442,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "spell_anniepassive_tooltip": "After using 4 Abilities, Annie's next damaging Ability <status>Stuns</status> for @StunDuration@ seconds.<br><br>Annie begins the game and respawns with <spellName>Pyromania</spellName> available."
  }
 }

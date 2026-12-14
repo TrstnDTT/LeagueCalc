@@ -273,6 +273,13 @@
       "mModifiedGameCalculation": "Calc_OnHit_Damage_Flat",
       "__type": "GameCalculationModified"
      }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_AmbessaP_Tooltip"
+      }
+     }
     }
    }
   },
@@ -565,7 +572,14 @@
      "Trait_Target_Directional",
      "Trait_Melee_SmallWindup",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_AmbessaQ_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Ambessa/Spells/AmbessaQAbility/AmbessaQ2": {
@@ -739,7 +753,14 @@
      "Trait_ImmobilizingCCSpell",
      "Trait_DamageAbility",
      "Trait_CCImmune"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_AmbessaR_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Ambessa/Spells/AmbessaWAbility/AmbessaWShield": {
@@ -874,7 +895,14 @@
      "Trait_Parry",
      "Trait_Low_Damage",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_AmbessaW_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Ambessa/Spells/AmbessaEAbility/AmbessaESlow": {
@@ -956,7 +984,14 @@
     "mSpellTags": [
      "Trait_DamageAbility",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_AmbessaE_Tooltip"
+      }
+     }
+    }
    }
   },
   "{e0c413bf}": {
@@ -1340,5 +1375,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "spell_ambessap_tooltip": "When Ambessa is casting an Ability, issuing a Move or Attack order will cause her to dash in that direction after the Ability finishes.<br><br>Each cast initiation grants her a charge for @Attack_Buff_Duration@ seconds (max: @Attack_Buff_Max_Stacks@). While Ambessa has a charge, she gains <attention>@Attack_Range_Amount@ %i:scaleRange% Attack Range</attention> and <attackSpeed>@Calc_Attack_Speed@ %i:scaleAS% Attack Speed</attackSpeed>. Attacks consume a charge to deal <physicalDamage>@Calc_OnHit_Damage_Flat@ physical damage</physicalDamage> and restore <keywordMajor>@Calc_OnHit_Energy_Refund@ Energy</keywordMajor>."
  }
 }

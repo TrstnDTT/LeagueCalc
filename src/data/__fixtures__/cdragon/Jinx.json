@@ -157,7 +157,14 @@
      "Trait_DamageAbility",
      "Trait_SignatureSpell",
      "Trait_Ranged_StopsFirstHit"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_JinxW_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Jinx/Spells/JinxEAbility/JinxEHit": {
@@ -318,7 +325,14 @@
      "Trait_Target_Area",
      "Trait_Low_Damage",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_JinxE_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Jinx/Spells/JinxQAbility/JinxQ": {
@@ -434,7 +448,14 @@
      "Trait_RecastOrReplaceSpell",
      "Trait_Toggle",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_JinxQ_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Jinx/Spells/JinxQAbility/JinxQAttack2": {
@@ -643,7 +664,14 @@
       ],
       "__type": "SpellDataValue"
      }
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_JinxPassiveMarker_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Jinx/Spells/ItemHurricaneJinxAttack": {
@@ -813,7 +841,14 @@
      "Trait_DamageAbility",
      "Trait_RecastOrReplaceSpell",
      "Trait_AoE"
-    ]
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_JinxR_Tooltip"
+      }
+     }
+    }
    }
   },
   "Characters/Jinx/Spells/JinxCritAttack": {
@@ -1221,5 +1256,8 @@
     "maxLevel": 0
    }
   ]
+ },
+ "strings": {
+  "spell_jinxpassivemarker_tooltip": "Whenever a champion, epic monster, or structure that Jinx has dealt damage to within the last @AssistMarkerDuration@ seconds is killed or destroyed, she gains <speed>@MSBuff@% decaying Move Speed</speed> and <attackSpeed>@ASBuff@% Attack Speed</attackSpeed> for @BuffDuration@ seconds.<br><br>Champion takedowns stack the <attackSpeed>Attack Speed</attackSpeed> up to 5 times."
  }
 }

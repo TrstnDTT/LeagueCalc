@@ -6,10 +6,12 @@ const finite = z.number().finite();
 const arr = z.array(finite).min(1);
 const levels = z.array(finite).length(18);
 const stat = z.enum(STAT_KEYS);
+const scope = z.enum(['total', 'base', 'bonus']);
+const statRefs = z.array(z.strictObject({ stat, scope })).min(1).optional();
 
 const Part = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('rank'), values: arr, byLevel: levels.optional() }),
-  z.strictObject({ kind: z.literal('stat'), stat, scope: z.enum(['total', 'base', 'bonus']), values: arr, byLevel: levels.optional() }),
+  z.strictObject({ kind: z.literal('stat'), stat, scope, values: arr, byLevel: levels.optional(), times: statRefs }),
   z.strictObject({ kind: z.literal('level'), values: levels }),
   z.strictObject({ kind: z.literal('targetHealth'), of: z.enum(['max', 'missing', 'current']), values: arr, byLevel: levels.optional() }),
 ]);

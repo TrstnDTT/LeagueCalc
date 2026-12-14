@@ -12,9 +12,9 @@ Read this first in a new session. Details for each item are in the sections belo
 - **Rank validation:** Q+W+E+R <= level, Q/W/E rank n needs level 2n-1, R ranks need level 6/11/16. Invalid ranks throw.
 - **Ability hits model (committed with CLAUDE.md, PROGRESS.md):** an ability is a list of hits (`AbilityHit` in `src/engine/types.ts`). Each hit has versions (min/max, empowered), an optional range (charge/travel set per step, or target missing health), a repeat (damage per second in ticks) and a condition (e.g. target poisoned). The adapter builds them from tooltip wording (`src/data/cdragon/structure.ts`); a separate hit with unclear wording fails the build. Each landing is one damage event. `runCombo` returns `assumptions`: every default it used. A handler repeat (Garen E spins) applies to an ability's first hit only. Coverage counts a champion as automatic only if it actually builds.
 - **`GameCalculationModified`** supported (formula x multiplier).
-- **Formula parts `SumOfSubParts`, `ProductOfSubParts`, `StatBySubPart`, `EffectValue`** supported (2026-12-12). Products are multiplied out; a part can carry `byLevel` (a factor per champion level, e.g. Riven P = AD x 30-45% by level). A product of two stats or of a stat and target health is refused (Tahm Kench P, Volibear W). `EffectValue` reads the spell's `mEffectAmount` (index counts from 1; fixtures now keep it).
+- **Formula parts `SumOfSubParts`, `ProductOfSubParts`, `StatBySubPart`, `EffectValue`** supported (2026-12-12). Products are multiplied out; a part can carry `byLevel` (a factor per champion level, e.g. Riven P = AD x 30-45% by level). A stat part can carry more stat factors (`times`, e.g. Sivir Q's bonus AD x crit chance x crit damage); only a product with a target-health part is refused (formula data never produces one). `EffectValue` reads the spell's `mEffectAmount` (index counts from 1; fixtures now keep it).
 - **Separate-hit override format:** `separateHits(champion, key, why, { hitId: how })` in `src/data/overrides.ts`, where how is `{ always: true }`, `{ when: label, default? }`, `{ versionOf: hitId, isDefault? }` or `{ ignore: reason }`. Each entry throws if the hit is gone or no longer unclear, so a reworded tooltip can't leave a stale entry. Applied to Malphite W, Malzahar R, Anivia Q, Swain R, Ivern W, Ambessa W. The coverage report applies overrides before reporting "several hits".
-- **Coverage report:** `npm run data:coverage` writes `COVERAGE.md` (patch 16.24.1: 31 champions automatic, 8 via overrides/handlers, 134 need work; 71 "several hits" blockers: champions whose formulas now resolve show their next blocker).
+- **Coverage report:** `npm run data:coverage` writes `COVERAGE.md` (patch 16.24.1: 32 champions automatic, 8 via overrides/handlers, 133 need work; 77 "several hits" blockers, the biggest group after untyped passives).
 - **Phase 4 (UI), first page (2026-12-12, committed in fe10bd0, awaiting user test):** `src/App.tsx` is a combo calculator: champion, level, ranks, up to 6 completed items, each once (stat-less ones such as wards, elixirs and jungle pets are hidden), target (max/current HP, armor, MR), a combo strip of keycaps (add auto/Q/W/E/R; Alt+Left/Right moves a step, Delete or Backspace removes it; labelled mouse buttons for touch screen readers). Output: HP bar, total, by damage type, by source, every hit in order, and the engine's `assumptions` with "unverified" badges. Form validation and engine errors show as messages (ranks and current HP >= 1 checked in the UI); an empty combo shows only the "add a step" hint; a failed champion load after the first shows inline (next to any form error), keeps the last champion, and the dropdown shows the champion actually loaded, so picking the failed one again retries; one always-mounted polite live region reads out the total or the error. Restyled with `src/ui/tokens.css` (Archivo, self-hosted). Form-to-`ComboInput` logic in `src/ui/form.ts` (tested). Vite template files removed. `npm run dev` (also `.claude/launch.json` "dev").
 - **Not started:** Phase 3 (build optimizer in a Web Worker).
 - Working agreement: stop after each phase for testing; commit only when asked; tests use hand-computed expected values.
@@ -28,13 +28,13 @@ Read this first in a new session. Details for each item are in the sections belo
 - **Cast events not modeled yet:** `onAbility` runs after an ability step's damage, for every ability step. Spellblade items (Sheen, Lich Bane, Trinity Force) will need an `onCast` hook at the start of every ability step, damaging or not.
 - **Overrides read values from the ability's own data** and throw if the data changes shape, so a patch can't silently break them.
 - **Hit defaults (2026-12-12, user-approved):** ranges you control -> max (full charge, max travel); choices -> max/empowered version; conditions -> met; missing-health ranges -> read from the target; minion/monster-only versions dropped. Damage over time counts a 3 s window (`ComboInput.dotWindow`), capped by the duration in the tooltip, in real ticks when the data has a tick value (`TickRate` etc.), else 1 tick/s (marked as assumed). Separate hits are built automatically only for clear wording ("per second", "If …", "an additional …"); others need a `separateHits` override in `src/data/overrides.ts` (done for Anivia Q, Malphite W, Malzahar R, Swain R, Ivern W, Ambessa W; LeBlanc R and Zac R do not fit its four kinds yet).
+- **Stat products (2026-12-12):** pinning codes 8/9 alone unblocked nothing, because their formulas multiply stats (bonus AD x crit chance x crit damage), so stat parts got a list of extra stat factors instead of refusing.
 - **One way for ranges:** Jinx R's floor-to-max travel range now comes from the adapter; the old `ramp` field and minFraction check are gone. A range is a straight line between two versions, per damage type.
 
 ### Stat codes (`src/data/cdragon/statCodes.ts`)
 
-- Confirmed: 0 = AP, 1 = armor, 2 = AD, 6 = MR, 12 = health. Each is pinned by a test; the in-game values are still to be checked in the practice tool.
-- Unconfirmed: 9 (probably crit damage). The adapter refuses it; it blocks Senna, Yasuo, Yone.
-- Unknown: 4, 7, 8, 10, 13, 14, 15, 16, 18, 29, 31. Only 7 (Janna) blocks a damage formula today.
+- Confirmed: 0 = AP, 1 = armor, 2 = AD, 6 = MR, 8 = crit chance, 9 = crit damage (total includes the 175% base, so formulas use stat9 - 1), 12 = health. Each is pinned by a test; the in-game values are still to be checked in the practice tool. 8 and 9 come from the formulas' shape (Sivir Q x (1 + 40% x crit chance x (crit damage - 1)), Xin Zhao W x (1 + 33.3% x crit chance)), not from a tooltip number. Crit chance counts up to 100% in formulas, as for autos.
+- Unknown: 4, 7, 10, 13, 14, 15, 16, 18, 29, 31. 4 (Akshan, Katarina), 7 (Janna) and 29 (Pyke) block damage formulas today.
 
 ### Known adapter edge cases
 
@@ -49,11 +49,10 @@ Read this first in a new session. Details for each item are in the sections belo
 
 0. Phase 4 frontend: steps 1-3 done 2026-12-12 (contract, design direction, restyle), awaiting the user's test. Engine requests for the UI are under "Frontend > Requests to the engine". Later: per-hit choice UI, `dotWindow` input. Committed in fe10bd0 together with the regenerated `public/data`. Reviewer nice-to-haves 5-10 fixed afterwards (uncommitted).
 
-1. Stat codes 8 and 9 (probably crit chance / crit damage) now block 12 and 10 champions (Lucian, Caitlyn, Miss Fortune, Ashe, ...): pin them with tests, as for 0/1/2/6/12.
-2. Write `separateHits` entries for the remaining 71 "several hits" blockers (needs a judgement per hit; LeBlanc R's mimicked spells and Zac R's repeated bounces don't fit the four kinds yet).
-3. Use the string table (`game/en_us/data/menu/en_us/lol.stringtable.json`, 33 MB, fine at build time) to get damage types for passives.
-4. Rerun `npm run data:coverage` after each step and commit the updated `COVERAGE.md`.
-5. Practice-tool verification for Garen, Lux and Jinx (`PRACTICE_TOOL.md`), done by the user; fix expected values in `src/data/build.test.ts` where the game disagrees.
+1. Write `separateHits` entries for the remaining 77 "several hits" blockers (needs a judgement per hit; LeBlanc R's mimicked spells and Zac R's repeated bounces don't fit the four kinds yet).
+2. Use the string table (`game/en_us/data/menu/en_us/lol.stringtable.json`, 33 MB, fine at build time) to get damage types for passives.
+3. Rerun `npm run data:coverage` after each step and commit the updated `COVERAGE.md`.
+4. Practice-tool verification for Garen, Lux and Jinx (`PRACTICE_TOOL.md`), done by the user; fix expected values in `src/data/build.test.ts` where the game disagrees.
 
 ## Frontend
 
@@ -90,7 +89,7 @@ The contract between the UI (`src/App.tsx`, `src/ui/`) and the engine. The UI on
 
 - Shipped: Garen, Lux, Jinx (patch 16.24.1, `SUPPORTED` in `scripts/data-update.ts`). 218 items, of which the UI offers completed items with stats.
 - **Every tooltip number of all three is unverified**: the practice-tool checklist (`PRACTICE_TOOL.md`) has not been done yet. That covers base values, ratios, Garen E spin rule (7 + 1 per 25% bonus attack speed, marked "unconfirmed" in its assumption text), Jinx R missing-health part (assumed not to ramp with travel), base crit damage 175%, lethality at full value at every level, Garen E shred and Black Cleaver on ranged champions. Full list: "Unconfirmed" below.
-- Stat code 9 (probably crit damage) is refused by the adapter, so no shipped champion uses it.
+- Stat codes 8 and 9 (crit chance, crit damage) are pinned from formula shapes only; no shipped champion uses them.
 - "Probably" items under "Known adapter edge cases" (Udyr zero-valued fields, rcp maxLevel, wording heuristics) don't affect the three shipped champions; they matter once more champions ship.
 - **Item passives:** only Rabadon's Deathcap and Black Cleaver are modeled (`ITEM_HANDLERS` in `src/engine/handlers/items.ts`). Every other item counts its stats only. An item with non-empty `values` and no handler has a passive that is ignored (e.g. Luden's Echo, Liandry's Torment, Lich Bane). The UI can derive this today from `ITEM_HANDLERS` and `item.values`.
 
@@ -152,7 +151,8 @@ The contract between the UI (`src/App.tsx`, `src/ui/`) and the engine. The UI on
 ## Unconfirmed (needs the practice tool, see PRACTICE_TOOL.md)
 
 - All tooltip test values.
-- Stat code 9 (crit damage?): refused by the adapter until pinned.
+- Stat codes 8 (crit chance) and 9 (crit damage): read from formula shapes, not from an in-game number.
+- Formulas that multiply stats and now resolve unreviewed: Tahm Kench P (+ AP x bonus health / 100), Volibear W empowered (damage x (1.5 + 0.25% per bonus AD)). Both are still blocked for other reasons.
 - Garen E spin rule (7 + 1 per 25% bonus attack speed).
 - Jinx R: whether the missing-health part also ramps with travel time (assumed: no).
 - Vi Q grows linearly with charge time; Veigar R linearly with missing health up to 67% missing (tooltip: "below 33% Health").

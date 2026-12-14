@@ -6,6 +6,7 @@ import type { AbilityKey, Champion, Item, Part } from '../engine/types.ts';
 import { rawChampion, rawItems } from './__fixtures__/load.ts';
 import { AdapterError, adaptChampion, adaptItems, effectsFromTooltip, resolveCalc, spellContext, type SpellContext } from './cdragon/adapter.ts';
 import { buildChampion } from './build.ts';
+import { STAT_CODES } from './cdragon/statCodes.ts';
 import { OVERRIDES, separateHits } from './overrides.ts';
 
 const { cdragon, ddragon } = rawItems();
@@ -356,14 +357,68 @@ describe('formula parts: Sum, Product, StatBySubPart, EffectValue', () => {
     expect(at(parts, 2, 10)).toBeCloseTo(30, 6); // 3 x level 10
   });
 
-  it('a product of two stats, a missing sub-part and a missing effect amount are refused', () => {
-    expect(() => synth(prod(halfAd, halfAd))).toThrow(/product of two stat or health values is not supported/);
+  it('stat factors multiply: AD x AD x AD', () => {
+    const [p] = synth(prod(prod(halfAd, halfAd), halfAd));
+    expect(p).toMatchObject({ kind: 'stat', stat: 'ad', times: [{ stat: 'ad', scope: 'total' }, { stat: 'ad', scope: 'total' }] });
+    expect(at([p], 1, 1, 10)).toBeCloseTo(125, 6); // 0.125 x 10 x 10 x 10
+  });
+
+  it('a missing sub-part and a missing effect amount are refused', () => {
     expect(() => synth({ __type: 'ProductOfSubPartsCalculationPart', mPart1: A })).toThrow(/\(ProductOfSubPartsCalculationPart\): mPart2 missing/);
     expect(() => synth({ __type: 'SumOfSubPartsCalculationPart' })).toThrow(/mSubparts missing or empty/);
     expect(() => synth({ __type: 'EffectValueCalculationPart', mEffectIndex: 3 })).toThrow(/effect amount 3 not found/);
     // Jarvan IV E has an effect amount 3 entry with no values.
     const j4 = spell('JarvanIV', 'JarvanIVDemacianStandardAbility/JarvanIVDemacianStandard', 5);
     expect(() => resolveCalc({ ...j4, calcs: { C: { __type: 'GameCalculation', mFormulaParts: [{ __type: 'EffectValueCalculationPart', mEffectIndex: 3 }] } } }, 'C')).toThrow(/effect amount 3 not found/);
+  });
+});
+
+describe('stat codes 8 (crit chance) and 9 (crit damage)', () => {
+  const spell = (id: string, path: string) => spellContext(rawChampion(id).bin, `Characters/${id}/Spells/${path}`, 5, `${id} test`);
+  const stats = (s: { ad?: number; bonusAd?: number; critChance: number; critDamage: number }) =>
+    ({ base: {}, bonus: { ad: s.bonusAd ?? 0 }, total: { ad: s.ad ?? 0, ap: 0, critChance: s.critChance, critDamage: s.critDamage } }) as unknown as ChampionStats;
+  const value = (parts: Part[], st: ChampionStats) => effectValue({ id: 'x', damageType: 'physical', parts }, { rank: 1, level: 1, stats: st });
+
+  it('Xin Zhao W thrust at rank 1: (50 + 90% AD + 65% AP) x (1 + 33.3% x crit chance)', () => {
+    const parts = resolveCalc(spell('XinZhao', 'XinZhaoWAbility/XinZhaoW'), 'ThrustDamage');
+    expect(value(parts, stats({ ad: 100, critChance: 0, critDamage: 1.75 }))).toBeCloseTo(140, 3);
+    expect(value(parts, stats({ ad: 100, critChance: 0.5, critDamage: 1.75 }))).toBeCloseTo(163.31, 3); // 140 x 1.1665
+  });
+
+  it('Sivir Q at rank 1: (60 + 70% bonus AD + 60% AP) x (1 + 40% x crit chance x (crit damage - 1))', () => {
+    const parts = resolveCalc(spell('Sivir', 'SivirQAbility/SivirQ'), 'TotalDamage');
+    expect(value(parts, stats({ bonusAd: 100, critChance: 0.5, critDamage: 1.75 }))).toBeCloseTo(149.5, 3); // 130 x 1.15
+    expect(value(parts, stats({ bonusAd: 100, critChance: 0.5, critDamage: 2.15 }))).toBeCloseTo(159.9, 3); // 130 x 1.23
+    expect(value(parts, stats({ bonusAd: 100, critChance: 0, critDamage: 2.15 }))).toBeCloseTo(130, 3);
+  });
+
+  it('crit chance counts up to 100%', () => {
+    const parts = resolveCalc(spell('Sivir', 'SivirQAbility/SivirQ'), 'TotalDamage');
+    expect(value(parts, stats({ bonusAd: 100, critChance: 1.4, critDamage: 1.75 }))).toBeCloseTo(169, 3); // 130 x (1 + 0.4 x 1 x 0.75)
+  });
+
+  // Synthetic: 2 x bonus crit damage x level x total crit chance (maxRank 1), as Lucian P's "1.75 + bonus crit damage" uses the bonus scope.
+  it('bonus-scope crit damage, a level factor and a second stat combine', () => {
+    const ctx: SpellContext = {
+      where: 'Test X', maxRank: 1, values: {}, tags: [],
+      calcs: { C: { __type: 'GameCalculation', mFormulaParts: [{ __type: 'StatBySubPartCalculationPart', mStat: 9, mStatFormula: 2, mSubpart: {
+        __type: 'ProductOfSubPartsCalculationPart', mPart1: { __type: 'ByCharLevelInterpolationCalculationPart', mStartValue: 2, mEndValue: 36 }, mPart2: { __type: 'StatByCoefficientCalculationPart', mStat: 8, mCoefficient: 1 },
+      } }] } },
+    };
+    const parts = resolveCalc(ctx, 'C');
+    expect(parts).toEqual([{ kind: 'stat', stat: 'critChance', scope: 'total', values: [1], times: [{ stat: 'critDamage', scope: 'bonus' }], byLevel: expect.any(Array) }]);
+    const st = { base: {}, bonus: { critDamage: 0.4 }, total: { critChance: 0.5 } } as unknown as ChampionStats;
+    expect(effectValue({ id: 'x', damageType: 'physical', parts }, { rank: 1, level: 3, stats: st })).toBeCloseTo(1.2, 6); // 2 x level 3 x 0.5 x 0.4
+  });
+
+  it('an unconfirmed stat code is refused', () => {
+    STAT_CODES[99] = { stat: 'ad', confirmed: false, evidence: 'test' };
+    try {
+      expect(() => resolveCalc({ where: 'Test X', maxRank: 1, values: {}, tags: [], calcs: { C: { __type: 'GameCalculation', mFormulaParts: [{ __type: 'StatByCoefficientCalculationPart', mStat: 99, mCoefficient: 1 }] } } }, 'C'))
+        .toThrow(/stat code 99 \(ad\?\) is unconfirmed/);
+    } finally {
+      delete STAT_CODES[99];
+    }
   });
 });
 
@@ -375,10 +430,6 @@ describe('failures are loud', () => {
 
   it('unknown stat code', () => {
     expect(() => resolveCalc(ctx({ __type: 'StatByCoefficientCalculationPart', mStat: 42, mCoefficient: 1 }), 'C')).toThrow(/unknown stat code 42/);
-  });
-
-  it('stat code 9 stays refused until a test pins it', () => {
-    expect(() => resolveCalc(ctx({ __type: 'StatByCoefficientCalculationPart', mStat: 9, mCoefficient: 1 }), 'C')).toThrow(/unconfirmed/);
   });
 
   it('unsupported formula part', () => {

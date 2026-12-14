@@ -8,8 +8,8 @@ export const STAT_CODES: Record<number, { stat: StatKey; confirmed: boolean; evi
   1: { stat: 'armor', confirmed: true, evidence: 'Malphite E armor ratio' },
   2: { stat: 'ad', confirmed: true, evidence: 'Garen Q / Jinx W AD ratio, Jinx R bonus AD' },
   6: { stat: 'mr', confirmed: true, evidence: 'Galio passive bonus MR ratio' },
-  // Yasuo uses it for crit chance, but Garen E's crit formula 1 + 0.3 * (stat9 - 1) only makes sense as crit damage.
-  9: { stat: 'critDamage', confirmed: false, evidence: 'unpinned: no test yet' },
+  8: { stat: 'critChance', confirmed: true, evidence: 'Xin Zhao W x (1 + crit chance x CritChanceAmp); Sivir/Caitlyn/Viego 1 + stat8 x mod x (stat9 - 1)' },
+  9: { stat: 'critDamage', confirmed: true, evidence: 'used as (stat9 - 1) by Garen E, Gangplank Q, Samira Q; Lucian P crit = 1.75 + bonus stat9' },
   12: { stat: 'hp', confirmed: true, evidence: 'Garen W bonus health shield ratio' },
 };
 

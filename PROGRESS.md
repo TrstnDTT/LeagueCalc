@@ -103,3 +103,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: ponytail-review findings 1 and 2 on the 5-10 fixes.
 - Verified: typecheck clean, lint clean, 135 tests pass (count includes the other session's new tests), `npm run build` ok. Browser pane: Lux forced to 500 -> dropdown back on Garen, inline error, focus on the select; W rank 9 then shows both messages; picking Lux again fetched it again (2 calls); with fetch restored Lux loads (797), error gone; Jinx 509 and Garen 1,357 still right.
 - Next / open questions: user test; commit when asked (UI files and NOTES/PROGRESS only).
+
+## 2026-12-12 23:20 - Stat codes 8 (crit chance) and 9 (crit damage) (uncommitted)
+- Changed: `src/data/cdragon/statCodes.ts` (8, 9 confirmed with evidence); `src/engine/types.ts`, `formula.ts`, `src/data/schema.ts`: stat parts carry extra stat factors (`times`), crit chance capped at 100% in formulas; `src/data/cdragon/adapter.ts` `times()` merges stat factors, refuses products with target-health parts; `scripts/data-update.ts` + fixtures XinZhao, Sivir; `src/data/build.test.ts` (Xin Zhao W, Sivir Q, crit cap, bonus-scope crit x level x crit chance, AD x AD x AD, unconfirmed-code refusal); `COVERAGE.md`, `NOTES.md`.
+- Why: NOTES next step 1. Pinning alone unblocked nothing (25 abilities then stopped at "product of two stats"), so stat products were added.
+- Verified: typecheck clean, lint clean, 140 tests pass. Coverage 31 -> 32 automatic (Sivir), "stat code" blockers 29 -> 4, "several hits" 71 -> 77 (champions now reach their next blocker). Reviewer agent: evidence sound, `times()` correct; fixed its findings (crit cap, notes, missing tests).
+- Next / open questions: codes 8/9 are inferred from formula shapes, not from tooltip numbers (practice tool); Tahm Kench P and Volibear W formulas now resolve unreviewed (still blocked otherwise). Next: string table vs separateHits entries.

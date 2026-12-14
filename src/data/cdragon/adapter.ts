@@ -123,17 +123,22 @@ export const SUPPORTED_PART_TYPES = [
   'GameCalculationModified', // a whole formula, handled in resolveCalc
 ];
 
-/** One part times another: per-rank values and per-level factors multiply; at most one side may be a stat or target health. */
+/** One part times another: per-rank values, per-level factors and stat factors multiply. */
 function times(x: Part, y: Part, where: string): Part {
   const mul = (u?: number[], v?: number[]) => (u && v ? u.map((n, i) => n * v[i]) : u ?? v);
-  const factors = [x, y].filter((p) => p.kind === 'stat' || p.kind === 'targetHealth');
-  if (factors.length > 1) throw new AdapterError(`${where}: product of two stat or health values is not supported. Add an override.`);
   const values = mul(x.kind === 'level' ? undefined : x.values, y.kind === 'level' ? undefined : y.values);
   const byLevel = mul(x.kind === 'level' ? x.values : x.byLevel, y.kind === 'level' ? y.values : y.byLevel);
   if (!values) return { kind: 'level', values: byLevel! };
-  const f = factors[0];
-  if (!f && byLevel && values.every((v) => v === values[0])) return { kind: 'level', values: byLevel.map((v) => v * values[0]) };
-  const base: Part = f ? { ...f, values } : { kind: 'rank', values };
+  // Formula data never yields target-health parts (only overrides add them), so products need not handle them.
+  if (x.kind === 'targetHealth' || y.kind === 'targetHealth') throw new AdapterError(`${where}: product with a target-health part is not supported`);
+  // Every stat factor of both sides, in order: a stat part's own stat first, then its times.
+  const stats = [x, y].flatMap((p) => (p.kind === 'stat' ? [{ stat: p.stat, scope: p.scope }, ...(p.times ?? [])] : []));
+  let base: Exclude<Part, { kind: 'level' }>;
+  if (stats.length) {
+    const [first, ...rest] = stats;
+    base = { kind: 'stat', ...first, values, ...(rest.length && { times: rest }) };
+  } else if (byLevel && values.every((v) => v === values[0])) return { kind: 'level', values: byLevel.map((v) => v * values[0]) };
+  else base = { kind: 'rank', values };
   return byLevel ? { ...base, byLevel } : base;
 }
 

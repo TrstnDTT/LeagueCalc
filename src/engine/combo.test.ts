@@ -1,6 +1,6 @@
 // Combo engine tests on real patch 16.24 data (built from the test fixtures). Expected values are hand-computed.
 import { describe, expect, it } from 'vitest';
-import { rawChampion, rawItems } from '../data/__fixtures__/load.ts';
+import { annieFixtureOverrides, rawChampion, rawItems } from '../data/__fixtures__/load.ts';
 import { adaptItems } from '../data/cdragon/adapter.ts';
 import { buildChampion } from '../data/build.ts';
 import { runCombo, type ComboInput } from './combo.ts';
@@ -19,7 +19,7 @@ const Lux = buildChampion(rawChampion('Lux'));
 const Jinx = buildChampion(rawChampion('Jinx'));
 const Veigar = buildChampion(rawChampion('Veigar'));
 const Vi = buildChampion(rawChampion('Vi'));
-const Annie = buildChampion(rawChampion('Annie'));
+const Annie = buildChampion(rawChampion('Annie'), annieFixtureOverrides());
 const Cassiopeia = buildChampion(rawChampion('Cassiopeia'));
 
 const MAX: Ranks = { Q: 5, W: 5, E: 5, R: 3 };

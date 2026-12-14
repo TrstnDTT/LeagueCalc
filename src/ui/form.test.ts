@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Champion, Item } from '../engine/types.ts';
-import { initialForm, moveStep, standardRanks, toComboInput, type FormState } from './form.ts';
+import { initialForm, moveStep, standardRanks, stepChoices, toComboInput, withHitChoice, type FormState } from './form.ts';
 
 const champion = { id: 'Garen' } as Champion; // toComboInput only passes it through
 // Target: growth(perLevel, 2) = perLevel x 1 x (0.7025 + 0.0175) = 0.72 x perLevel.
@@ -65,5 +65,19 @@ describe('moveStep', () => {
     expect(moveStep(['Q', 'W', 'E'], 1, 1)).toEqual(['Q', 'E', 'W']);
     expect(moveStep(['Q', 'W', 'E'], 0, -1)).toEqual(['Q', 'W', 'E']);
     expect(moveStep(['Q', 'W', 'E'], 2, 1)).toEqual(['Q', 'W', 'E']);
+  });
+});
+
+describe('withHitChoice', () => {
+  it('turns a key into a step with choices, merges per hit, and goes back to the key when cleared', () => {
+    const a = withHitChoice('R', 'DamageFloor', { at: 0.5 });
+    expect(a).toEqual({ ability: 'R', hits: { DamageFloor: { at: 0.5 } } });
+    const b = withHitChoice(a, 'DamageFloor', { repeat: 0 });
+    expect(b).toEqual({ ability: 'R', hits: { DamageFloor: { at: 0.5, repeat: 0 } } });
+    const c = withHitChoice(b, 'Other', { when: false });
+    expect(stepChoices(c)).toEqual({ DamageFloor: { at: 0.5, repeat: 0 }, Other: { when: false } });
+    const d = withHitChoice(withHitChoice(c, 'Other', { when: undefined }), 'DamageFloor', { at: undefined, repeat: undefined });
+    expect(d).toBe('R');
+    expect(withHitChoice('auto', 'X', { repeat: 2 })).toBe('auto');
   });
 });

@@ -1,5 +1,5 @@
 // Page form state and its translation into the engine's ComboInput.
-import type { ComboInput, ComboStep } from '../engine/combo.ts';
+import type { ComboInput, ComboStep, HitChoice } from '../engine/combo.ts';
 import type { Ranks } from '../engine/handlers/types.ts';
 import { statsAt } from '../engine/stats.ts';
 import type { Champion, Item } from '../engine/types.ts';
@@ -117,3 +117,19 @@ export function moveStep<T>(steps: T[], i: number, delta: number): T[] {
 }
 
 export type SetForm = (patch: Partial<FormState>) => void;
+
+/** The per-hit choices a step sets ({} for a plain key or an auto). */
+export const stepChoices = (s: ComboStep): Record<string, HitChoice> => (typeof s === 'string' ? {} : s.hits ?? {});
+
+/**
+ * Sets one hit's choices on a step; undefined fields go back to the engine default.
+ * A cast step with no choices left becomes its plain key again.
+ */
+export function withHitChoice(s: ComboStep, hitId: string, patch: HitChoice): ComboStep {
+  if (s === 'auto') return s;
+  const ability = typeof s === 'string' ? s : s.ability;
+  const choice = Object.fromEntries(Object.entries({ ...stepChoices(s)[hitId], ...patch }).filter(([, v]) => v !== undefined));
+  const hits = { ...stepChoices(s), [hitId]: choice };
+  if (!Object.keys(choice).length) delete hits[hitId];
+  return Object.keys(hits).length ? { ability, hits } : ability;
+}

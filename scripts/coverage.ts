@@ -6,7 +6,7 @@ import {
 } from '../src/data/cdragon/adapter.ts';
 import { hitShapes } from '../src/data/cdragon/structure.ts';
 import { STAT_CODES } from '../src/data/cdragon/statCodes.ts';
-import { buildChampion } from '../src/data/build.ts';
+import { buildChampion, unusedFormulas } from '../src/data/build.ts';
 import { OVERRIDES } from '../src/data/overrides.ts';
 import { CHAMPION_HANDLERS } from '../src/engine/handlers/champions.ts';
 
@@ -42,26 +42,15 @@ function analyze(raw: RawChampion): ChampionCoverage {
   let stillUnclear: Set<string> | undefined;
   try {
     const a = adaptChampion(raw);
+    // Before overrides run (see unusedFormulas). The build refuses undeclared and "missing" ones; crit versions are a hint.
+    for (const u of unusedFormulas(a, raw.id)) {
+      if (u.stale.length) add(u.key, 'stale override', `unusedFormulas entry for ${u.stale.join(', ')}, which a hit uses now or which is gone`);
+      if (u.undeclared.length) add(u.key, 'unused formula', `${u.undeclared.join(', ')} (other form, recast, crit or minion variant? declare with unusedFormulas)`);
+      for (const [n, why] of u.missing) add(u.key, 'missing hit', `${n}: ${why}`);
+      if (u.crit.length) add(u.key, 'ability crit', `${u.crit.join(', ')} (ability crits not modeled)`, false);
+    }
     for (const o of OVERRIDES) if (o.champion === raw.id) try { o.apply(a); } catch { /* reported by the build */ }
     stillUnclear = new Set(Object.values(a.champion.abilities).flatMap((ab) => ab.hits.filter((h) => h.unclear).map((h) => `${ab.key}:${h.id}`)));
-    // A damage-named formula no hit uses, directly or inside a used formula, in an ability that has hits: other forms (Gnar Mega),
-    // recasts (Rell W flip), crit or minion variants. The build only refuses abilities with no hits at all, so this is a hint.
-    for (const ab of Object.values(a.champion.abilities)) {
-      if (!ab.hits.length) continue;
-      const calcs = a.spells[ab.key].calcs;
-      const used = new Set<string>();
-      const markUsed = (n: string) => {
-        if (used.has(n)) return;
-        used.add(n);
-        const json = JSON.stringify(calcs[n] ?? '');
-        for (const m of Object.keys(calcs)) if (json.includes(`"${m}"`)) markUsed(m);
-      };
-      for (const h of ab.hits) for (const v of h.variants) for (const e of v.effects)
-        markUsed(Object.keys(calcs).find((k) => k.toLowerCase() === e.id.toLowerCase()) ?? e.id); // tooltips may spell a formula in another case
-      const notDamage = OVERRIDES.flatMap((o) => (o.champion === raw.id && o.notDamage?.key === ab.key ? o.notDamage.formulas : []));
-      const unused = Object.keys(calcs).filter((n) => /damage/i.test(n) && !used.has(n) && !notDamage.includes(n));
-      if (unused.length) add(ab.key, 'unused formula', `${unused.join(', ')} (other form, recast, crit or minion variant?)`, false);
-    }
   } catch { /* fall back to the raw tooltip below */ }
   const result = { id: raw.id, issues, hasOverrides, builds };
 

@@ -51,7 +51,8 @@ Read this first in a new session. Details for each item are in the sections belo
 
 ### Next steps, in priority order
 
-0. Phase 4 frontend: steps 1-3 done 2026-12-12 (contract, design direction, restyle), awaiting the user's test. Engine requests for the UI are under "Frontend > Requests to the engine". Later: per-hit choice UI, `dotWindow` input. Committed in fe10bd0 together with the regenerated `public/data`. Reviewer nice-to-haves 5-10 and the follow-up review fixes committed in eb587e3; the reviewer's findings 1-7 on eb587e3 fixed in b577678. All pushed to origin/main (2026-12-14).
+0. Phase 4 frontend: steps 1-3 done 2026-12-12 (contract, design direction, restyle), awaiting the user's test. Engine requests for the UI are under "Frontend > Requests to the engine". Later: per-hit choice UI, `dotWindow` input. Committed in fe10bd0 together with the regenerated `public/data`. Reviewer nice-to-haves 5-10 and the follow-up review fixes committed in eb587e3; the reviewer's findings 1-7 on eb587e3 fixed in b577678, findings 1-5 on b577678 fixed in aeb48c1, and the reviewer nice-to-haves on aeb48c1 fixed afterwards. Pushed up to aeb48c1 to origin/main (2026-12-14).
+   - **UI redesign (2026-12-14, UI session):** branch `ui` created (no commits yet). Step 1 done: three directions proposed (A Field instrument, recommended; B Bench sheet; C Broadcast), tokens and layout in that session's reply. Waiting for the user to pick a direction before step 2 (tokens as CSS variables, main screen with target champion, item search, builds with mock top builds, Data Dragon icons, disclaimer).
 
 1. Remaining 48 "several hits" blockers, in champions that also have other blockers (so they unlock nothing alone); Tristana E, Twitch E, Graves P need a stack or bullet count.
 2. "percent value" blockers (50): `@X*100@%` tokens and health shares whose formula is not a percent formula (Wukong R, Jarvan IV P); each needs an override or a rule for what the number means.

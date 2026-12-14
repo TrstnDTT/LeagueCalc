@@ -116,13 +116,13 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Verified: typecheck clean, lint clean, 140 tests pass. Coverage 31 -> 32 automatic (Sivir), "stat code" blockers 29 -> 4, "several hits" 71 -> 77 (champions now reach their next blocker). Reviewer agent: evidence sound, `times()` correct; fixed its findings (crit cap, notes, missing tests).
 - Next / open questions: codes 8/9 are inferred from formula shapes, not from tooltip numbers (practice tool); Tahm Kench P and Volibear W formulas now resolve unreviewed (still blocked otherwise). Next: string table vs separateHits entries.
 
-## 2026-12-14 - Reviewer findings 1-7 on eb587e3
+## 2026-12-14 15:15 - Reviewer findings 1-7 on eb587e3
 - Changed: `src/App.tsx` (form error kept apart from the load error; live region reads the load error, then the form error or the total; "Loading <champion>…" while a picked champion loads; every pick clears the load error; empty combo calls `validateRanks` so impossible ranks still show); `src/ui/AttackerPanel.tsx` (optional `loading` note); `src/index.css` (`.loading`); `src/ui/ComboStrip.tsx` (hint mentions Backspace); `src/ui/form.test.ts` (each rank lands on its own ability); NOTES.md wording of the input checks and the contract.
 - Why: reviewer agent findings 1-7; 8 (empty champion list) skipped by the user.
 - Verified: typecheck clean, lint clean, 141 tests pass (includes the other session's tests), `npm run build` ok. Browser pane: Lux delayed 1 s -> "Loading Lux…" with the dropdown on Garen, then Lux 797; Lux forced to 500 -> live region "load error + 1,357 damage, 643 HP left", Q rank 4 updates it to 1,334; picking Jinx (delayed) clears the error and shows "Loading Jinx…", then 509; empty combo with W rank 9 -> "Jinx level 18: W rank must be 0..5, got 9"; hint text includes Backspace.
 - Next / open questions: user test; commit when asked. Re-picking the already loaded champion cannot clear a load error, because a native select fires no change for the same value.
 
-## 2026-12-14 - Commit and push UI fixes
+## 2026-12-14 15:20 - Commit and push UI fixes
 - Changed: committed reviewer findings 1-7 as b577678; pushed main to origin (a10d0b6..b577678, includes eb587e3 and the other session's e8f5d5b).
 - Why: user asked to commit and push.
 - Verified: `git status` shows main even with origin/main after the push; checks as in the previous entry.
@@ -133,12 +133,6 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: NOTES next step (string table for passives). The health-share fix is a pre-existing bug found on the way: 49 "@X@ max Health" tokens were counted as flat damage (Vi W, Malzahar R).
 - Verified: typecheck clean, lint clean, 149 tests pass. Hand-computed: Malzahar R 10% / 22.5% with 100 AP, Vi W 7.5% with 100 bonus AD, Aatrox P 4% -> 10% by level, Riven P 30% AD at level 1; Lux P values unchanged (70 / 235.5). Garen, Lux, Jinx rebuild byte-identical to `public/data`. Coverage 32 -> 44 automatic, 8 -> 9 covered (Ambessa), "no damage type" 103 -> 28. Corki, Jarvan IV, Jhin, Wukong, Renata left "automatic" because their passives (or Wukong R's health share) are now checked. All 70 health-share tokens checked by script: none means the caster's own health. Reviewer agent: code sound; fixed its findings (docs, coverage slice, error location, tests).
 - Next / open questions: next step choice: separateHits entries (86) or "percent value" blockers (50).
-
-## 2026-12-14 - Reviewer findings 1-5 on b577678
-- Changed: `src/App.tsx` (live region reads "Loading <champion>…" during a switch, a new load error once, then the form error or the total; `errorFresh` state cleared on any form edit; dropdown shows the picked champion while it loads, the loaded one otherwise); `src/ui/form.test.ts` (rank test uses four different ranks); NOTES.md Frontend lines for loading, Backspace and the live region.
-- Why: reviewer agent findings 1-5; the user approved the dropdown following the pick (5). 6 is covered by this NOTES update, 7 (error text built twice) became moot because the live text now differs from the visible error.
-- Verified: typecheck clean, lint clean, 149 tests pass (includes the other session's tests), `npm run build` ok. Browser pane: Lux delayed 1 s -> dropdown Lux, note and live "Loading Lux…"; picking Garen during the load cancels it (still Garen 1,357 after the Lux response); Lux forced to 500 -> dropdown Garen, live reads the error, Q rank 4 then reads only "1,334 damage, 666 HP left" while the error stays visible; retry Lux loads 797 and clears the error.
-- Next / open questions: user test of the page; commit when asked.
 
 ## 2026-12-14 17:10 - separateHits for the 30 champions blocked only by "several hits"
 - Changed: `src/data/overrides.ts` (new `partOf` kind; 41 separateHits entries; Sona Q ally on-hit and Shaco W monster-only bonus removed); `src/data/cdragon/structure.ts` (versions "instead to structures/turrets" dropped, only Ziggs P affected across all 173); `scripts/data-update.ts` + fixtures TahmKench, TwistedFate; tests in `src/data/build.test.ts`, `structure.test.ts`; `COVERAGE.md`, `NOTES.md`.
@@ -151,3 +145,27 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: user decided to keep Pantheon Q/W, Shaco E/P, Miss Fortune Q and Lucian P on their strongest default versions and conditions.
 - Verified: docs only; no code changed.
 - Next / open questions: separateHits work still uncommitted; next step is the 48 remaining "several hits" or the 50 "percent value" blockers.
+
+## 2026-12-14 17:55 - Reviewer findings 1-5 on b577678
+- Changed: `src/App.tsx` (live region reads "Loading <champion>…" during a switch, a new load error once, then the form error or the total; `errorFresh` state cleared on any form edit; dropdown shows the picked champion while it loads, the loaded one otherwise); `src/ui/form.test.ts` (rank test uses four different ranks); NOTES.md Frontend lines for loading, Backspace and the live region.
+- Why: reviewer agent findings 1-5; the user approved the dropdown following the pick (5). 6 is covered by this NOTES update, 7 (error text built twice) became moot because the live text now differs from the visible error.
+- Verified: typecheck clean, lint clean, 149 tests pass (includes the other session's tests), `npm run build` ok. Browser pane: Lux delayed 1 s -> dropdown Lux, note and live "Loading Lux…"; picking Garen during the load cancels it (still Garen 1,357 after the Lux response); Lux forced to 500 -> dropdown Garen, live reads the error, Q rank 4 then reads only "1,334 damage, 666 HP left" while the error stays visible; retry Lux loads 797 and clears the error.
+- Next / open questions: user test of the page; commit when asked.
+
+## 2026-12-14 18:00 - Commit and push aeb48c1
+- Changed: committed the findings 1-5 fixes as aeb48c1 (UI files, NOTES, PROGRESS only; the other session's uncommitted scripts/data files left out) and pushed main (ad81a16..aeb48c1).
+- Why: user asked to commit and push.
+- Verified: `git status` shows main even with origin/main after the push.
+- Next / open questions: user test of the page; next UI work (per-hit choices, `dotWindow` input) not started.
+
+## 2026-12-14 - UI redesign step 1: design directions
+- Changed: created branch `ui` (no checkout, no commits); `NOTES.md` next step 0 sub-item. No code changed.
+- Why: user asked the new UI session for 2-3 visual directions, tokens and a layout sketch before building.
+- Verified: palette contrast computed (all text tokens >= 5.6:1 on every surface, control borders 3.3:1+); physical and magic colors have equal luminance, so bars also use patterns and text labels.
+- Next / open questions: user picks a direction; whether the UI session works in a separate worktree so the engine session's checkout stays on main.
+
+## 2026-12-14 18:10 - Cancel without refetch; PROGRESS times
+- Changed: `src/App.tsx` (picking the loaded champion during a load clears the pick instead of fetching that champion again); PROGRESS.md (my four 2026-12-14 entries got HH:MM times; the two later ones moved below the other session's 17:10 and 17:20 entries).
+- Why: reviewer agent nice-to-haves 1 and 2 on aeb48c1.
+- Verified: typecheck clean, lint clean, 154 tests pass (includes the other session's tests), `npm run build` ok. Browser pane: Garen fetch forced to 500 and Lux delayed 1 s; picking Garen during the Lux load made no Garen request, showed no error and kept 1,357; failed Lux still reads the error, retry loads 797.
+- Next / open questions: user test of the page; next UI work (per-hit choices, `dotWindow` input) not started.

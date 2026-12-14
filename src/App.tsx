@@ -77,7 +77,7 @@ export default function App() {
 
       <div className="layout">
         <section className="inputs" aria-label="Inputs">
-          <AttackerPanel manifest={manifest} championId={loading && pick ? pick.id : champion.id} onChampion={(id) => { setLoadError(undefined); setPick({ id }); }} loading={loading} champion={champion} form={form} set={set} />
+          <AttackerPanel manifest={manifest} championId={loading && pick ? pick.id : champion.id} onChampion={(id) => { setLoadError(undefined); setPick(id === champion.id ? undefined : { id }); }} loading={loading} champion={champion} form={form} set={set} />
           <ItemsPanel items={items} itemIds={form.itemIds} set={set} />
           <TargetPanel target={form.target} setTarget={setTarget} />
         </section>

@@ -22,7 +22,7 @@ b, .strong { font-weight: 600; }
 
 /* Controls */
 input, select, button { font: inherit; color: inherit; }
-input {
+input, select {
   width: 100%;
   min-height: 36px;
   padding: var(--s1) var(--s2);
@@ -30,7 +30,7 @@ input {
   border: 1px solid var(--edge);
   border-radius: var(--r-control);
 }
-input:hover:not(:disabled) { border-color: var(--muted); }
+input:hover:not(:disabled), select:hover { border-color: var(--muted); }
 input:disabled { opacity: 0.6; }
 input::placeholder { color: var(--muted); }
 input[type='checkbox'] { width: 16px; height: 16px; min-height: 0; margin: 0; accent-color: var(--accent); }
@@ -49,7 +49,7 @@ button.quiet:hover:not(:disabled) { color: var(--text); border-color: var(--edge
 button[aria-pressed='true'] { color: var(--accent); }
 
 .field { display: grid; gap: var(--s0); font-size: var(--size-s); color: var(--muted); min-width: 0; }
-.field input { color: var(--text); font-size: var(--size-m); }
+.field input, .field select { color: var(--text); font-size: var(--size-m); }
 .field-short { width: 72px; flex: none; }
 .field-pct { width: 128px; flex: none; }
 .grow { flex: 1; min-width: 0; }
@@ -140,6 +140,15 @@ button[aria-pressed='true'] { color: var(--accent); }
 }
 .key-small { min-width: 32px; min-height: 32px; font-size: var(--size-m); border-bottom-width: 2px; }
 .key:active:not(:disabled) { border-bottom-width: 1px; transform: translateY(2px); }
+.key.open { border-color: var(--accent); }
+/* A step with hit choices set: a small accent dot, plus ", choices set" in its label. */
+.key.changed { position: relative; }
+.key.changed::after { content: ''; position: absolute; top: 3px; right: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.step-choices { display: grid; gap: var(--s2); padding: var(--s3); background: var(--raised); border-radius: var(--r-control); }
+.step-choices h4 { margin: 0; font-size: var(--size-m); }
+.hit-choice { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3); margin: 0; padding: 0; border: 0; }
+.hit-choice legend { padding: 0 0 var(--s1); font-size: var(--size-s); font-weight: 700; }
+.hit-choice .field { width: 112px; }
 .strip { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0; padding: 0; }
 .step { display: grid; justify-items: center; gap: var(--s0); }
 .step-tools { display: flex; visibility: hidden; }

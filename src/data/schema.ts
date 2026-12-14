@@ -34,6 +34,7 @@ const AbilityHit = z.strictObject({
   defaultVariant: z.string().optional(),
   repeat: z.strictObject({ ticksPerSecond: finite.positive(), tickRateFromData: z.boolean(), durationValue: z.string().optional() }).optional(),
   condition: z.strictObject({ label: z.string(), default: z.boolean() }).optional(),
+  verified: z.boolean().optional(),
 }).check((c) => {
   const ids = c.value.variants.map((v) => v.id);
   for (const ref of [c.value.range?.from, c.value.range?.to, c.value.defaultVariant])

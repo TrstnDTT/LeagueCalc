@@ -7,7 +7,7 @@ import { Builds, MAX_COMPARED, type BuildRow } from './ui/Builds.tsx';
 import { Unverified } from './ui/controls.tsx';
 import { initialForm, toComboInput, type FormState, type SetForm, type TargetForm } from './ui/form.ts';
 import { Assumptions, Breakdown, Summary } from './ui/Result.tsx';
-import { fmt, killStatus, mockTopBuilds, pctOf, VERIFIED_PATCHES } from './ui/result.ts';
+import { fmt, killStatus, mockTopBuilds, pctOf, championUnverified } from './ui/result.ts';
 import { TargetPanel } from './ui/TargetPanel.tsx';
 
 const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e));
@@ -125,7 +125,7 @@ export default function App() {
   };
 
   return (
-    <Shell patch={manifest.patch}>
+    <Shell patch={manifest.patch} unverified={!champion || championUnverified(champion)}>
       <div className="layout">
         <div className="inputs">
           <AttackerPanel manifest={manifest} items={items} champion={champion} form={form} set={set} />
@@ -159,7 +159,7 @@ export default function App() {
                 onCompare={toggleCompare} onPin={pin}
                 onUse={(ids) => set({ itemIds: ids, locked: form.locked.filter((id) => ids.includes(id)) })}
                 onUnpin={(key) => { setPinned((p) => p.filter((b) => b.key !== key)); setCompared((c) => c.filter((k) => k !== key)); }} />
-              <Breakdown result={result} champion={champion!} items={items} steps={form.steps} maxHp={maxHp}
+              <Breakdown result={result} champion={champion!} items={items} maxHp={maxHp}
                 compared={comparedRows} active={active} onActive={setActive} />
               <Assumptions result={result} champion={champion!} />
 
@@ -177,13 +177,13 @@ export default function App() {
 }
 
 /** Header with the patch label, the page, and Riot's required fan-project notice. */
-function Shell({ patch, children }: { patch?: string; children: React.ReactNode }) {
+function Shell({ patch, unverified, children }: { patch?: string; unverified?: boolean; children: React.ReactNode }) {
   return (
     <>
       <header className="masthead">
         <h1>LeagueCalc</h1>
         {patch && <p className="patch">Patch {patch}</p>}
-        {patch && !VERIFIED_PATCHES.includes(patch) && <p className="patch-note"><Unverified /> Numbers not yet checked in game</p>}
+        {patch && unverified && <p className="patch-note"><Unverified /> Numbers not yet checked in game</p>}
       </header>
       <main className="page">{children}</main>
       <footer className="footer">

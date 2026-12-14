@@ -1,11 +1,11 @@
-import type { ComboResult, ComboStep } from '../engine/combo.ts';
+import type { ComboResult } from '../engine/combo.ts';
 import type { Hit } from '../engine/handlers/types.ts';
 import type { Champion, Item } from '../engine/types.ts';
 import type { BuildRow } from './Builds.tsx';
 import { Unverified } from './controls.tsx';
 import { HitTable } from './HitTable.tsx';
 import { HpBar } from './HpBar.tsx';
-import { assumptionUnverified, barLayout, bySource, DAMAGE_TYPES, fmt, hitLabel, killStatus, pctOf } from './result.ts';
+import { barLayout, bySource, DAMAGE_TYPES, fmt, hitLabel, killStatus, pctOf } from './result.ts';
 
 const TYPE_NAME = { physical: 'Physical', magic: 'Magic', true: 'True' } as const;
 
@@ -42,11 +42,11 @@ export function Summary({ result, maxHp, currentHp, targetName, compared, active
 }
 
 /** Damage per ability or item and damage type, with columns for compared builds, then every hit in order. */
-export function Breakdown({ result, champion, items, steps, maxHp, compared, active, onActive }: {
-  result: ComboResult; champion: Champion; items: Item[]; steps: ComboStep[]; maxHp: number;
+export function Breakdown({ result, champion, items, maxHp, compared, active, onActive }: {
+  result: ComboResult; champion: Champion; items: Item[]; maxHp: number;
   compared: BuildRow[]; active: number | null; onActive: (i: number | null) => void;
 }) {
-  const label = (h: Hit) => hitLabel(h, steps, champion, items);
+  const label = (h: Hit) => hitLabel(h, champion, items);
   const rows = bySource(result.hits, label);
   const others = compared.filter((b) => b.result).map((b) => ({ label: b.label, rows: bySource(b.result!.hits, label) }));
 
@@ -105,7 +105,7 @@ export function Breakdown({ result, champion, items, steps, maxHp, compared, act
 
 /** Every default the engine used; open by default so the numbers are never read without them. */
 export function Assumptions({ result, champion }: { result: ComboResult; champion: Champion }) {
-  const unverified = result.assumptions.filter((a) => assumptionUnverified(a.text)).length;
+  const unverified = result.assumptions.filter((a) => a.unconfirmed).length;
   return (
     <section className="block assumptions" aria-labelledby="assumptions-title">
       <div className="block-head">
@@ -121,7 +121,7 @@ export function Assumptions({ result, champion }: { result: ComboResult; champio
             return (
               <li key={i}>
                 <span className="muted">Step {a.step + 1}, {a.ability} {ability.name}{ability.hits.length > 1 ? ` (${a.hit})` : ''}:</span> {a.text}
-                {assumptionUnverified(a.text) && <> <Unverified /></>}
+                {a.unconfirmed && <> <Unverified /></>}
               </li>
             );
           })}

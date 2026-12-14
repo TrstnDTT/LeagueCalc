@@ -59,6 +59,8 @@ export interface AbilityHit {
   repeat?: { ticksPerSecond: number; tickRateFromData: boolean; durationValue?: string };
   /** Lands only if this holds (e.g. "the enemy is Poisoned"). */
   condition?: { label: string; default: boolean };
+  /** True once the hit's numbers are checked in game (practice tool). Absent = unverified. */
+  verified?: boolean;
 }
 
 export interface Ability {

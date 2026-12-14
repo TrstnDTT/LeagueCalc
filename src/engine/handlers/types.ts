@@ -15,7 +15,7 @@ export interface Hit {
   dealt: Record<DamageType, number>;
   /** Sum of dealt. */
   total: number;
-  /** Dealt by a basic attack: a plain auto, or a toggled attack (Jinx rockets, source 'Q'). Not set for casts. */
+  /** Dealt by an 'auto' step: a plain auto, or a toggled attack (Jinx rockets, source 'Q'). Not set for cast steps, Garen Q included. */
   attack?: true;
   /** For ability hits: the AbilityHit id (e.g. 'DamageFloor'). */
   hit?: string;

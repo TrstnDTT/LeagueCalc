@@ -93,5 +93,6 @@ export function barLayout(hits: Hit[], maxHp: number, currentHp: number, fit = 0
 /** An item whose data has passive values but no engine handler: only its stats count. */
 export const passiveIgnored = (item: Item) => Object.keys(item.values).length > 0 && !ITEM_HANDLERS[item.id];
 
+// shortcut: looks at ability hits only; autos, items and stat rules (crit damage, lethality) are unchecked too, add them when hits start being verified.
 /** Some ability hit of the champion is not checked in game yet. */
 export const championUnverified = (champion: Champion) => Object.values(champion.abilities).some((a) => a.hits.some((h) => !h.verified));

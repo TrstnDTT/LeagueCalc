@@ -292,7 +292,7 @@ describe('hit labels and flags for the UI', () => {
 
   it('attack marks basic attacks, including toggled rockets (source Q), but not casts', () => {
     const r = run({ champion: Jinx, steps: ['auto', 'Q', 'auto', 'R'] });
-    expect(r.hits.map((h) => [h.source, h.attack])).toEqual([['auto', true], ['Q', true], ['R', undefined]]);
+    expect(r.hits.map((h) => [h.source, h.attack, h.hit, h.landing])).toEqual([['auto', true, undefined, undefined], ['Q', true, Jinx.abilities.Q.hits[0].id, 1], ['R', undefined, Jinx.abilities.R.hits[0].id, 1]]);
     // Garen Q is a cast step, even though it replaces an auto.
     expect(run({ champion: Garen, steps: ['Q'] }).hits[0].attack).toBeUndefined();
   });

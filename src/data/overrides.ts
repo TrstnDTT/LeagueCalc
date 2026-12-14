@@ -11,6 +11,8 @@ export interface Override {
   apply(a: AdaptedChampion): void;
   /** Set by notDamage: these damage-named formulas of the ability are not damage, so the build and COVERAGE.md do not ask for a damage type. */
   notDamage?: { key: AbilityKey; formulas: string[] };
+  /** Set by unusedFormulas: why each damage-named formula no hit uses is left out. */
+  unused?: { key: AbilityKey; formulas: Record<string, UnusedFormula> };
 }
 
 const notFound = (a: AdaptedChampion, key: AbilityKey, id: string) =>
@@ -117,6 +119,28 @@ export function notDamage(champion: string, key: AbilityKey, why: string, formul
     },
   };
 }
+
+/** Why a damage-named formula that no hit uses is left out (see unusedFormulas). */
+export type UnusedFormula =
+  /** Not damage to the main target in a combo: minion, monster or structure only, other enemies, a tooltip total or copy, a reduction. */
+  | { ignore: string }
+  /** The crit version of a hit. Ability crits are not modeled yet (autos only), so COVERAGE.md lists it as a hint. */
+  | { crit: string }
+  /** Damage to the target that no hit models yet (another form, recast, stacks, a missing modifier). The build refuses the champion. */
+  | { missing: string };
+
+/**
+ * Declares the damage-named formulas of one ability that its hits do not use ("unused formula" in COVERAGE.md).
+ * The build refuses undeclared ones and "missing" ones, and an entry whose formula a hit uses now or that is gone.
+ */
+export function unusedFormulas(champion: string, key: AbilityKey, formulas: Record<string, UnusedFormula>): Override {
+  return { champion, why: `${key}: damage formulas no hit uses`, unused: { key, formulas }, apply() {} };
+}
+
+const MINION = { ignore: 'minion, monster or structure damage only' };
+const TOTAL = { ignore: 'a tooltip total, minimum, maximum or copy of a damage the hits already count' };
+const OTHERS = { ignore: 'damage to enemies other than the main target' };
+const NOT_IN_TOOLTIP = { ignore: 'not shown in the tooltip' };
 
 export const OVERRIDES: Override[] = [
   {
@@ -306,4 +330,118 @@ export const OVERRIDES: Override[] = [
   separateHits('Graves', 'R', 'the explosion hits enemies in a cone behind the first enemy hit, not the first enemy.', {
     FalloffDamage: { ignore: 'cone behind the first enemy' },
   }),
+
+  // "unused formula" pass (2026-12-14, patch 16.24): every damage-named formula no hit uses, declared from its formula and tooltip.
+  // MINION/TOTAL/OTHERS/NOT_IN_TOOLTIP are left out on purpose; crit versions wait for ability crits; "missing" blocks the champion.
+  unusedFormulas('Aatrox', 'Q', { QMinionDamage: MINION }),
+  unusedFormulas('Aatrox', 'P', { MonsterDamageCap: MINION }),
+  unusedFormulas('Akali', 'Q', { MinionDamage: MINION }),
+  unusedFormulas('Ambessa', 'Q', { Calc_Damage_1_Min_Ratio: OTHERS, Calc_Damage_2_Min_Ratio: OTHERS, Calc_Damage_Monster_Flat_Bonus: MINION, Calc_Damage_Monster_Percent_Cap: MINION }),
+  unusedFormulas('Amumu', 'E', { DamageReduction: { ignore: 'damage Amumu takes less of' } }),
+  unusedFormulas('Annie', 'R', { TibbersAADamage: { missing: 'Tibbers\' attacks; needs an attack count' } }),
+  unusedFormulas('Aphelios', 'R', {
+    InfernumRBonusDamage: { missing: 'bonus damage when Infernum is the main weapon (tooltip include picked at runtime, @f1@)' },
+    CritDamageModCalc: { crit: 'crit modifier of the follow-up attacks' },
+  }),
+  unusedFormulas('Azir', 'W', { SecondaryTargetDamageMod: OTHERS }),
+  unusedFormulas('Bard', 'P', { ChimesForSplashDamageUpgrade: { ignore: 'a chime count, not damage' } }),
+  unusedFormulas('Caitlyn', 'P', { HeadShotMinionBonusDamage: MINION }),
+  unusedFormulas('Draven', 'R', { RPassiveTrueDamage: { ignore: 'execute threshold from League of Draven stacks; executes are not modeled' } }),
+  unusedFormulas('DrMundo', 'E', { MaxDamageAmpTooltip: { missing: 'damage increase by Mundo\'s own missing health' } }),
+  unusedFormulas('Elise', 'Q', { MonsterDamageCapCalc: MINION }),
+  unusedFormulas('Ezreal', 'R', { DamageMinionMonster: MINION }),
+  unusedFormulas('Fiddlesticks', 'R', { DamageDone: { ignore: 'damage per tick; the hit is the total over the duration' } }),
+  unusedFormulas('Galio', 'Q', { SuperQMonsterMaxDamageTotal: MINION }),
+  unusedFormulas('Galio', 'W', { MagicDamageReduction: { ignore: 'damage Galio takes less of' }, PhysicalDamageReduction: { ignore: 'damage Galio takes less of' } }),
+  unusedFormulas('Gangplank', 'R', { TotalDamageTooltip: { missing: 'all waves on one target; the hit counts one wave, needs a wave count' } }),
+  unusedFormulas('Garen', 'E', { CriticalDamage: { crit: 'spins can crit' } }),
+  unusedFormulas('Gnar', 'Q', { MegaTotalDamage: { missing: 'Mega Gnar form' } }),
+  unusedFormulas('Gnar', 'W', { MegaTotalDamage: { missing: 'Mega Gnar form' } }),
+  unusedFormulas('Gnar', 'E', { MegaTotalDamage: { missing: 'Mega Gnar form' } }),
+  unusedFormulas('Gragas', 'W', { DamageReduction: { ignore: 'damage Gragas takes less of' } }),
+  unusedFormulas('Graves', 'P', { CritDamageMult: { crit: 'shells can crit' } }),
+  unusedFormulas('Gwen', 'Q', { MaxDamage: { missing: 'one extra snip per stack (up to 4); needs a stack count' } }),
+  unusedFormulas('Gwen', 'R', { MaxDamage: TOTAL }),
+  unusedFormulas('Gwen', 'P', { MonsterDamageCap: MINION, ExecuteDamage: NOT_IN_TOOLTIP }),
+  unusedFormulas('Hecarim', 'Q', { MinionDamage: MINION, RampageBonusDamagePerc: { missing: 'damage increase per stack from earlier Q hits; needs a stack count' } }),
+  unusedFormulas('Heimerdinger', 'W', { ExtraHitDamage: { ignore: 'reduced damage of further rockets, part of the Max Damage hit' }, ExtraHitDamageMinions: MINION }),
+  unusedFormulas('Hwei', 'R', { TotalMaxDamage: TOTAL }),
+  unusedFormulas('Illaoi', 'Q', { DamageIncreaseTooltip: TOTAL }),
+  unusedFormulas('Jax', 'W', { FinalDamage: { ignore: 'the same TotalDamage behind a buff check' } }),
+  unusedFormulas('Jax', 'E', { MonsterDamageCap: MINION }),
+  unusedFormulas('Jax', 'R', { FinalDamage: { ignore: 'the same OnHitDamage behind a buff check' } }),
+  unusedFormulas('Kled', 'Q', { DismountedQDamage: { missing: 'dismounted Kled\'s Q' } }),
+  unusedFormulas('KogMaw', 'R', { MidDamageCalc: TOTAL }),
+  unusedFormulas('Leblanc', 'Q', { BonusMinionDamage: MINION }),
+  unusedFormulas('Lillia', 'P', { MonsterDamageCap: MINION }),
+  unusedFormulas('Lucian', 'P', { CritDamage: { crit: 'the second shot can crit' }, MinionCritDamage: MINION }),
+  unusedFormulas('MasterYi', 'Q', { SingleCritTotalDamage: { crit: 'strikes can crit' } }),
+  unusedFormulas('MissFortune', 'P', { MinionDamage: MINION }),
+  unusedFormulas('MonkeyKing', 'Q', { TotalDamage: TOTAL }),
+  unusedFormulas('MonkeyKing', 'E', { TotalDamageMonsters: MINION }),
+  unusedFormulas('Mordekaiser', 'P', { MaxAuraMonsterDamage: MINION }),
+  unusedFormulas('Nautilus', 'P', { BonusDamage: { ignore: 'the bonus part of TotalDamageTooltip' } }),
+  unusedFormulas('Nilah', 'Q', { AttackTotalDamageTooltip: { ignore: 'her attack damage (the auto itself)' } }),
+  unusedFormulas('Nocturne', 'P', { TotalDamageCrit: { crit: 'the empowered attack can crit' } }),
+  unusedFormulas('Nunu', 'R', { MinDamage: TOTAL }),
+  unusedFormulas('Ornn', 'W', {
+    TotalMinimumDamage: { missing: 'a damage floor per tick, which beats the max-health share against low-health targets' },
+    TotalMonsterDamageCap: MINION,
+  }),
+  unusedFormulas('Pantheon', 'W', { DamageCalc: NOT_IN_TOOLTIP }),
+  unusedFormulas('Pantheon', 'E', { EmpoweredDamageCalc: NOT_IN_TOOLTIP }),
+  unusedFormulas('Pantheon', 'R', { MinDamage: TOTAL }),
+  unusedFormulas('Qiyana', 'Q', { FalloffDamage: OTHERS }),
+  unusedFormulas('Qiyana', 'W', { CleaveDamage: NOT_IN_TOOLTIP, TremorDamage: NOT_IN_TOOLTIP }),
+  unusedFormulas('Quinn', 'Q', { TotalDamageMonster: MINION }),
+  unusedFormulas('Rammus', 'W', { RecastDamageTooltip: NOT_IN_TOOLTIP }),
+  unusedFormulas('Rammus', 'R', { PulseDamageCalc: { ignore: 'aftershocks; the tooltip says they only slow' }, TooltipMaxDamageCalc: TOTAL }),
+  unusedFormulas('RekSai', 'Q', { BurrowDamageTooltip: { missing: 'burrowed Rek\'Sai\'s Q' } }),
+  unusedFormulas('Rell', 'W', { FlipDamage: { missing: 'Mount Up, the other W form' } }),
+  unusedFormulas('Rell', 'E', { PercentHealthDamageCap: NOT_IN_TOOLTIP }),
+  unusedFormulas('Rengar', 'Q', { QBonusDamage: { ignore: 'the bonus part of QTotalDamage' } }),
+  unusedFormulas('Rengar', 'W', { BonusMonsterDamage: MINION }),
+  unusedFormulas('Rumble', 'Q', { MinionDamage: MINION }),
+  unusedFormulas('Rumble', 'R', { TotalDamage: TOTAL }),
+  unusedFormulas('Samira', 'Q', { CriticalDamageCalc: { crit: 'Q can crit' } }),
+  unusedFormulas('Samira', 'R', { CriticalDamageCalc: { crit: 'shots can crit' } }),
+  unusedFormulas('Senna', 'P', { CriticalDamage: { crit: 'her crit damage, shown in the passive' } }),
+  unusedFormulas('Seraphine', 'Q', { TotalEmpoweredDamage: { missing: 'damage increase by the target\'s missing health' } }),
+  unusedFormulas('Shaco', 'Q', { QCritDamageMod: { crit: 'the backstab attack can crit' } }),
+  unusedFormulas('Shaco', 'P', { MonsterDamageTooltip: MINION }),
+  unusedFormulas('Shen', 'Q', { TowerDamageCalc: MINION }),
+  unusedFormulas('Singed', 'Q', { ApproximateTotalDamageTooltip: TOTAL }),
+  unusedFormulas('Sivir', 'Q', { PreCritDamage: { ignore: 'TotalDamage before its crit factor' } }),
+  unusedFormulas('Sivir', 'W', { FirstTargetDamage: { ignore: 'her attack damage (the auto itself)' }, TotalMaxDamage: TOTAL }),
+  unusedFormulas('Skarner', 'P', { DamageMonsterCap: MINION }),
+  unusedFormulas('Swain', 'W', { MinionDamage: MINION }),
+  unusedFormulas('Syndra', 'W', { PassiveBonusDamage: { missing: 'Splinters of Wrath true damage (a share of ThrowDamage); the hit reads the tooltip-only percent as damage' } }),
+  unusedFormulas('Syndra', 'R', { MinDamageCalc: TOTAL }),
+  unusedFormulas('Taliyah', 'Q', { MaxDamageTooltip: TOTAL, TotalBonusFlatMonsterDamage: MINION }),
+  unusedFormulas('Taliyah', 'E', { MaxDetonationDamageTooltip: TOTAL }),
+  unusedFormulas('TwistedFate', 'W', { ttBlueDamage: TOTAL, ttRedDamage: TOTAL, ttGoldDamage: TOTAL }),
+  unusedFormulas('Twitch', 'P', {
+    DamagePerSecondMax: { missing: 'stacks up to 6; needs a stack count' },
+    DamageMaxTotal: { missing: 'stacks up to 6; needs a stack count' },
+  }),
+  unusedFormulas('Vi', 'R', { SecondaryTargetDamage: OTHERS }),
+  unusedFormulas('Viego', 'Q', { HealthCritDamage: { crit: 'the on-hit can crit' } }),
+  unusedFormulas('Volibear', 'E', { CalculatedDamage: TOTAL, MonsterDamageCap: MINION }),
+  unusedFormulas('Yasuo', 'Q', { TotalDamageCrit: { crit: 'Q can crit' } }),
+  unusedFormulas('Yone', 'Q', { TotalDamageCrit: { crit: 'Q can crit' } }),
+  unusedFormulas('Yone', 'W', {
+    WDamage: { missing: 'the real W damage (base + AD); the tooltip halves the data value BaseDamage, which loses the AD part' },
+    MinimumDamageMinions: MINION, MonsterDamageCap: MINION,
+  }),
+  unusedFormulas('Yone', 'P', { CurrentCritDamage: { crit: 'his crit damage, shown in the passive' } }),
+  unusedFormulas('Yorick', 'E', { Calc_MinimumDamage: MINION, Calc_MonsterCapDamage: MINION }),
+  unusedFormulas('Yunara', 'W', { Calc_Minion_Damage_Mod: MINION }),
+  unusedFormulas('Yuumi', 'R', { TotalSingleTargetDamage: { missing: 'all waves on one target; the hit counts one wave, needs a wave count' } }),
+  unusedFormulas('Zac', 'Q', { MaxDamageTooltip: { missing: 'the empowered next attack deals TotalDamage again' } }),
+  unusedFormulas('Zac', 'R', { MaxDamageTooltip: TOTAL }),
+  unusedFormulas('Zed', 'P', { TotalDamage: { ignore: 'MaxHPDamage times max health, the hit itself' }, FinalDamage: { ignore: 'MaxHPDamage times max health behind a buff check' } }),
+  unusedFormulas('Zeri', 'Q', { MinDamage: TOTAL, CurrentCritDamage: { crit: 'her crit damage, shown in the tooltip' }, PassiveMaxDamage: { ignore: 'her passive\'s damage, shown in the passive tooltip' } }),
+  unusedFormulas('Zeri', 'R', { TotalBonusDamage: NOT_IN_TOOLTIP }),
+  unusedFormulas('Ziggs', 'E', { ReducedDamage: TOTAL }),
+  unusedFormulas('Ziggs', 'P', { StructureDamage: MINION }),
 ];

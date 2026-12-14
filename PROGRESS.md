@@ -277,3 +277,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: take over the Phase 4 redesign (PR #1, branch `ui`) and get it onto main.
 - Verified: typecheck clean, lint clean, 170 tests pass, `npm run build` ok. Not re-checked in the browser this session.
 - Next / open questions: user test of the redesigned page; then engine requests, per-hit choice UI, `dotWindow` input.
+
+## 2026-12-14 20:45 - Backend work on main; unused formulas declared and blocking
+- Changed: merged branch `backend` work (spell references, includes, notDamage) to main via session branch `claude/coverage-45f29f` (660c10b). `src/data/build.ts`: `unusedFormulas()` (before overrides) and the build now refuses undeclared, `missing` and stale or duplicate declarations; `src/data/overrides.ts`: `unusedFormulas(champion, key, {...})` with declarations for all 103 abilities (20 missing, 15 crit, rest ignore); `scripts/coverage.ts` uses the helper ("missing hit" and "stale override" blocking, "ability crit" hint); tests in `src/data/build.test.ts`, `annieFixtureOverrides()` in `src/data/__fixtures__/load.ts`; COVERAGE.md regenerated (32 automatic, 53 covered, 88 need work).
+- Why: unused formulas hid real damage (Gnar Mega, Rell W flip, Syndra W bonus read as a percent, Yone W losing its AD ratio); the "58" in NOTES was low because covered champions' hints were not shown.
+- Verified: typecheck, lint, 186 tests, build; reviewer agent (no blockers; fixed: Ornn W floor now missing, duplicate entries fail, coverage reports stale entries, "not in tooltip" ignores listed for the practice tool).
+- Next / open questions: coverage % drops to 50% (was 55%) because 10 champions are now honestly blocked. Next: "other spell" blockers.

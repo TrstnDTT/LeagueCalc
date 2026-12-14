@@ -57,6 +57,7 @@ export function mockTopBuilds(items: Item[], locked: string[], stat: 'ad' | 'ap'
     .filter((i) => i.completed && (i.stats[stat] ?? 0) > 0 && !locked.includes(i.id))
     .sort((a, b) => b.cost - a.cost || a.name.localeCompare(b.name));
   const free = size - locked.length;
+  if (free <= 0) return []; // every slot locked: a top build would just repeat yours
   return Array.from({ length: count }, (_, n) => [...locked, ...pool.slice(n, n + free).map((i) => i.id)])
     .filter((b) => b.length === size);
 }

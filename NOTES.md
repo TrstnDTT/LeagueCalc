@@ -113,7 +113,7 @@ The contract between the UI (`src/App.tsx`, `src/ui/`) and the engine. The UI on
 - `Search.tsx` + `fuzzy.ts`: ARIA 1.2 combobox with fuzzy matching (letters in order, ranked by word starts and runs) for champions and items.
 - `ItemSlots.tsx`: six slots with Data Dragon icons; a slot shows its name with Lock and Remove on click/tap; each item once, stat-less items hidden, "passive not counted" badge.
 - `controls.tsx` `Icon`: Data Dragon champion/item icon over its initials (fallback if the image fails); name on hover, focus and tap.
-- Right column: `Summary` (damage as % of target max HP headline, kill status, notched `HpBar` read in combo order; compared builds show as markers), `Builds` (your build, pinned snapshots, and **mock** top builds from `mockTopBuilds` until the optimizer exists; compare up to 3, use, pin/unpin), `Breakdown` (per source and damage type, one column per compared build), `Assumptions` (always visible, "unverified" badges).
+- Right column: `Summary` (damage as % of target max HP headline, kill status, notched `HpBar` read in combo order; compared builds show as markers), `Builds` (your build, pinned snapshots, and **mock** top builds from `mockTopBuilds` until the optimizer exists, none when all six items are locked; compare up to 3, use, pin/unpin), `Breakdown` (per source and damage type, one column per compared build), `Assumptions` (always visible, "unverified" badges).
 - Pure logic in `form.ts`, `result.ts`, `fuzzy.ts`, all tested. `npm run dev` (also `.claude/launch.json` "dev").
 - Jinx rocket autos are labelled "Auto attack (Switcheroo!)" from the step kind (works around request 2 below).
 

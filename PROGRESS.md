@@ -217,3 +217,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: take over the Phase 4 redesign (PR #1, branch `ui`) and get it onto main.
 - Verified: typecheck clean, lint clean, 170 tests pass, `npm run build` ok. Not re-checked in the browser this session.
 - Next / open questions: user test of the redesigned page; then engine requests, per-hit choice UI, `dotWindow` input.
+
+## 2026-12-14 18:48 - Review fixes: icon after a failed load, fully locked builds
+- Changed: `src/ui/controls.tsx` (`Icon` img keyed by id, so a hidden failed image is not reused for the next champion); `src/ui/result.ts` (`mockTopBuilds` returns no builds when all slots are locked); `src/ui/result.test.ts` (test for that); NOTES Frontend line.
+- Why: ponytail review findings 1 and 2 on the redesign; user asked to fix both.
+- Verified: typecheck clean, lint clean, 170 tests pass (the new assertion fails without the fix: three identical builds), build ok. Icon fix not checked in a browser.
+- Next / open questions: user test of the redesigned page.

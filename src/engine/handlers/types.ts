@@ -15,7 +15,18 @@ export interface Hit {
   dealt: Record<DamageType, number>;
   /** Sum of dealt. */
   total: number;
+  /** Dealt by a basic attack: a plain auto, or a toggled attack (Jinx rockets, source 'Q'). Not set for casts. */
+  attack?: true;
+  /** For ability hits: the AbilityHit id (e.g. 'DamageFloor'). */
+  hit?: string;
+  /** For ability hits: which landing of that hit in this cast, from 1 (Garen E spin 3). */
+  landing?: number;
+  /** For ability hits: AbilityHit.verified. */
+  verified?: boolean;
 }
+
+/** What a hit says about itself besides its damage. */
+export type HitMeta = Pick<Hit, 'attack' | 'hit' | 'landing' | 'verified'>;
 
 /** Mutable combo state. Durations are ignored: the whole combo is assumed to land within every buff/debuff window. */
 export interface ComboState {
@@ -35,7 +46,7 @@ export interface HookContext {
   /** Set for item hooks. */
   item?: Item;
   /** Deal one hit now (raw damage per type). Not available inside onDamage (to avoid loops). */
-  deal(source: string, raw: Partial<Record<DamageType, number>>): void;
+  deal(source: string, raw: Partial<Record<DamageType, number>>, meta?: HitMeta): void;
 }
 
 /** Event hooks shared by champion and item handlers. All optional. */
@@ -56,7 +67,8 @@ export interface AbilityContext {
 
 export interface ChampionHandler extends Hooks {
   /** Default number of times each of the ability's hits lands per cast (default 1); a combo step can override it. */
-  repeat?: Partial<Record<AbilityKey, { count: (ctx: AbilityContext) => number; label: string }>>;
+  /** unconfirmed: the rule is not checked in game; its assumption gets `unconfirmed: true`. */
+  repeat?: Partial<Record<AbilityKey, { count: (ctx: AbilityContext) => number; label: string; unconfirmed?: boolean }>>;
   /** Multiplier on the ability's damage against a single target (default 1). */
   damageMultiplier?: Partial<Record<AbilityKey, (ctx: AbilityContext) => number>>;
   /** % armor reduction the ability applies once it has hit `afterHits` times in one cast. */

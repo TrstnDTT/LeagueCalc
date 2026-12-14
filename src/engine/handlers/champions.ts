@@ -14,7 +14,7 @@ const LUX_MARK = 'lux:illuminated';
 export const CHAMPION_HANDLERS: Record<string, ChampionHandler> = {
   Garen: {
     // Unconfirmed: 7 spins (NumTicks) + 1 per 25% bonus attack speed. Check in the practice tool (tooltip "@f1@ times").
-    repeat: { E: { count: (ctx) => v(ctx, 'NumTicks') + Math.floor(ctx.stats.bonus.attackSpeed / 0.25 + 1e-9), label: 'spins (7 + 1 per 25% bonus attack speed, unconfirmed)' } },
+    repeat: { E: { count: (ctx) => v(ctx, 'NumTicks') + Math.floor(ctx.stats.bonus.attackSpeed / 0.25 + 1e-9), label: 'spins (7 + 1 per 25% bonus attack speed, unconfirmed)', unconfirmed: true } },
     // A lone target is always the nearest enemy.
     damageMultiplier: { E: (ctx) => 1 + v(ctx, 'NearestEnemyBonus') },
     armorReduction: { E: (ctx) => ({ fraction: v(ctx, 'ShredAmount'), afterHits: v(ctx, 'StacksToShred') }) },
@@ -39,5 +39,6 @@ function detonate(ctx: HookContext) {
   const raw: Partial<Record<DamageType, number>> = {};
   for (const e of ctx.champion.abilities.P.hits[0].variants[0].effects)
     raw[e.damageType] = (raw[e.damageType] ?? 0) + effectValue(e, { rank: 1, level: ctx.level, stats: ctx.stats });
-  ctx.deal('P', raw);
+  const hit = ctx.champion.abilities.P.hits[0];
+  ctx.deal('P', raw, { hit: hit.id, landing: 1, verified: hit.verified });
 }

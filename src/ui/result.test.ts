@@ -1,28 +1,27 @@
 import { describe, expect, it } from 'vitest';
 import type { Hit } from '../engine/handlers/types.ts';
 import type { Champion, Item } from '../engine/types.ts';
-import { assumptionUnverified, barLayout, bySource, hitLabel, killStatus, mockTopBuilds, passiveIgnored, pctOf } from './result.ts';
+import { barLayout, bySource, championUnverified, hitLabel, killStatus, mockTopBuilds, passiveIgnored, pctOf } from './result.ts';
 
-const hit = (step: number, source: string, physical = 0, magic = 0, tru = 0): Hit => {
+const hit = (step: number, source: string, physical = 0, magic = 0, tru = 0, attack?: true): Hit => {
   const dealt = { physical, magic, true: tru };
-  return { step, source, raw: dealt, dealt, total: physical + magic + tru };
+  return { step, source, raw: dealt, dealt, total: physical + magic + tru, attack };
 };
 const champion = { abilities: { P: { name: 'Get Excited!' }, Q: { name: 'Switcheroo!' }, W: { name: 'Zap!' } } } as unknown as Champion;
 const item = (id: string, values: Record<string, number>): Item => ({ id, name: `Item ${id}`, cost: 0, completed: true, stats: {}, values });
 
 describe('hitLabel and bySource', () => {
-  const steps = ['Q', 'auto', 'W'] as const;
-  const hits = [hit(1, 'Q', 100), hit(1, 'item:3071', 10), hit(2, 'W', 50), hit(2, 'P', 0, 5)];
-  const label = (h: Hit) => hitLabel(h, [...steps], champion, [item('3071', {})]);
+  const hits = [hit(1, 'Q', 100, 0, 0, true), hit(1, 'item:3071', 10), hit(2, 'W', 50), hit(2, 'P', 0, 5)];
+  const label = (h: Hit) => hitLabel(h, champion, [item('3071', {})]);
 
-  it('names an ability hit in an auto step as a toggled attack, and items by name', () => {
+  it('names an ability hit marked attack as a toggled attack, and items by name', () => {
     expect(hits.map(label)).toEqual(['Auto attack (Switcheroo!)', 'Item 3071', 'W Zap!', 'P Get Excited!']);
   });
 
   it('sums per label and damage type in first-seen order', () => {
-    const more = [...hits, hit(1, 'Q', 30, 20)];
+    const more = [...hits, hit(1, 'Q', 30, 20, 0, true), hit(3, 'Q', 7)];
     expect(bySource(more, label).map((r) => [r.label, r.dealt.physical, r.dealt.magic, r.total])).toEqual([
-      ['Auto attack (Switcheroo!)', 130, 20, 150], ['Item 3071', 10, 0, 10], ['W Zap!', 50, 0, 50], ['P Get Excited!', 0, 5, 5],
+      ['Auto attack (Switcheroo!)', 130, 20, 150], ['Item 3071', 10, 0, 10], ['W Zap!', 50, 0, 50], ['P Get Excited!', 0, 5, 5], ['Q Switcheroo!', 7, 0, 7],
     ]);
   });
 });
@@ -68,11 +67,11 @@ describe('flags', () => {
     expect(passiveIgnored(item('3031', {}))).toBe(false); // stats only
   });
 
-  it('flags unconfirmed rules and assumed tick rates, not plain defaults', () => {
-    expect(assumptionUnverified('9 spins (7 + 1 per 25% bonus attack speed, unconfirmed)')).toBe(true);
-    expect(assumptionUnverified('3 ticks: 3 s damage-over-time window at 1/s (tick rate assumed)')).toBe(true);
-    expect(assumptionUnverified('max travel')).toBe(false);
-    expect(assumptionUnverified('assumed: the enemy is Poisoned')).toBe(false);
+  it('a champion is unverified until every ability hit is verified', () => {
+    const withHits = (...verified: (boolean | undefined)[]) =>
+      ({ abilities: { P: { hits: [] }, Q: { hits: verified.map((v) => ({ id: 'x', variants: [], verified: v })) } } }) as unknown as Champion;
+    expect(championUnverified(withHits(true, undefined))).toBe(true);
+    expect(championUnverified(withHits(true, true))).toBe(false);
   });
 });
 

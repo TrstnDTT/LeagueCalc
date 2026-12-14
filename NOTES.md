@@ -19,6 +19,7 @@ Read this first in a new session. Details for each item are in the sections belo
 - **Coverage report:** `npm run data:coverage` writes `COVERAGE.md` (patch 16.24.1: 63 champions automatic, 32 via overrides/handlers, 78 need work; 53 "several hits", 22 "formula part" and 20 "other spell" blockers are the biggest groups)
 - **Phase 4 (UI), first page (2026-12-12, committed in fe10bd0, awaiting user test):** `src/App.tsx` is a combo calculator: champion, level, ranks, up to 6 completed items, each once (stat-less ones such as wards, elixirs and jungle pets are hidden), target (max/current HP, armor, MR), a combo strip of keycaps (add auto/Q/W/E/R; Alt+Left/Right moves a step, Delete or Backspace removes it; labelled mouse buttons for touch screen readers). Output: HP bar, total, by damage type, by source, every hit in order, and the engine's `assumptions` with "unverified" badges. Form validation and engine errors show as messages (the UI checks ranks are numbers >= 0 and current HP >= 1; the engine checks rank limits); an empty combo shows only the "add a step" hint, but still reports impossible ranks; while a champion loads, the dropdown shows it and a "Loading …" note sits under it (picking the loaded champion again cancels); a failed load after the first shows inline next to any form error, puts the dropdown back on the loaded champion, clears on the next pick, and picking the failed one again retries; one always-mounted polite live region reads "Loading …", a new load error once, or else the form error or the total. Restyled with `src/ui/tokens.css` (Archivo, self-hosted). Form-to-`ComboInput` logic in `src/ui/form.ts` (tested). Vite template files removed. `npm run dev` (also `.claude/launch.json` "dev").
 - **Claude Code tooling (2026-12-14, committed in dfea04c):** `.claude/settings.json` PostToolUse hook runs typecheck + lint + tests after every .ts/.tsx edit and reports failures back to Claude; `/patch-update` command (data update, coverage, summary); `.github/workflows/ci.yml` runs typecheck, lint and tests on every push and PR. The `ui` worktree gets them only once main is merged into it.
+- **Engine requests for the UI (2026-12-14, merged to main):** `Hit.attack` (basic attacks, incl. Jinx rockets with source 'Q'), `Hit.hit` + `Hit.landing` (ability hit id, landing from 1), `Hit.verified` / `AbilityHit.verified` (absent = not checked in game; schema accepts it, no data sets it yet), `Assumption.unconfirmed` (Garen E spin rule, assumed tick rates). The UI uses them instead of step kinds, assumption text and `VERIFIED_PATCHES`.
 - **Phase 4 (UI), redesign (2026-12-14, merged to main):** direction A "Field instrument" picked by the user and built: tokens, fuzzy search, target champion, item slots with lock, builds (pinned, compared, mock top builds), Data Dragon icons, % of max HP headline, disclaimer. Replaces the first page's layout; details under "Frontend > UI structure and design". Awaiting the user's test.
 - **Not started:** Phase 3 (build optimizer in a Web Worker).
 - Working agreement: stop after each phase for testing; commit only when asked; tests use hand-computed expected values.
@@ -56,8 +57,8 @@ Read this first in a new session. Details for each item are in the sections belo
 
 ### Next steps, in priority order
 
-0. Phase 4 frontend: steps 1-3 done 2026-12-12 (contract, design direction, restyle), awaiting the user's test. Engine requests for the UI are under "Frontend > Requests to the engine". Later: per-hit choice UI, `dotWindow` input. Committed in fe10bd0 together with the regenerated `public/data`. Reviewer nice-to-haves 5-10 and the follow-up review fixes committed in eb587e3; the reviewer's findings 1-7 on eb587e3 fixed in b577678, findings 1-5 on b577678 fixed in aeb48c1, and the reviewer nice-to-haves on aeb48c1 fixed in 4f23ca5. Pushed up to 4f23ca5 to origin/main (2026-12-14).
-   - **UI redesign (2026-12-14):** direction A ("Field instrument") built on branch `ui` (9fdc3e6, PR https://github.com/TrstnDTT/LeagueCalc/pull/1) and merged to main; page described under "Frontend > UI structure and design". Dev server on main: `npm run dev` (launch config "dev", port 5173); launch config "ui" serves the old `../LeagueCalc-ui` worktree. Next: user test of the page, then engine requests, per-hit choice UI, `dotWindow` input.
+0. Phase 4 frontend: steps 1-3 done 2026-12-12 (contract, design direction, restyle), awaiting the user's test. Engine requests for the UI done 2026-12-14 (`Hit.attack`/`hit`/`landing`/`verified`, `Assumption.unconfirmed`, `AbilityHit.verified`). Later: per-hit choice UI, `dotWindow` input. Committed in fe10bd0 together with the regenerated `public/data`. Reviewer nice-to-haves 5-10 and the follow-up review fixes committed in eb587e3; the reviewer's findings 1-7 on eb587e3 fixed in b577678, findings 1-5 on b577678 fixed in aeb48c1, and the reviewer nice-to-haves on aeb48c1 fixed in 4f23ca5. Pushed up to 4f23ca5 to origin/main (2026-12-14).
+   - **UI redesign (2026-12-14):** direction A ("Field instrument") built on branch `ui` (9fdc3e6, PR https://github.com/TrstnDTT/LeagueCalc/pull/1) and merged to main; page described under "Frontend > UI structure and design". Dev server on main: `npm run dev` (launch config "dev", port 5173); launch config "ui" serves the old `../LeagueCalc-ui` worktree. Next: user test of the page, then per-hit choice UI (can key rows by `Hit.hit` + `landing`), `dotWindow` input.
 
 1. Go through the "unused formula" hints (58): decide per formula whether it is a real missing hit (Gnar Mega form, Rell W flip), and make the check blocking once each is declared. Gnar and Rell are listed as automatic but miss that damage.
 2. "other spell" blockers (20): values of another spell at that spell's rank (Pantheon R uses Q's spear, Sona P Q's Staccato, Tahm Kench Q the passive). Needs a cross-ability part or overrides.
@@ -68,7 +69,7 @@ Read this first in a new session. Details for each item are in the sections belo
 
 ## Frontend
 
-The contract between the UI (`src/App.tsx`, `src/ui/`) and the engine. The UI only uses the engine's public API below; it never changes `src/engine/` or `src/data/`. What it needs from them goes under "Requests to the engine".
+The contract between the UI (`src/App.tsx`, `src/ui/`) and the engine. The UI only uses the engine's public API below; it never changes `src/engine/` or `src/data/`. What it needs from them goes under a "Requests to the engine" heading here (none open).
 
 ### Data loading
 
@@ -91,10 +92,13 @@ The contract between the UI (`src/App.tsx`, `src/ui/`) and the engine. The UI on
 ### Output: `ComboResult`
 
 - `hits: Hit[]`: every damage instance in order: `step` (index into `steps`), `source` ('auto', 'P'/'Q'/…, or 'item:<id>'), `raw` and `dealt` (per damage type, before / after mitigation), `total` (dealt). One ability can produce several hits (Garen E spins, Lux passive procs).
+  - `attack?: true`: a basic attack, plain (`source: 'auto'`) or toggled (Jinx rockets, `source: 'Q'`). Not set for casts, Garen Q included.
+  - `hit?: string`, `landing?: number`: for ability hits (passive procs too), the `AbilityHit` id and which landing of it in this cast, from 1 (Garen E `TotalDamage` 1..9). Unset for autos and items.
+  - `verified?: boolean`: copied from `AbilityHit.verified`; absent = not checked in game.
 - `byType: { physical, magic, true }` and `bySource: { [source]: number }`: sums of `dealt`.
 - `total`: sum of all dealt damage, **overkill included**. The UI compares it to current HP for "kills".
 - `stats: ChampionStats`: `base`, `bonus`, `total` stat blocks (`Stats`: hp, armor, mr, ad, ap, attackSpeed, critChance, critDamage, lethality, armorPenPct, magicPenFlat, magicPenPct, abilityHaste, moveSpeed; fractions for %).
-- `assumptions: { step, ability, hit, text }[]`: every default the combo used (full charge, max travel, condition assumed met, tick counts, Garen E spin count, default version). The UI must show them next to the result.
+- `assumptions: { step, ability, hit, text, unconfirmed? }[]`: every default the combo used (full charge, max travel, condition assumed met, tick counts, Garen E spin count, default version). The UI must show them next to the result. `unconfirmed: true` when the default rests on a rule not checked in game (Garen E spin rule, a tick rate the data does not give).
 - Autos use expected crit (no crit/non-crit range).
 
 ### Shipped champions and what is unverified
@@ -108,26 +112,20 @@ The contract between the UI (`src/App.tsx`, `src/ui/`) and the engine. The UI on
 ### What the UI can show today without engine changes
 
 - An item badge "passive not modeled" from `item.values` + `ITEM_HANDLERS`.
-- A page-level "unverified" note for patch 16.24.1 (no practice-tool check done), hardcoded in the UI until the engine provides a flag.
-- Assumption texts that say "unconfirmed" or "assumed" can be marked, but that is string matching, not a contract.
+- An "unverified" note while any ability hit of the champion lacks `verified` (`championUnverified` in `result.ts`).
+- An "unverified" badge on assumptions with `unconfirmed`.
 
 ### UI structure and design (2026-12-14, redesign direction A "Field instrument", user-picked)
 
 - `src/ui/tokens.css`: every color, font, size, space and radius as CSS variables. Navy base, damage colors only for damage (`--physical` orange, `--magic` blue, `--true` white; bars also use patterns and text labels since physical and magic have equal luminance), `--focus` teal, `--unverified` amber. Archivo (self-hosted, `public/fonts/`), tabular figures.
-- `src/App.tsx`: loads data, holds form state, runs your combo and every build row's combo. Starts at level 11 with the standard skill order, so a result shows on first load. States: full-page loading before the first champion, "Loading …" in the result area on a switch, empty combo hint, load error with retry. Header shows the patch and an "unverified" note (until `VERIFIED_PATCHES` in `result.ts` lists the patch); footer has Riot's fan-project disclaimer. Mobile: a result bar sticks to the bottom.
+- `src/App.tsx`: loads data, holds form state, runs your combo and every build row's combo. Starts at level 11 with the standard skill order, so a result shows on first load. States: full-page loading before the first champion, "Loading …" in the result area on a switch, empty combo hint, load error with retry. Header shows the patch and an "unverified" note (while the champion has an ability hit without `verified`); footer has Riot's fan-project disclaimer. Mobile: a result bar sticks to the bottom.
 - Left column: `AttackerPanel` ("You": fuzzy champion search, level, ranks, `ItemSlots`, `ComboStrip`) and `TargetPanel` (a target champion whose stats come from its level and items, or custom HP/armor/MR; health as % of max).
 - `Search.tsx` + `fuzzy.ts`: ARIA 1.2 combobox with fuzzy matching (letters in order, ranked by word starts and runs) for champions and items.
 - `ItemSlots.tsx`: six slots with Data Dragon icons; a slot shows its name with Lock and Remove on click/tap; each item once, stat-less items hidden, "passive not counted" badge.
 - `controls.tsx` `Icon`: Data Dragon champion/item icon over its initials (fallback if the image fails); name on hover, focus and tap.
 - Right column: `Summary` (damage as % of target max HP headline, kill status, notched `HpBar` read in combo order; compared builds show as markers), `Builds` (your build, pinned snapshots, and **mock** top builds from `mockTopBuilds` until the optimizer exists, none when all six items are locked; compare up to 3, use, pin/unpin), `Breakdown` (per source and damage type, one column per compared build), `Assumptions` (always visible, "unverified" badges).
 - Pure logic in `form.ts`, `result.ts`, `fuzzy.ts`, all tested. `npm run dev` (also `.claude/launch.json` "dev").
-- Jinx rocket autos are labelled "Auto attack (Switcheroo!)" from the step kind (works around request 2 below).
-
-### Requests to the engine (not done; the UI waits for them)
-
-1. **Machine-readable "unverified" flag** per ability hit (or per ability), and per assumption, e.g. `AbilityHit.verified?: boolean` and `Assumption.unconfirmed?: boolean`, so the UI badge doesn't hardcode champion names or match assumption text.
-2. **Source label for toggled attacks:** Jinx rocket autos have `source: 'Q'` like a cast Q. Wanted: a way to tell them apart, e.g. `Hit.attack: true` or `source: 'auto'` with `ability: 'Q'`.
-3. (nice to have) **Hit id on `Hit`** (`hit: 'DamageFloor'`, plus landing number for repeats), to label rows like "E spin 3" and later to link a row to its per-hit choice.
+- Jinx rocket autos are labelled "Auto attack (Switcheroo!)" from `Hit.attack`.
 
 ## Data pipeline
 

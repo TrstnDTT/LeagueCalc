@@ -16,17 +16,13 @@ export function killStatus(total: number, currentHp: number) {
   return { kills, status: kills ? `kills, ${fmt(total - currentHp)} overkill` : `${fmt(currentHp - total)} HP left` };
 }
 
-/**
- * Row label for a hit. An ability hit inside an 'auto' step is a toggled attack (Jinx rockets), which the engine
- * reports with the ability as source; the UI tells it apart by the step.
- */
-export function hitLabel(hit: Hit, steps: ComboStep[], champion: Champion, items: Item[]): string {
+/** Row label for a hit. A toggled attack (Jinx rockets) has the ability as source and `attack` set. */
+export function hitLabel(hit: Hit, champion: Champion, items: Item[]): string {
   const s = hit.source;
   if (s.startsWith('item:')) return items.find((i) => i.id === s.slice(5))?.name ?? s;
   if (s === 'auto') return 'Auto attack';
   const name = champion.abilities[s as AbilityKey]?.name ?? s;
-  if (s !== 'P' && stepKey(steps[hit.step]) === 'auto') return `Auto attack (${name})`;
-  return `${s} ${name}`;
+  return hit.attack ? `Auto attack (${name})` : `${s} ${name}`;
 }
 
 export interface SourceRow { label: string; dealt: Record<DamageType, number>; total: number }
@@ -97,8 +93,5 @@ export function barLayout(hits: Hit[], maxHp: number, currentHp: number, fit = 0
 /** An item whose data has passive values but no engine handler: only its stats count. */
 export const passiveIgnored = (item: Item) => Object.keys(item.values).length > 0 && !ITEM_HANDLERS[item.id];
 
-// shortcut: matches assumption wording; replace with the engine's flag once it has one (NOTES "Requests to the engine" 1).
-export const assumptionUnverified = (text: string) => /unconfirmed|assumed\)/i.test(text);
-
-// shortcut: no patch has been checked in the practice tool yet (PRACTICE_TOOL.md); replace with a per-hit flag from the engine.
-export const VERIFIED_PATCHES: string[] = [];
+/** Some ability hit of the champion is not checked in game yet. */
+export const championUnverified = (champion: Champion) => Object.values(champion.abilities).some((a) => a.hits.some((h) => !h.verified));

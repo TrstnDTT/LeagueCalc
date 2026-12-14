@@ -283,3 +283,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: ponytail review findings 1 and 2 on the redesign; user asked to fix both.
 - Verified: typecheck clean, lint clean, 170 tests pass (the new assertion fails without the fix: three identical builds), build ok. Icon fix not checked in a browser.
 - Next / open questions: user test of the redesigned page.
+
+## 2026-12-14 19:00 - Engine requests for the UI
+- Changed: `src/engine/handlers/types.ts` (`Hit.attack`, `hit`, `landing`, `verified`; `HitMeta`; handler repeat `unconfirmed`), `src/engine/combo.ts` (sets them; `Assumption.unconfirmed`), `src/engine/types.ts` + `src/data/schema.ts` (`AbilityHit.verified?`), `src/engine/handlers/champions.ts` (Garen E rule unconfirmed, Lux detonation names its hit), tests in `combo.test.ts`; UI: `hitLabel` uses `Hit.attack`, assumption badge uses `unconfirmed`, header note uses `championUnverified` (replaces `VERIFIED_PATCHES` and the text regex). ROADMAP ticked, NOTES contract updated, requests list removed.
+- Why: the three NOTES "Requests to the engine", so the UI stops matching text and step kinds.
+- Verified: typecheck, lint, tests, build (see merge entry in the final report).
+- Next / open questions: no data sets `verified` yet; the practice-tool check (PRACTICE_TOOL.md) would set it via an override.

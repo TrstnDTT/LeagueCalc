@@ -91,5 +91,7 @@ describe('pctOf and mockTopBuilds', () => {
     // AD items by cost: b 3200, a 3000, c 2800. Locked c, size 3: build 1 = c, b, a; build 2 = c, a (too short, dropped).
     expect(mockTopBuilds(pool, ['c'], 'ad', 2, 3)).toEqual([['c', 'b', 'a']]);
     expect(mockTopBuilds(pool, [], 'ad', 2, 2)).toEqual([['b', 'a'], ['a', 'c']]);
+    // All slots locked: no top build, it would only repeat yours.
+    expect(mockTopBuilds(pool, ['a', 'b'], 'ad', 3, 2)).toEqual([]);
   });
 });

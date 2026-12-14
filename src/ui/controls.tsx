@@ -25,7 +25,7 @@ export function Icon({ patch, kind, id, name, size = 32, tip = false }: {
     <span className="icon" style={{ width: size, height: size }} data-tip={tip ? name : undefined}
       {...(tip ? { tabIndex: 0, role: 'img', 'aria-label': name } : { 'aria-hidden': true })}>
       <span className="icon-initials">{initials}</span>
-      <img src={iconUrl(patch, kind, id)} alt="" width={size} height={size} loading="lazy"
+      <img key={id} src={iconUrl(patch, kind, id)} alt="" width={size} height={size} loading="lazy"
         onError={(e) => { e.currentTarget.hidden = true; }} />
     </span>
   );

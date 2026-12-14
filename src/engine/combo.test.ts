@@ -29,6 +29,7 @@ const EARLY: Ranks = { Q: 3, W: 1, E: 1, R: 1 };
 const dummy = (armor = 0, mr = 0, maxHp = 10_000, currentHp?: number) => ({ armor, mr, maxHp, currentHp });
 const run = (o: Partial<ComboInput> & Pick<ComboInput, 'champion' | 'steps'>) =>
   runCombo({ level: 18, ranks: MAX, items: [], target: dummy(), ...o });
+const early = (o: Partial<ComboInput> & Pick<ComboInput, 'champion' | 'steps'>) => run({ level: 6, ranks: EARLY, ...o });
 
 describe('autos and crit', () => {
   it('plain auto is total AD, mitigated by armor', () => {
@@ -63,7 +64,7 @@ describe('Garen', () => {
     const r = run({ champion: Garen, steps: ['E'], target: dummy(100) });
     expect(r.hits).toHaveLength(9);
     expect(r.total).toBeCloseTo(6 * perSpin * 0.5 + 3 * perSpin * (100 / 175), 1);
-    expect(r.assumptions).toEqual([{ step: 0, ability: 'E', hit: 'TotalDamage', text: '9 spins (7 + 1 per 25% bonus attack speed, unconfirmed)' }]);
+    expect(r.assumptions).toEqual([{ step: 0, ability: 'E', hit: 'TotalDamage', text: '9 spins (7 + 1 per 25% bonus attack speed, unconfirmed)', unconfirmed: true }]);
   });
 
   it('E spin count can be set per step (no assumption then)', () => {
@@ -130,7 +131,6 @@ describe('Jinx', () => {
 
 // Level 6, ranks Q3 W1 E1 R1, no items (0 AP, 0 bonus AD), 0 resists unless stated.
 describe('hits: versions, ranges, repeats, conditions', () => {
-  const early = (o: Partial<ComboInput> & Pick<ComboInput, 'champion' | 'steps'>) => run({ level: 6, ranks: EARLY, ...o });
 
   it('Veigar R: min 175 to max 350, by the target missing health before the hit, maxed at 67% missing', () => {
     const at = (currentHp: number) => early({ champion: Veigar, steps: ['R'], target: dummy(0, 0, 1000, currentHp) });
@@ -151,7 +151,7 @@ describe('hits: versions, ranges, repeats, conditions', () => {
   it('Annie R: 150 burst, then Tibbers ticks of 10 as separate damage instances; default 3 s window', () => {
     const r = early({ champion: Annie, steps: ['R'] });
     expect(r.hits.map((h) => h.total)).toEqual([150, 10, 10, 10]);
-    expect(r.assumptions).toEqual([{ step: 0, ability: 'R', hit: 'TibbersAuraDamage', text: '3 ticks: 3 s damage-over-time window at 1/s (tick rate assumed)' }]);
+    expect(r.assumptions).toEqual([{ step: 0, ability: 'R', hit: 'TibbersAuraDamage', text: '3 ticks: 3 s damage-over-time window at 1/s (tick rate assumed)', unconfirmed: true }]);
     expect(early({ champion: Annie, steps: ['R'], dotWindow: 10 }).total).toBeCloseTo(250, 3);
     expect(early({ champion: Annie, steps: ['R'], dotWindow: 60 }).total).toBeCloseTo(150 + 45 * 10, 3); // capped by TibbersLifetime 45
     const set = early({ champion: Annie, steps: [{ ability: 'R', hits: { TibbersAuraDamage: { repeat: 5 } } }] });
@@ -303,6 +303,47 @@ describe('one ability hit is one damage instance', () => {
     expect(r.hits[0].dealt.magic).toBeCloseTo(50, 6);
     expect(r.hits[1].dealt.physical).toBeCloseTo(200 * 100 / 194, 6); // the hit added exactly one stack
     expect(r.byType.magic).toBeCloseTo(100, 6);
+  });
+});
+
+describe('hit labels and flags for the UI', () => {
+  it('each ability hit carries its hit id and landing number; autos and items carry none', () => {
+    // Garen E at 18: 9 spins of the one hit TotalDamage; Black Cleaver deals no hit of its own.
+    const r = run({ champion: Garen, steps: ['auto', 'E'] });
+    expect(r.hits.map((h) => [h.source, h.hit, h.landing])).toEqual([
+      ['auto', undefined, undefined],
+      ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ['E', 'TotalDamage', n]),
+    ]);
+  });
+
+  it('two hits of one cast each count landings from 1 (Annie R burst, then 3 Tibbers ticks)', () => {
+    const r = early({ champion: Annie, steps: ['R'] });
+    expect(r.hits.map((h) => [h.hit, h.landing])).toEqual([['InitialBurstDamage', 1], ['TibbersAuraDamage', 1], ['TibbersAuraDamage', 2], ['TibbersAuraDamage', 3]]);
+  });
+
+  it('a passive proc from a handler names its hit (Lux detonation)', () => {
+    const r = run({ champion: Lux, level: 6, ranks: EARLY, steps: ['Q', 'auto'] });
+    expect(r.hits.map((h) => [h.source, h.hit, h.landing])).toEqual([['Q', Lux.abilities.Q.hits[0].id, 1], ['auto', undefined, undefined], ['P', Lux.abilities.P.hits[0].id, 1]]);
+  });
+
+  it('attack marks basic attacks, including toggled rockets (source Q), but not casts', () => {
+    const r = run({ champion: Jinx, steps: ['auto', 'Q', 'auto', 'R'] });
+    expect(r.hits.map((h) => [h.source, h.attack, h.hit, h.landing])).toEqual([['auto', true, undefined, undefined], ['Q', true, Jinx.abilities.Q.hits[0].id, 1], ['R', undefined, Jinx.abilities.R.hits[0].id, 1]]);
+    // Garen Q is a cast step, even though it replaces an auto.
+    expect(run({ champion: Garen, steps: ['Q'] }).hits[0].attack).toBeUndefined();
+  });
+
+  it('verified is copied from the ability hit; shipped data has none, so every ability hit is unverified', () => {
+    expect(run({ champion: Jinx, steps: ['R'] }).hits[0].verified).toBeUndefined();
+    const c = structuredClone(Jinx);
+    c.abilities.R.hits[0].verified = true;
+    expect(run({ champion: c, steps: ['R'] }).hits[0].verified).toBe(true);
+  });
+
+  it('only defaults resting on unchecked rules are unconfirmed (Garen E spin rule, assumed tick rate)', () => {
+    expect(run({ champion: Jinx, steps: ['R'] }).assumptions[0].unconfirmed).toBeUndefined(); // max travel: a plain default
+    expect(early({ champion: Cassiopeia, steps: ['E'] }).assumptions[0].unconfirmed).toBeUndefined();
+    expect(run({ champion: Garen, steps: ['E'] }).assumptions[0].unconfirmed).toBe(true);
   });
 });
 

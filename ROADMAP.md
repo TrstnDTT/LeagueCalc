@@ -22,12 +22,17 @@ Progress = (resolve automatically + covered with overrides/handlers) / all champ
 - [ ] User test of the first page
 - [x] Pick a redesign direction (A Field instrument, B Bench sheet, C Broadcast)
 - [x] Redesign: main screen with target champion, item search, builds, Data Dragon icons, disclaimer
-- [ ] Engine requests for the UI (unverified flag, toggled-attack source, hit id)
-- [ ] Per-hit choice UI
+- [x] Engine requests for the UI (unverified flag, toggled-attack source, hit id)
+- [x] Per-hit choice UI
 - [ ] `dotWindow` input
 
-## Phase 3: Build optimizer (not started)
-Steps not defined yet: agree them with the user before starting.
+## Phase 3: Build optimizer
+Agreed with the user 2026-12-14; design and decisions in NOTES "Key decisions" (Phase 3 optimizer).
+- [ ] Item limit groups: `Item.groups` from CommunityDragon `mItemGroups` (non-Default), regenerate data
+- [ ] `src/optimizer/search.ts` `topBuilds()`: pool filter, legality (once, one per group, locks), beam search (B = 100), ties to the cheaper build; hand-computed and brute-force tests
+- [ ] Web Worker + hook (latest request wins, 150 ms debounce) and a speed check (full search < 1 s for Garen, Lux, Jinx)
+- [ ] UI: Top 1-3 from the optimizer, "Searching…" state, passive caveat; delete `mockTopBuilds`
+- [ ] User test of the optimizer
 
 ## Verification
 - [ ] Practice-tool check of Garen, Lux, Jinx (`PRACTICE_TOOL.md`, done by the user)

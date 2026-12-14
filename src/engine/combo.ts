@@ -2,7 +2,7 @@
 import { effectValue, type EvalContext } from './formula.ts';
 import { CHAMPION_HANDLERS } from './handlers/champions.ts';
 import { ITEM_HANDLERS } from './handlers/items.ts';
-import type { AbilityContext, ComboState, Hit, HookContext, Hooks, ItemHandler, Ranks } from './handlers/types.ts';
+import type { AbilityContext, ComboState, Hit, HitMeta, HookContext, Hooks, ItemHandler, Ranks } from './handlers/types.ts';
 import { effectiveResist, resistMultiplier } from './mitigation.ts';
 import { statsAt, type ChampionStats } from './stats.ts';
 import type { AbilityHit, AbilityKey, Champion, DamageType, HitVariant, Item } from './types.ts';
@@ -30,7 +30,8 @@ export type ComboStep = 'auto' | CastKey | { ability: CastKey; hits?: Record<str
 /** Seconds of damage over time (Tibbers, Anivia R) a combo counts unless a step sets the tick count. */
 export const DEFAULT_DOT_WINDOW = 3;
 
-export interface Assumption { step: number; ability: AbilityKey; hit: string; text: string }
+/** unconfirmed: the default rests on a rule or number not checked in game (Garen E spin rule, an assumed tick rate). */
+export interface Assumption { step: number; ability: AbilityKey; hit: string; text: string; unconfirmed?: boolean }
 
 export interface Target {
   maxHp: number;
@@ -87,14 +88,14 @@ export function runCombo(input: ComboInput): ComboResult {
   };
 
   /** One hit: every part is mitigated against the target's state before the hit, then onDamage runs once. */
-  function deal(source: string, parts: Partial<ByType>) {
+  function deal(source: string, parts: Partial<ByType>, meta: HitMeta = {}) {
     if (inOnDamage) throw new Error('deal() is not allowed inside onDamage');
     const t = stats.total;
     const raw = { ...noDamage(), ...parts };
     const armor = resistMultiplier(effectiveResist(target.armor, { pctReductions: [...state.armorReductions.values()], pctPen: t.armorPenPct, flatPen: t.lethality }));
     const mr = resistMultiplier(effectiveResist(target.mr, { pctReductions: [...state.mrReductions.values()], pctPen: t.magicPenPct, flatPen: t.magicPenFlat }));
     const dealt = { physical: raw.physical * armor, magic: raw.magic * mr, true: raw.true };
-    const hit: Hit = { step, source, raw, dealt, total: dealt.physical + dealt.magic + dealt.true };
+    const hit: Hit = { step, source, raw, dealt, total: dealt.physical + dealt.magic + dealt.true, ...meta };
     hits.push(hit);
     state.targetHp = Math.max(0, state.targetHp - hit.total);
     inOnDamage = true;
@@ -105,7 +106,8 @@ export function runCombo(input: ComboInput): ComboResult {
   const critFactor = 1 + Math.min(1, stats.total.critChance) * (stats.total.critDamage - 1);
   const evalCtx = (rank: number): EvalContext => ({ rank, ranks, level, stats, target: { maxHp: target.maxHp, currentHp: state.targetHp } });
   const toggleKey = (key: string) => `toggle:${key}`;
-  const assume = (ability: AbilityKey, hit: string, text: string) => assumptions.push({ step, ability, hit, text });
+  const assume = (ability: AbilityKey, hit: string, text: string, unconfirmed = false) =>
+    assumptions.push({ step, ability, hit, text, ...(unconfirmed && { unconfirmed }) });
 
   /** One version's raw damage, evaluated against the target as it is now. */
   const versionDamage = (v: HitVariant, rank: number, scale: number) => {
@@ -117,14 +119,14 @@ export function runCombo(input: ComboInput): ComboResult {
   /**
    * Cast an ability: each hit (in order) checks its condition, picks a version or a point on its range, and lands
    * its repeat count of times. Each landing is one damage instance; onLanding sees how often the current hit has landed.
-   * A handler's repeat count (Garen E spins) applies to the first hit only, and not to toggled attacks (useHandlerRepeat false).
+   * A handler's repeat count (Garen E spins) applies to the first hit only, and not to toggled attacks (attack true).
    */
-  function cast(key: AbilityKey, rank: number, choices: Record<string, HitChoice>, scale: number, onLanding?: (landed: number) => void, useHandlerRepeat = true) {
+  function cast(key: AbilityKey, rank: number, choices: Record<string, HitChoice>, scale: number, onLanding?: (landed: number) => void, attack = false) {
     const ability = champion.abilities[key];
     const where = `${champion.id} ${key}`;
     for (const id of Object.keys(choices))
       if (!ability.hits.some((h) => h.id === id)) throw new Error(`${where}: no hit ${id} (hits: ${ability.hits.map((h) => h.id).join(', ') || 'none'})`);
-    const handlerRepeat = useHandlerRepeat ? champHooks.repeat?.[key] : undefined;
+    const handlerRepeat = attack ? undefined : champHooks.repeat?.[key];
 
     for (const [i, hit] of ability.hits.entries()) {
       const c = choices[hit.id] ?? {};
@@ -138,7 +140,7 @@ export function runCombo(input: ComboInput): ComboResult {
       const damage = pickVersion(key, rank, hit, c, scale / (hit.repeat?.ticksPerSecond ?? 1));
       const n = repeatCount(key, rank, hit, c, i === 0 ? handlerRepeat : undefined);
       for (let landed = 1; landed <= n; landed++) {
-        deal(key, damage());
+        deal(key, damage(), { ...(attack ? { attack: true as const } : {}), hit: hit.id, landing: landed, verified: hit.verified });
         onLanding?.(landed);
       }
     }
@@ -178,7 +180,7 @@ export function runCombo(input: ComboInput): ComboResult {
     return () => versionDamage(v, rank, scale);
   }
 
-  function repeatCount(key: AbilityKey, rank: number, hit: AbilityHit, c: HitChoice, handlerRepeat?: { count: (ctx: AbilityContext) => number; label: string }) {
+  function repeatCount(key: AbilityKey, rank: number, hit: AbilityHit, c: HitChoice, handlerRepeat?: { count: (ctx: AbilityContext) => number; label: string; unconfirmed?: boolean }) {
     let n = 1;
     if (c.repeat !== undefined) n = c.repeat;
     else if (hit.repeat) {
@@ -187,10 +189,10 @@ export function runCombo(input: ComboInput): ComboResult {
       if (duration === undefined) throw new Error(`${champion.id} ${key} ${hit.id}: duration value ${r.durationValue} missing`);
       const seconds = Math.min(dotWindow, duration);
       n = Math.floor(seconds * r.ticksPerSecond + 1e-9); // whole ticks inside the window or duration (2.5 s at 1/s = 2)
-      assume(key, hit.id, `${n} ticks: ${seconds} s ${seconds < dotWindow ? '(full duration)' : 'damage-over-time window'} at ${r.ticksPerSecond}/s${r.tickRateFromData ? '' : ' (tick rate assumed)'}`);
+      assume(key, hit.id, `${n} ticks: ${seconds} s ${seconds < dotWindow ? '(full duration)' : 'damage-over-time window'} at ${r.ticksPerSecond}/s${r.tickRateFromData ? '' : ' (tick rate assumed)'}`, !r.tickRateFromData);
     } else if (handlerRepeat) {
       n = handlerRepeat.count({ ability: champion.abilities[key], rank, stats });
-      assume(key, hit.id, `${n} ${handlerRepeat.label}`);
+      assume(key, hit.id, `${n} ${handlerRepeat.label}`, handlerRepeat.unconfirmed);
     }
     if (!Number.isInteger(n) || n < 0) throw new Error(`${champion.id} ${key} ${hit.id}: repeat must be a whole number >= 0, got ${n}`);
     return n;
@@ -202,8 +204,8 @@ export function runCombo(input: ComboInput): ComboResult {
     if (raw === 'auto') {
       // A toggled empowered attack (Jinx rockets) replaces the auto's damage and still crits.
       const toggled = (['Q', 'W', 'E', 'R'] as const).find((k) => state.flags.get(toggleKey(k)));
-      if (toggled) cast(toggled, ranks[toggled], {}, critFactor, undefined, false);
-      else deal('auto', { physical: stats.total.ad * critFactor });
+      if (toggled) cast(toggled, ranks[toggled], {}, critFactor, undefined, true);
+      else deal('auto', { physical: stats.total.ad * critFactor }, { attack: true });
       each((h, c) => h.onAttack?.(c));
       continue;
     }

@@ -290,6 +290,24 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Verified: typecheck, lint, 186 tests, build; reviewer agent (no blockers; fixed: Ornn W floor now missing, duplicate entries fail, coverage reports stale entries, "not in tooltip" ignores listed for the practice tool).
 - Next / open questions: coverage % drops to 50% (was 55%) because 10 champions are now honestly blocked. Next: "other spell" blockers.
 
+## 2026-12-14 18:52 - Per-hit choice UI
+- Changed: new `src/ui/StepChoices.tsx` (per hit: times it lands, charge/travel %, version, condition); `src/ui/ComboStrip.tsx` (click a cast step to open its choices, open step follows moves and removals, dot + ", choices set" on changed steps); `src/ui/AttackerPanel.tsx` (champion change drops choices); `src/ui/form.ts` (`withHitChoice`, `stepChoices`) + test; `src/index.css`; NOTES, ROADMAP (Per-hit choice UI ticked, Phase 4 4/7).
+- Why: user asked to start the per-hit choice UI (ROADMAP Phase 4).
+- Verified: typecheck clean, lint clean, tests pass, build ok. Browser pane: Garen E "Times it lands" 0 -> 997 to 509 and the spins assumption gone; Reset restores 997; switching to Jinx drops the choice; Jinx R travel 0% -> 328, 50% -> 422 (halfway to 517), max-travel assumption gone; no console errors. Not checked: version select and condition checkbox (no shipped champion has such a hit), screen reader pass.
+- Next / open questions: user test; `dotWindow` input; engine request 3 (hit labels) would replace the hit-id row names.
+
+## 2026-12-14 19:00 - Engine requests for the UI
+- Changed: `src/engine/handlers/types.ts` (`Hit.attack`, `hit`, `landing`, `verified`; `HitMeta`; handler repeat `unconfirmed`), `src/engine/combo.ts` (sets them; `Assumption.unconfirmed`), `src/engine/types.ts` + `src/data/schema.ts` (`AbilityHit.verified?`), `src/engine/handlers/champions.ts` (Garen E rule unconfirmed, Lux detonation names its hit), tests in `combo.test.ts`; UI: `hitLabel` uses `Hit.attack`, assumption badge uses `unconfirmed`, header note uses `championUnverified` (replaces `VERIFIED_PATCHES` and the text regex). ROADMAP ticked, NOTES contract updated, requests list removed.
+- Why: the three NOTES "Requests to the engine", so the UI stops matching text and step kinds.
+- Verified: after merging main (per-hit choice UI, unused formulas): typecheck clean, lint clean, 193 tests pass, build ok. Reviewer agent: no bugs; doc/comment fixes applied. Not checked in a browser.
+- Next / open questions: no data sets `verified` yet; the practice-tool check (PRACTICE_TOOL.md) would set it via an override.
+
+## 2026-12-14 18:55 - Phase 3 optimizer planned
+- Changed: `ROADMAP.md` Phase 3 checklist (5 items); `NOTES.md` status line and the "Phase 3 optimizer" key decision.
+- Why: Phase 3 steps had to be agreed with the user first; the user approved the plan and picked all three recommendations (stats-only passives with a badge, no gold limit, item groups first).
+- Verified: `runCombo` benchmarked at ~9 µs per call (Lux, 6 items); `mItemGroups` confirmed in the CommunityDragon item fixture. Docs only, no code changed.
+- Next / open questions: step 1, item limit groups (`src/data/`, coordinate with the coverage session).
+
 ## 2026-12-14 21:30 - Values of another ability ("other spell" blockers)
 - Changed: `src/data/cdragon/adapter.ts` (`spellRefs`, rank-0 contexts, `rankCount`, cross-spell tokens resolve with `rankOf`); `src/engine/types.ts` (`DamageEffect.rankOf`), `formula.ts` (`EvalContext.ranks`, rank lookup), `combo.ts` (passes ranks; a condition on an unlearned ability's value defaults to not met); `src/data/schema.ts`; `scripts/coverage.ts`; Rammus fixture (`scripts/data-update.ts` FIXTURE_ONLY); tests in `combo.test.ts`, `build.test.ts`; COVERAGE.md (33 automatic, 56 covered, 84 need work; 0 "other spell").
 - Why: 20 blockers were tooltip values of the champion's other spells (Pantheon R uses Q's spear at Q's rank).

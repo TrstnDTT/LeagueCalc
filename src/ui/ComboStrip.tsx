@@ -1,8 +1,9 @@
-import { useEffect, useRef, type KeyboardEvent } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import type { ComboStep } from '../engine/combo.ts';
 import type { Champion } from '../engine/types.ts';
 import { moveStep } from './form.ts';
 import { stepKey } from './result.ts';
+import { StepChoices } from './StepChoices.tsx';
 
 const KINDS = ['auto', 'Q', 'W', 'E', 'R'] as const;
 const letter = (k: string) => (k === 'auto' ? 'A' : k);
@@ -11,6 +12,9 @@ export function ComboStrip({ champion, steps, onChange }: { champion?: Champion;
   const keys = useRef<(HTMLButtonElement | null)[]>([]);
   const firstAdd = useRef<HTMLButtonElement>(null);
   const focusAfter = useRef<number | null>(null);
+  // The cast step whose hit choices are open.
+  const [open, setOpen] = useState<number | null>(null);
+  const choicesId = useId();
   const name = (k: string) => (k === 'auto' ? 'Auto attack' : `${k} ${champion?.abilities[k as 'Q'].name ?? ''}`.trim());
 
   // Keep focus on the step the keyboard just moved, or on its neighbour after a removal (the first Add key once none is left).
@@ -24,10 +28,12 @@ export function ComboStrip({ champion, steps, onChange }: { champion?: Champion;
     const next = moveStep(steps, i, delta);
     if (next === steps) return;
     focusAfter.current = i + delta;
+    if (open === i || open === i + delta) setOpen(open === i ? i + delta : i);
     onChange(next);
   };
   const remove = (i: number) => {
     focusAfter.current = i;
+    if (open !== null && open >= i) setOpen(open === i ? null : open - 1);
     onChange(steps.filter((_, j) => j !== i));
   };
   const onKey = (i: number) => (e: KeyboardEvent) => {
@@ -48,7 +54,7 @@ export function ComboStrip({ champion, steps, onChange }: { champion?: Champion;
             <button type="button" key={k} ref={k === 'auto' ? firstAdd : undefined} className="key key-small" aria-label={`Add ${name(k)}`} title={name(k)}
               onClick={() => onChange([...steps, k])}>{letter(k)}</button>
           ))}
-          <button type="button" className="quiet" disabled={!steps.length} onClick={() => { focusAfter.current = 0; onChange([]); }}>Clear</button>
+          <button type="button" className="quiet" disabled={!steps.length} onClick={() => { focusAfter.current = 0; setOpen(null); onChange([]); }}>Clear</button>
         </div>
       </div>
 
@@ -56,10 +62,14 @@ export function ComboStrip({ champion, steps, onChange }: { champion?: Champion;
         <ol className="strip">
           {steps.map((s, i) => {
             const k = stepKey(s);
+            const cast = k !== 'auto';
+            const changed = typeof s !== 'string';
             return (
               <li key={i} className="step">
-                <button type="button" className="key" title={name(k)} ref={(el) => { keys.current[i] = el; }}
-                  aria-label={`Step ${i + 1}: ${name(k)}`} aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight Delete Backspace" onKeyDown={onKey(i)}>
+                <button type="button" className={`key${open === i ? ' open' : ''}${changed ? ' changed' : ''}`} title={name(k)} ref={(el) => { keys.current[i] = el; }}
+                  aria-label={`Step ${i + 1}: ${name(k)}${changed ? ', choices set' : ''}`}
+                  aria-expanded={cast ? open === i : undefined} aria-controls={cast && open === i ? choicesId : undefined}
+                  onClick={() => cast && setOpen(open === i ? null : i)} aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight Delete Backspace" onKeyDown={onKey(i)}>
                   {letter(k)}
                 </button>
                 {/* Out of the Tab order (keyboards use the shortcuts on the key) but labelled for touch screen readers. */}
@@ -73,7 +83,11 @@ export function ComboStrip({ champion, steps, onChange }: { champion?: Champion;
           })}
         </ol>
       ) : <p className="empty">No steps yet. Add Q, W, E, R or an auto attack.</p>}
-      <p className="hint">On a step: Alt + ← → moves it, Delete or Backspace removes it.</p>
+      {champion && open !== null && steps[open] !== undefined && stepKey(steps[open]) !== 'auto' && (
+        <StepChoices id={choicesId} champion={champion} step={steps[open]} index={open}
+          onChange={(s) => onChange(steps.map((x, j) => (j === open ? s : x)))} />
+      )}
+      <p className="hint">Click a Q, W, E or R step to set how its hits land. On a step: Alt + ← → moves it, Delete or Backspace removes it.</p>
     </section>
   );
 }

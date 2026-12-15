@@ -349,3 +349,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: user asked for tests written independently of the implementation, and in-game values only the user can change.
 - Verified: typecheck, lint, build ok; 208 tests pass incl. a throwaway spec test; guard hook gave the intended result in 6 hand-fed cases. The test-writer agent has not run yet.
 - Next / open questions: running sessions use the workflow from their next task.
+
+## 2026-12-15 20:30 - Phase 3 step 2: optimizer search
+- Changed: `src/optimizer/search.ts` (`topBuilds`, beam search) + `search.test.ts` (hand-computed, beam vs greedy, brute force on 12 real items); `specs/optimizer-search.md`; `tests/optimizer-search.spec-tests.ts` (test-writer, 17 tests); ROADMAP step 2 ticked; NOTES status.
+- Why: Phase 3 step 2; first change under the spec-first workflow (spec written after the code, which existed before the workflow arrived; the test-writer did not read the code).
+- Verified: typecheck, lint, 236 tests, build ok; mutation checks (no group check, no tie tolerance) fail tests; reviewer: "issues", fixed (illegal locks, float ties, locale-free order, beam-vs-greedy and pool-filter tests); fixes not re-reviewed. User said go.
+- Next / open questions: step 3, Web Worker + hook. Nothing visible on the page yet.

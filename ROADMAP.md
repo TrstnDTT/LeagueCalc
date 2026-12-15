@@ -29,7 +29,7 @@ Progress = (resolve automatically + covered with overrides/handlers) / all champ
 ## Phase 3: Build optimizer
 Agreed with the user 2026-12-14; design and decisions in NOTES "Key decisions" (Phase 3 optimizer).
 - [x] Item limit groups: `Item.groups` from CommunityDragon `mItemGroups` (non-Default), regenerate data
-- [ ] `src/optimizer/search.ts` `topBuilds()`: pool filter, legality (once, one per group, locks), beam search (B = 100), ties to the cheaper build; hand-computed and brute-force tests
+- [x] `src/optimizer/search.ts` `topBuilds()`: pool filter, legality (once, one per group, locks), beam search (B = 100), ties to the cheaper build; hand-computed and brute-force tests
 - [ ] Web Worker + hook (latest request wins, 150 ms debounce) and a speed check (full search < 1 s for Garen, Lux, Jinx)
 - [ ] UI: Top 1-3 from the optimizer, "Searching…" state, passive caveat; delete `mockTopBuilds`
 - [ ] User test of the optimizer

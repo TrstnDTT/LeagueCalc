@@ -1,0 +1,1051 @@
+{
+ "id": "Jax",
+ "bin": {
+  "Characters/Jax/Spells/JaxPassiveAbility/JaxFishingPassiveGoldFishBuff": {
+   "mSpell": {}
+  },
+  "Characters/Jax/Spells/JaxPassiveAbility/JaxPassive": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BuffDuration",
+      "values": [
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxStacks",
+      "values": [
+       8,
+       8,
+       8,
+       8,
+       8,
+       8,
+       8
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "FallOffRate",
+      "values": [
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BelvethVsJaxQuestRewardStacks",
+      "values": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "AttackSpeedPerStack": {
+      "mFormulaParts": [
+       {
+        "mLevel1Value": 0.05000000074505806,
+        "mBreakpoints": [
+         {
+          "mLevel": 4,
+          "mAdditionalBonusAtThisLevel": 0.014999999664723873,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 7,
+          "mAdditionalBonusAtThisLevel": 0.014999999664723873,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 10,
+          "mAdditionalBonusAtThisLevel": 0.014999999664723873,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 13,
+          "mAdditionalBonusAtThisLevel": 0.014999999664723873,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 16,
+          "mAdditionalBonusAtThisLevel": 0.014999999664723873,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 19,
+          "mAdditionalBonusAtThisLevel": 0.014999999664723873,
+          "__type": "Breakpoint"
+         }
+        ],
+        "__type": "ByCharLevelBreakpointsCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "mPrecision": 1,
+      "__type": "GameCalculation"
+     },
+     "MaxBonusAttackSpeed": {
+      "mMultiplier": {
+       "mDataValue": "MaxStacks",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      "tooltipOnly": true,
+      "mModifiedGameCalculation": "AttackSpeedPerStack",
+      "__type": "GameCalculationModified"
+     },
+     "BelvethVsJaxQuestRewardAttackSpeedPerStack": {
+      "mFormulaParts": [
+       {
+        "mLevel1Value": 0.00279999990016222,
+        "mInitialBonusPerLevel": 0.0006000000284984708,
+        "mBreakpoints": [
+         {
+          "mLevel": 14,
+          "__type": "Breakpoint"
+         }
+        ],
+        "__type": "ByCharLevelBreakpointsCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "mPrecision": 2,
+      "__type": "GameCalculation"
+     },
+     "BelvethVsJaxQuestRewardAttackSpeed": {
+      "mMultiplier": {
+       "mBuffName": "{a8a3dd7a}",
+       "mCoefficient": 1,
+       "__type": "BuffCounterByCoefficientCalculationPart"
+      },
+      "mSimpleTooltipCalculationDisplay": 5,
+      "mExpandedTooltipCalculationDisplay": 5,
+      "mModifiedGameCalculation": "BelvethVsJaxQuestRewardAttackSpeedPerStack",
+      "__type": "GameCalculationModified"
+     }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "game_character_passiveTooltip_Jax"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Jax/Spells/JaxPassiveAbility/JaxFishingPassiveBlueFishBuff": {
+   "mSpell": {}
+  },
+  "Characters/Jax/Spells/JaxWAbility/JaxW": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "Damage",
+      "values": [
+       15,
+       50,
+       85,
+       120,
+       155,
+       190,
+       225
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StructureMod",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "Damage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.6000000238418579,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "FinalDamage": {
+      "mConditionalGameCalculation": "TotalDamage",
+      "mConditionalCalculationRequirements": {
+       "mBuffName": "{12395d09}",
+       "__type": "HasBuffCastRequirement"
+      },
+      "__type": "GameCalculationConditional"
+     }
+    },
+    "mSpellTags": [
+     "PositiveEffect_EmpowerAttack",
+     "Trait_AttackReset",
+     "Trait_DamageAbility",
+     "Trait_Strike",
+     "Trait_SignatureSpell"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_JaxEmpowerTwo_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Jax/Spells/JaxWAbility/JaxWAttack": {
+   "mSpell": {
+    "mSpellTags": [
+     "PositiveEffect_EmpowerAttack"
+    ]
+   }
+  },
+  "Characters/Jax/Spells/JaxRAbility/JaxR": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "Duration",
+      "values": [
+       8,
+       8,
+       8,
+       8,
+       8,
+       8,
+       8
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PassiveBaseDamage",
+      "values": [
+       20,
+       75,
+       130,
+       185,
+       240,
+       295,
+       350
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PassiveFallOffTime",
+      "values": [
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5,
+       2.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BaseResists",
+      "values": [
+       30,
+       45,
+       60,
+       75,
+       90,
+       105,
+       120
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ResistsPerExtraTarget",
+      "values": [
+       15,
+       20,
+       25,
+       30,
+       35,
+       40,
+       45
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MRMult",
+      "values": [
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SwingDamageBase",
+      "values": [
+       25,
+       100,
+       175,
+       250,
+       325,
+       400,
+       475
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AoESize",
+      "values": [
+       375,
+       375,
+       375,
+       375,
+       375,
+       375,
+       375
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StructureMod",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "OnHitDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "PassiveBaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.6000000238418579,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "BaseArmor": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseResists",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mCoefficient": 0.4000000059604645,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "BonusArmor": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "ResistsPerExtraTarget",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mCoefficient": 0.10000000149011612,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "SwingDamageTotal": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "SwingDamageBase",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStatFormula": 2,
+        "mCoefficient": 1,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "BaseMR": {
+      "mMultiplier": {
+       "mDataValue": "MRMult",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      "mModifiedGameCalculation": "BaseArmor",
+      "__type": "GameCalculationModified"
+     },
+     "BonusMR": {
+      "mMultiplier": {
+       "mDataValue": "MRMult",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      "mModifiedGameCalculation": "BonusArmor",
+      "__type": "GameCalculationModified"
+     },
+     "FinalDamage": {
+      "mConditionalGameCalculation": "OnHitDamage",
+      "mConditionalCalculationRequirements": {
+       "mBuffName": "{1e75ffdf}",
+       "__type": "HasBuffCastRequirement"
+      },
+      "__type": "GameCalculationConditional"
+     }
+    },
+    "mSpellTags": [
+     "Trait_Ultimate",
+     "Trait_DamageAbility",
+     "Trait_AttackBuff_Duration",
+     "Trait_AoE"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_JaxRApexForm_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Jax/Spells/JaxRAbility/JaxRPassiveAttack": {
+   "mSpell": {}
+  },
+  "Characters/Jax/Spells/JaxBasicAttack": {
+   "mSpell": {}
+  },
+  "Characters/Jax/Spells/JaxBasicAttackTower": {
+   "mSpell": {}
+  },
+  "Characters/Jax/Spells/JaxBasicAttack2": {
+   "mSpell": {}
+  },
+  "Characters/Jax/Spells/JaxEAbility/JaxE": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       10,
+       40,
+       70,
+       100,
+       130,
+       160,
+       190
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StunDuration",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PercentIncreasedPerDodge",
+      "values": [
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxDodgesForDamageIncrease",
+      "values": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PercentHealthDamage",
+      "values": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DodgeDuration",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AoEDamageReduction",
+      "values": [
+       25,
+       25,
+       25,
+       25,
+       25,
+       25,
+       25
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "APRatio",
+      "values": [
+       0.699999988079071,
+       0.699999988079071,
+       0.699999988079071,
+       0.699999988079071,
+       0.699999988079071,
+       0.699999988079071,
+       0.699999988079071
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStatFormula": 2,
+        "mDataValue": "APRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MaxDamage": {
+      "mMultiplier": {
+       "mNumber": 2,
+       "__type": "NumberCalculationPart"
+      },
+      "tooltipOnly": true,
+      "mModifiedGameCalculation": "TotalDamage",
+      "__type": "GameCalculationModified"
+     },
+     "MaxPercentHealthDamage": {
+      "mMultiplier": {
+       "mNumber": 2,
+       "__type": "NumberCalculationPart"
+      },
+      "mExpandedTooltipCalculationDisplay": 5,
+      "tooltipOnly": true,
+      "mFormulaParts": [
+       {
+        "mDataValue": "PercentHealthDamage",
+        "__type": "NamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MonsterDamageCap": {
+      "mFormulaParts": [
+       {
+        "mStartValue": 9000,
+        "mEndValue": 9000,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_ImmobilizingCCSpell",
+     "Trait_SignatureSpell",
+     "Trait_DamageAbility",
+     "Trait_RecastOrReplaceSpell",
+     "Trait_Parry",
+     "Trait_AttackBuff_Duration",
+     "Trait_AoE"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_JaxCounterStrike_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Jax/Spells/JaxBasicAttackTower2": {
+   "mSpell": {}
+  },
+  "Characters/Jax/Spells/JaxQAbility/JaxQ": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "Damage",
+      "values": [
+       25,
+       65,
+       105,
+       145,
+       185,
+       225,
+       265
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "Damage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mCoefficient": 1,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "PositiveEffect_MoveBlock",
+     "Trait_DamageAbility",
+     "Trait_Strike"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_JaxLeapStrike_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Jax/Spells/JaxCritAttack": {
+   "mSpell": {}
+  },
+  "{29603d64}": {
+   "mSpell": {}
+  },
+  "{c6b04381}": {
+   "mSpell": {}
+  },
+  "{ed787fd4}": {
+   "mSpell": {}
+  },
+  "Characters/Jax/CharacterRecords/Root": {
+   "mCharacterName": "Jax",
+   "baseHPModifiable": {
+    "baseValue": 650,
+    "__type": "ModifiableFloat"
+   },
+   "hpPerLevelModifiable": {
+    "baseValue": 103,
+    "__type": "ModifiableFloat"
+   },
+   "baseStaticHPRegenModifiable": {
+    "baseValue": 1.7000000476837158,
+    "__type": "ModifiableFloat"
+   },
+   "hpRegenPerLevelModifiable": {
+    "baseValue": 0.10999999940395355,
+    "__type": "ModifiableFloat"
+   },
+   "primaryAbilityResource": {
+    "arType": 0,
+    "{726ee5cd}": {
+     "baseValue": 339,
+     "__type": "ModifiableFloat"
+    },
+    "{6216bf7b}": {
+     "baseValue": 52,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 1.6399999856948853,
+     "__type": "ModifiableFloat"
+    },
+    "{3a509002}": {
+     "baseValue": 0.14000000059604645,
+     "__type": "ModifiableFloat"
+    },
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "baseDamageModifiable": {
+    "baseValue": 68,
+    "__type": "ModifiableFloat"
+   },
+   "damagePerLevelModifiable": {
+    "baseValue": 4.25,
+    "__type": "ModifiableFloat"
+   },
+   "baseArmorModifiable": {
+    "baseValue": 36,
+    "__type": "ModifiableFloat"
+   },
+   "armorPerLevelModifiable": {
+    "baseValue": 4.199999809265137,
+    "__type": "ModifiableFloat"
+   },
+   "baseMR": {
+    "baseValue": 32,
+    "__type": "ModifiableFloat"
+   },
+   "mrPerLevel": {
+    "baseValue": 2.049999952316284,
+    "__type": "ModifiableFloat"
+   },
+   "critDamageMultiplier": 2,
+   "baseMoveSpeedModifiable": {
+    "baseValue": 350,
+    "__type": "ModifiableFloat"
+   },
+   "attackRangeModifiable": {
+    "baseValue": 125,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedModifiable": {
+    "baseValue": 0.6380000114440918,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedRatioModifiable": {
+    "baseValue": 0.6380000114440918,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedPerLevelModifiable": {
+    "baseValue": 3.4000000953674316,
+    "__type": "ModifiableFloat"
+   },
+   "acquisitionRange": 400,
+   "basicAttack": {
+    "mAttackDelayCastOffsetPercent": -0.09189043939113617,
+    "mAttackProbability": 1,
+    "mAttackName": "JaxBasicAttack",
+    "__type": "AttackSlotData"
+   },
+   "extraAttacks": [
+    {
+     "mAttackProbability": 0,
+     "mAttackName": "JaxBasicAttack2",
+     "__type": "AttackSlotData"
+    },
+    {
+     "mAttackProbability": 0,
+     "mAttackName": "JaxBasicAttackTower",
+     "__type": "AttackSlotData"
+    },
+    {
+     "mAttackName": "JaxBasicAttackTower2",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "critAttacks": [
+    {
+     "mAttackDelayCastOffsetPercent": -0.09189043939113617,
+     "mAttackName": "JaxCritAttack",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "spellNames": [
+    "JaxQAbility/JaxQ",
+    "JaxWAbility/JaxW",
+    "JaxEAbility/JaxE",
+    "JaxRAbility/JaxR"
+   ],
+   "spells": [
+    "Characters/Jax/Spells/JaxQAbility/JaxQ",
+    "Characters/Jax/Spells/JaxWAbility/JaxW",
+    "Characters/Jax/Spells/JaxEAbility/JaxE",
+    "Characters/Jax/Spells/JaxRAbility/JaxR"
+   ],
+   "extraSpells": [
+    "",
+    "",
+    "JaxRPassiveAttack",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell"
+   ],
+   "extraSpellsList": [
+    "{00000000}",
+    "{00000000}",
+    "Characters/Jax/Spells/JaxRAbility/JaxRPassiveAttack",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell"
+   ],
+   "mAbilities": [
+    "Characters/Jax/Spells/JaxQAbility",
+    "Characters/Jax/Spells/JaxWAbility",
+    "Characters/Jax/Spells/JaxEAbility",
+    "Characters/Jax/Spells/JaxPassiveAbility",
+    "Characters/Jax/Spells/JaxRAbility"
+   ],
+   "passiveName": "game_character_passiveName_Jax",
+   "passiveLuaName": "JaxPassive",
+   "passiveToolTip": "game_character_passiveDescription_Jax",
+   "passive1IconName": "assets/characters/jax/hud/icons2d/armsmaster_masterofarms.dds",
+   "name": "game_character_displayname_Jax",
+   "weaponMaterials": [
+    "ArmsmasterBasicAttack"
+   ],
+   "mUseCCAnimations": true,
+   "selectionHeight": 130,
+   "selectionRadius": 120,
+   "pathfindingCollisionRadius": 35,
+   "{eb74898c}": 0,
+   "unitTagsString": "Champion",
+   "mEducationToolData": {
+    "firstItem": 1055,
+    "skillOrder": 1,
+    "__type": "ToolEducationData"
+   },
+   "mAbilitySlotCC": [
+    0,
+    0,
+    16,
+    0
+   ],
+   "characterToolData": {
+    "spellData": [
+     {
+      "desc": "Jax's greatest talent lies in his ability to grow stronger with every attack. Each successive attack increases his attack speed temporarily, and every 4th blow will devastate his target.",
+      "displayName": "Relentless Assault",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "Jax's greatest talent lies in his ability to grow stronger with every attack. Each successive attack increases his attack speed temporarily, and every 4th blow will devastate his target.",
+      "displayName": "Relentless Assault",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "Jax's greatest talent lies in his ability to grow stronger with every attack. Each successive attack increases his attack speed temporarily, and every 4th blow will devastate his target.",
+      "displayName": "Relentless Assault",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "Jax's greatest talent lies in his ability to grow stronger with every attack. Each successive attack increases his attack speed temporarily, and every 4th blow will devastate his target.",
+      "displayName": "Relentless Assault",
+      "__type": "ToolSpellDesc"
+     }
+    ],
+    "mapAIPresence": {
+     "0": {
+      "{e9f30ef6}": true,
+      "__type": "ToolAiPresence"
+     },
+     "3": {
+      "__type": "ToolAiPresence"
+     },
+     "4": {
+      "__type": "ToolAiPresence"
+     }
+    },
+    "passLev1Desc": [
+     "+40% Mana Point regeneration.",
+     "+60% Mana Point regeneration.",
+     "+80% Mana Point regeneration."
+    ],
+    "passiveData": [
+     {
+      "name": "game_character_passiveName_Jax",
+      "effect": [
+       "0.2",
+       "0.4",
+       "0.6",
+       "0.8"
+      ],
+      "level": [
+       3,
+       7,
+       11,
+       15
+      ],
+      "__type": "ToolPassiveData"
+     }
+    ],
+    "searchTags": "fighter",
+    "{d1df3c3f}": "fighter",
+    "championId": 24,
+    "roles": "BRAWLER",
+    "magicRank": 7,
+    "LevelSpellEffectiveness": 2,
+    "difficultyRank": 5,
+    "description": "game_character_description_Jax",
+    "defenseRank": 5,
+    "classification": "Deadly",
+    "ChasingAttackRangePercent": 0.5,
+    "botEnabled": true,
+    "botEnabledMM": true,
+    "attackRank": 7,
+    "__type": "CharacterToolData"
+   },
+   "platformEnabled": true,
+   "flags": 8398088,
+   "purchaseIdentities": [
+    "Melee"
+   ],
+   "mPreferredPerkStyle": "Perks/Styles/Precision",
+   "mCharacterPassiveSpell": "Characters/Jax/Spells/JaxPassiveAbility/JaxPassive",
+   "mCharacterPassiveBuffs": [
+    {
+     "mParentPassiveBuff": "Characters/Jax/Spells/JaxPassiveAbility/JaxPassive",
+     "mComponentBuffs": [
+      "Characters/Jax/Spells/JaxPassiveAbility/JaxPassiveAS"
+     ],
+     "__type": "CharacterPassiveData"
+    },
+    {
+     "mParentPassiveBuff": "Characters/Jax/Spells/JaxFishingPassive",
+     "mComponentBuffs": [
+      "Characters/Jax/Spells/JaxFishingPassiveCounter"
+     ],
+     "mAllowOnClones": false,
+     "__type": "CharacterPassiveData"
+    },
+    {
+     "mParentPassiveBuff": "Characters/Jax/Spells/JaxSkin14Manager",
+     "SkinFilter": {
+      "skinIds": [
+       14
+      ],
+      "__type": "SkinFilterData"
+     },
+     "__type": "CharacterPassiveData"
+    },
+    {
+     "mParentPassiveBuff": "Characters/Jax/Spells/JaxAttackSequencer",
+     "__type": "CharacterPassiveData"
+    }
+   ],
+   "{c5c48b41}": 1,
+   "__type": "CharacterRecord"
+  }
+ },
+ "rcp": {
+  "id": 24,
+  "name": "Jax",
+  "alias": "Jax",
+  "passive": {
+   "name": "Relentless Assault",
+   "description": "Jax's consecutive basic attacks continuously increase his Attack Speed."
+  },
+  "spells": [
+   {
+    "spellKey": "q",
+    "name": "Leap Strike",
+    "dynamicDescription": "Jax leaps to a friendly or enemy unit or ward, dealing <physicalDamage>@TotalDamage@ physical damage</physicalDamage> if it is an enemy.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "w",
+    "name": "Empower",
+    "dynamicDescription": "Jax charges his weapon with energy, causing his next Attack or <spellName>Leap Strike</spellName> to deal an additional <magicDamage>@TotalDamage@ magic damage</magicDamage>.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "e",
+    "name": "Counter Strike",
+    "dynamicDescription": "Jax enters a defensive stance for up to @DodgeDuration@ seconds, dodging incoming Attacks and taking @AoEDamageReduction@% less damage from area of effect Abilities. After @DodgeDuration@ seconds or <recast>Recasting</recast>, Jax deals <magicDamage>@TotalDamage@ + @PercentHealthDamage@% max Health magic damage</magicDamage> and <status>Stuns</status> nearby enemies for @StunDuration@ second. <br><br>The damage is increased by @PercentIncreasedPerDodge*100@% per Attack dodged, up to a maximum of <magicDamage>@MaxDamage@ + @MaxPercentHealthDamage@% max Health</magicDamage>.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "r",
+    "name": "Grandmaster-at-Arms",
+    "dynamicDescription": "<spellPassive>Passive:</spellPassive> Every third Attack within @PassiveFallOffTime@ seconds deals an additional <magicDamage>@OnHitDamage@ magic damage</magicDamage>.<br><br><spellActive>Active:</spellActive> Jax slams his lantern down, dealing <magicDamage>@SwingDamageTotal@ magic damage</magicDamage> to nearby enemies. If he hits a champion he gains <scaleArmor>@BaseArmor@ Armor</scaleArmor> and <scaleMR>@BaseMR@ Magic Resist</scaleMR> plus <scaleArmor>@BonusArmor@ Armor</scaleArmor> and <scaleMR>@BonusMR@ Magic Resist</scaleMR> per additional champion hit for @Duration@ seconds. During this time every second Attack deals additional <magicDamage>magic damage</magicDamage> instead of every third.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   }
+  ]
+ },
+ "strings": {
+  "game_character_passivetooltip_jax": "Jax's Attacks grant a stack for 2.5 seconds that gives him <attackSpeed>@AttackSpeedPerStack@ Attack Speed</attackSpeed> (max <attackSpeed>@MaxBonusAttackSpeed@ Attack Speed</attackSpeed>)."
+ }
+}

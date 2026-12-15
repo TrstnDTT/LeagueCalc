@@ -23,6 +23,8 @@ const Vi = buildChampion(rawChampion('Vi'));
 const Annie = buildChampion(rawChampion('Annie'), annieFixtureOverrides());
 const Cassiopeia = buildChampion(rawChampion('Cassiopeia'));
 const Rammus = buildChampion(rawChampion('Rammus'));
+const Jax = buildChampion(rawChampion('Jax'));
+const Pantheon = buildChampion(rawChampion('Pantheon'));
 
 const MAX: Ranks = { Q: 5, W: 5, E: 5, R: 3 };
 const EARLY: Ranks = { Q: 3, W: 1, E: 1, R: 1 };
@@ -253,6 +255,18 @@ describe('values of another ability (rankOf)', () => {
   it('the passive counts as rank 1; another ability\'s rank needs ranks', () => {
     expect(effectValue(e('P', [5, 7]), { rank: 3, level: 1, stats })).toBe(7);
     expect(() => effectValue(e('Q', [10, 20]), { rank: 1, level: 1, stats })).toThrow(/uses Q's rank, but no ranks were given/);
+  });
+});
+
+describe('separate-hit batch 2026-12-15', () => {
+  it('Jax R: the passive on-hit (130 at rank 2, the ability\'s first hit, as for Vi W) and the lantern slam (175 at rank 2)', () => {
+    const r = run({ champion: Jax, level: 11, ranks: { Q: 2, W: 3, E: 3, R: 2 }, steps: ['R'] });
+    expect(r.hits.map((h) => h.total)).toEqual([expect.closeTo(130, 3), expect.closeTo(175, 3)]);
+  });
+
+  it('Pantheon R: Q\'s spear at Q\'s rank (Q 3: 130), then the meteor at R\'s rank (R 1: 300); no bonus AD or AP', () => {
+    const r = run({ champion: Pantheon, level: 11, ranks: { Q: 3, W: 3, E: 3, R: 1 }, steps: ['R'] });
+    expect(r.hits.map((h) => h.total)).toEqual([expect.closeTo(130, 3), expect.closeTo(300, 3)]);
   });
 });
 

@@ -326,6 +326,12 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Verified: typecheck, lint, 200 tests, build; reviewer agent (fixed: ambiguity throws, single lookup).
 - Next / open questions: progress 50% -> 55% (94/173). Next: `separateHits` for the single-blocker "several hits" champions.
 
+## 2026-12-15 21:20 - Separate-hit batch 2 (11 champions)
+- Changed: `src/data/overrides.ts` (`separateHits` for Brand P, Caitlyn P, Fiddlesticks W, Jax R, Bel'Veth R, Pantheon R, Poppy R, Tahm Kench Q, Vex R, Viego Q, Xin Zhao W); Jax and Pantheon fixtures (`scripts/data-update.ts`); tests in `src/engine/combo.test.ts`; NOTES key decision on ability passives' on-hits; COVERAGE.md (38 automatic, 67 covered, 68 need work).
+- Why: these were the champions whose only blocker was "several hits".
+- Verified: typecheck, lint, 203 tests, build; reviewer agent (fixed: dropped a helper that removed passive on-hits, inconsistent with Vi W/TF E/Ivern W/Fizz W on main; Pantheon test now uses Q rank != R rank).
+- Next / open questions: progress 55% -> 60% (105/173). User call (optional): count ability passives' on-hits on autos instead of in the ability's step. Next: stack/repeat count (Tristana E, Graves P, Bard P, Hecarim Q, Twitch) or "formula part" (25).
+
 ## 2026-12-15 20:16 - Review fixes: cap tick and landing counts, reset window on champion change
 - Changed: `src/ui/form.ts` (`MAX_DOT_WINDOW` 60 s and `MAX_REPEAT` 100, checked in `toComboInput` with readable messages) + tests; `src/ui/AttackerPanel.tsx` (champion change resets the window; field max); `src/ui/StepChoices.tsx` (field max); NOTES Frontend line. Merged main (c6546da) first, no conflicts.
 - Why: ponytail review of fd9e102, findings 1 and 2: a huge "Times it lands" (live on Garen E) or window looped the engine and froze the tab; a bad window could stay behind the hidden field after a champion switch. Mastermind relayed the user's "fix it".

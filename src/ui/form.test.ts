@@ -37,6 +37,15 @@ describe('toComboInput', () => {
     expect(toComboInput(custom(), champion, items).dotWindow).toBeUndefined();
     expect(toComboInput(custom({ dotWindow: 5 }), champion, items).dotWindow).toBe(5);
     expect(() => toComboInput(custom({ dotWindow: -1 }), champion, items)).toThrow('Damage over time window must be a number of at least 0');
+    expect(toComboInput(custom({ dotWindow: 60 }), champion, items).dotWindow).toBe(60);
+    expect(() => toComboInput(custom({ dotWindow: 61 }), champion, items)).toThrow('Damage over time window must be at most 60');
+  });
+
+  it('caps how often a hit lands, so a huge count cannot freeze the page', () => {
+    const steps = ['Q', { ability: 'E', hits: { TotalDamage: { repeat: 100 } } }] as FormState['steps'];
+    expect(toComboInput(custom({ steps }), champion, items).steps).toBe(steps);
+    const huge = ['Q', { ability: 'E', hits: { TotalDamage: { repeat: 100000000 } } }] as FormState['steps'];
+    expect(() => toComboInput(custom({ steps: huge }), champion, items)).toThrow('Step 2: times it lands must be at most 100');
   });
 
   it('keeps each rank on its own ability', () => {

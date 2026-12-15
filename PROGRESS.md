@@ -325,3 +325,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: all 8 "missing value" blockers were formulas spelling a data value in another case (BaseApRatio vs BaseAPRatio).
 - Verified: typecheck, lint, 200 tests, build; reviewer agent (fixed: ambiguity throws, single lookup).
 - Next / open questions: progress 50% -> 55% (94/173). Next: `separateHits` for the single-blocker "several hits" champions.
+
+## 2026-12-15 20:16 - Review fixes: cap tick and landing counts, reset window on champion change
+- Changed: `src/ui/form.ts` (`MAX_DOT_WINDOW` 60 s and `MAX_REPEAT` 100, checked in `toComboInput` with readable messages) + tests; `src/ui/AttackerPanel.tsx` (champion change resets the window; field max); `src/ui/StepChoices.tsx` (field max); NOTES Frontend line. Merged main (c6546da) first, no conflicts.
+- Why: ponytail review of fd9e102, findings 1 and 2: a huge "Times it lands" (live on Garen E) or window looped the engine and froze the tab; a bad window could stay behind the hidden field after a champion switch. Mastermind relayed the user's "fix it".
+- Verified: typecheck clean, lint clean, tests pass (new tests fail without the caps), build ok. Browser pane: Garen E "Times it lands" 100000000 -> "Step 3: times it lands must be at most 100" within 58 ms, no hang; 100 -> 5,858 damage.
+- Next / open questions: user test of the Phase 4 page.

@@ -33,6 +33,9 @@ export interface FormState {
 }
 
 export const MAX_ITEMS = 6;
+// The engine deals each tick or landing in a loop, so huge counts would freeze the page.
+export const MAX_DOT_WINDOW = 60;
+export const MAX_REPEAT = 100;
 const MAX_RANKS: Ranks = { Q: 5, W: 5, E: 5, R: 3 };
 
 /**
@@ -73,6 +76,10 @@ const num = (label: string, v: number, min = 0) => {
   if (!Number.isFinite(v) || v < min) throw new Error(`${label} must be a number of at least ${min}`);
   return v;
 };
+const atMost = (label: string, v: number, max: number) => {
+  if (v > max) throw new Error(`${label} must be at most ${max}`);
+  return v;
+};
 const levelOf = (label: string, v: number) => {
   const level = num(label, v, 1);
   if (!Number.isInteger(level) || level > 18) throw new Error(`${label} must be a whole number from 1 to 18`);
@@ -99,6 +106,9 @@ export function toComboInput(form: FormState, champion: Champion, allItems: Item
   }
   const pct = t.currentPct === null ? 100 : num('Target health %', t.currentPct, 1);
   if (pct > 100) throw new Error('Target health % must be at most 100');
+  form.steps.forEach((s, i) => {
+    for (const c of Object.values(stepChoices(s))) if (c.repeat !== undefined) atMost(`Step ${i + 1}: times it lands`, c.repeat, MAX_REPEAT);
+  });
   return {
     champion,
     level,
@@ -107,7 +117,7 @@ export function toComboInput(form: FormState, champion: Champion, allItems: Item
     items: itemsOf(form.itemIds, allItems),
     target: { maxHp, currentHp: pct === 100 ? undefined : (maxHp * pct) / 100, armor, mr },
     steps: form.steps,
-    dotWindow: form.dotWindow === null ? undefined : num('Damage over time window', form.dotWindow),
+    dotWindow: form.dotWindow === null ? undefined : atMost('Damage over time window', num('Damage over time window', form.dotWindow), MAX_DOT_WINDOW),
   };
 }
 

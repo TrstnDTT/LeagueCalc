@@ -2,7 +2,7 @@ import { DEFAULT_DOT_WINDOW } from '../engine/combo.ts';
 import type { Champion, Item, Manifest } from '../engine/types.ts';
 import { ComboStrip } from './ComboStrip.tsx';
 import { Icon, NumberField } from './controls.tsx';
-import { maxRanks, standardRanks, type FormState, type SetForm } from './form.ts';
+import { MAX_DOT_WINDOW, maxRanks, standardRanks, type FormState, type SetForm } from './form.ts';
 import { ItemSlots } from './ItemSlots.tsx';
 import { stepKey } from './result.ts';
 import { Search } from './Search.tsx';
@@ -23,7 +23,7 @@ export function AttackerPanel({ manifest, items, champion, form, set }: {
         <Icon patch={manifest.patch} kind="champion" id={form.championId} name={name} size={44} />
         <label className="field grow">
           <span>Champion</span>
-          <Search label="Your champion" options={manifest.champions} value={name} onPick={(championId) => set({ championId, steps: form.steps.map(stepKey) })}
+          <Search label="Your champion" options={manifest.champions} value={name} onPick={(championId) => set({ championId, steps: form.steps.map(stepKey), dotWindow: null })}
             icon={(o) => <Icon patch={manifest.patch} kind="champion" id={o.id} name={o.name} size={24} />} />
         </label>
         <NumberField label="Level" value={form.level} min={1} max={18} onChange={setLevel} className="field field-short" />
@@ -46,7 +46,7 @@ export function AttackerPanel({ manifest, items, champion, form, set }: {
 
       {/* Only champions with damage over time (ticking hits) use the window. */}
       {champion && Object.values(champion.abilities).some((a) => a.hits.some((h) => h.repeat)) && (
-        <NumberField label="Damage over time (s)" value={form.dotWindow} placeholder={String(DEFAULT_DOT_WINDOW)}
+        <NumberField label="Damage over time (s)" value={form.dotWindow} max={MAX_DOT_WINDOW} placeholder={String(DEFAULT_DOT_WINDOW)}
           onChange={(v) => set({ dotWindow: Number.isNaN(v) ? null : v })} className="field field-pct" />
       )}
     </section>

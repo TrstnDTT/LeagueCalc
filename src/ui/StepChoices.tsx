@@ -2,7 +2,7 @@ import type { ComboStep, HitChoice } from '../engine/combo.ts';
 import { CHAMPION_HANDLERS } from '../engine/handlers/champions.ts';
 import type { AbilityHit, Champion } from '../engine/types.ts';
 import { NumberField } from './controls.tsx';
-import { stepChoices, withHitChoice } from './form.ts';
+import { MAX_REPEAT, stepChoices, withHitChoice } from './form.ts';
 import { stepKey } from './result.ts';
 
 // 'DamageFloor' -> 'Damage Floor'. shortcut: the hit id is the data's formula name; use an engine label once it has one.
@@ -34,7 +34,7 @@ export function StepChoices({ id, champion, step, index, onChange }: {
         return (
           <fieldset key={hit.id} className="hit-choice">
             <legend>{ability.hits.length > 1 ? words(hit.id) : 'Damage'}</legend>
-            <NumberField label="Times it lands" value={c.repeat ?? null} placeholder={autoRepeat ? 'auto' : '1'}
+            <NumberField label="Times it lands" value={c.repeat ?? null} max={MAX_REPEAT} placeholder={autoRepeat ? 'auto' : '1'}
               onChange={(v) => set(hit, { repeat: orUndefined(v) })} />
             {p && 'input' in p ? (
               <NumberField label={p.input === 'charge' ? 'Charge %' : 'Travel %'} value={c.at === undefined ? null : Math.round(c.at * 100)}

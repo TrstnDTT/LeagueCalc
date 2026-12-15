@@ -714,6 +714,19 @@ describe('failures are loud', () => {
     expect(() => resolveCalc(ctx({ __type: 'StatByCoefficientCalculationPart', mStat: 42, mCoefficient: 1 }), 'C')).toThrow(/unknown stat code 42/);
   });
 
+  it('data values match by name in any case (Morgana W: formula BaseApRatio, data BaseAPRatio)', () => {
+    const c: SpellContext = { where: 'Test W', maxRank: 2, values: { BaseAPRatio: [0.2, 0.2], Base_Damage: [5, 10] }, tags: [], calcs: {
+      C: { __type: 'GameCalculation', mFormulaParts: [{ __type: 'NamedDataValueCalculationPart', mDataValue: 'BASE_DAMAGE' }, { __type: 'StatByNamedDataValueCalculationPart', mStat: 0, mDataValue: 'BaseApRatio' }] },
+    } };
+    expect(resolveCalc(c, 'C')).toEqual([{ kind: 'rank', values: [5, 10] }, { kind: 'stat', stat: 'ap', scope: 'total', values: [0.2, 0.2] }]);
+    expect(effectsFromTooltip('<magicDamage>@base_damage@ magic damage</magicDamage>', c)[0].parts).toEqual([{ kind: 'rank', values: [5, 10] }]);
+ 
+    // Exact name wins; two values that differ only in case and match neither exactly fail loudly.
+    const twin: SpellContext = { ...c, values: { slowDuration: [1], SlowDuration: [2] } };
+    expect(effectsFromTooltip('<magicDamage>@SlowDuration@ magic damage</magicDamage>', twin)[0].parts).toEqual([{ kind: 'rank', values: [2] }]);
+    expect(() => effectsFromTooltip('<magicDamage>@SLOWDURATION@ magic damage</magicDamage>', twin)).toThrow(/data value SLOWDURATION matches slowDuration and SlowDuration/);
+  });
+
   it('unsupported formula part', () => {
     expect(() => resolveCalc(ctx({ __type: 'BuffCounterByCoefficientCalculationPart' }), 'C')).toThrow(AdapterError);
   });

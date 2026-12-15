@@ -183,7 +183,7 @@ export function coverageReport(patch: string, raws: RawChampion[], fetchErrors: 
   out.push('Each ability is split into hits from its tooltip wording (src/data/cdragon/structure.ts): alternative values (min/max, empowered) become versions of one hit, "per second" hits repeat, "If …" / "an additional …" hits are conditional; the combo lists every default it uses. "several hits" = a separate hit whose wording says neither, so the build refuses it until an override says how it lands. Wording heuristics, so expect some misses.', '');
   out.push('## Summary', '', '| | Champions |', '|---|---|');
   out.push(`| Resolve automatically | ${ready.length} |`);
-  out.push(`| Already covered with overrides/handlers | ${covered.length} (${covered.map((c) => c.id).join(', ')}) |`);
+  out.push(`| Already covered with overrides/handlers | ${covered.length} (${covered.map((c) => c.id).sort().join(', ')}) |`);
   out.push(`| Need overrides or handlers | ${work.length} |`);
   out.push(`| Total | ${all.length} |`, '');
   out.push('Blocking issues by kind, across champions that need work:', '');

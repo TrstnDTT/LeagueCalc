@@ -115,8 +115,16 @@ function statRef(raw: unknown, where: string): { stat: StatKey; scope: 'total' |
   return { stat: code.stat, scope };
 }
 
+/** A data value by name, in any case: formulas and tooltips often spell it differently from the data (BaseApRatio vs BaseAPRatio). */
+function valueNamed(ctx: SpellContext, name: string): number[] | undefined {
+  if (ctx.values[name]) return ctx.values[name];
+  const matches = Object.keys(ctx.values).filter((k) => k.toLowerCase() === name.toLowerCase());
+  if (matches.length > 1) throw new AdapterError(`${ctx.where}: data value ${name} matches ${matches.join(' and ')}, which differ only in case`);
+  return matches.length ? ctx.values[matches[0]] : undefined;
+}
+
 function dataValue(ctx: SpellContext, name: unknown, where: string): number[] {
-  const v = typeof name === 'string' ? ctx.values[name] : undefined;
+  const v = typeof name === 'string' ? valueNamed(ctx, name) : undefined;
   if (!v) throw new AdapterError(`${where}: data value ${String(name)} not found`);
   return v;
 }
@@ -276,7 +284,8 @@ function healthShare(ctx: SpellContext, t: { id: string; damageType: DamageType;
   // A percent sign on a formula the game already shows as a percent: unclear which scale is meant.
   if (t.pct === displayAsPercent) return unresolved(t.pct ? 'a % sign on a percent formula' : 'no % sign and not a percent formula');
   if (!t.pct && t.scale !== 1) return unresolved('a multiplier without a % sign');
-  const source = calcName ? resolveCalc(ctx, calcName) : ctx.values[id] ? [{ kind: 'rank', values: ctx.values[id] } as Part] : undefined;
+  const named = valueNamed(ctx, id);
+  const source = calcName ? resolveCalc(ctx, calcName) : named ? [{ kind: 'rank', values: named } as Part] : undefined;
   if (!source) throw new AdapterError(`${ctx.where}: tooltip token ${text} is neither a formula nor a data value`);
   // x k / 100 rather than x (k / 100), so 35% stays 0.35 exactly. A part's values are its only per-rank (or, for a level part, per-level) factor.
   const scaled = t.pct ? source.map((p) => ({ ...p, values: p.values.map((v) => (v * t.scale) / 100) }) as Part) : source;
@@ -329,8 +338,11 @@ export function effectsFromTooltip(text: string, ctx: SpellContext): DraftEffect
       if (health) out.set(id, { ...healthShare(c, { id, damageType, text, calcName, scale: mult ? Number(mult.slice(1)) : 1, pct: !!pct, words: health[1] }), ...rankOf });
       else if (mult || pct) out.set(id, { id, damageType, parts: [], unresolved: `percentage token ${text}` });
       else if (calcName) out.set(id, { id, damageType, parts: resolveCalc(c, calcName), ...rankOf });
-      else if (c.values[name]) out.set(id, { id, damageType, parts: [{ kind: 'rank', values: c.values[name] }], ...rankOf });
-      else throw new AdapterError(`${ctx.where}: tooltip token ${text} is neither a formula nor a data value`);
+      else {
+        const named = valueNamed(c, name);
+        if (!named) throw new AdapterError(`${ctx.where}: tooltip token ${text} is neither a formula nor a data value`);
+        out.set(id, { id, damageType, parts: [{ kind: 'rank', values: named }], ...rankOf });
+      }
     }
   }
   return [...out.values()];

@@ -313,3 +313,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: 20 blockers were tooltip values of the champion's other spells (Pantheon R uses Q's spear at Q's rank).
 - Verified: typecheck, lint, 192 tests, build; reviewer agent (fixed: Rammus R Powerball bonus with Q unlearned, rank-0 ratio length test, AP test).
 - Next / open questions: progress stays 50% (89/173). Next: "several hits" (52) or "missing hit" (20); a shared stack/repeat count would unblock both groups partly.
+
+## 2026-12-15 20:40 - Data value names in any case
+- Changed: `src/data/cdragon/adapter.ts` (`valueNamed`: exact name, then any case, throws if two values differ only in case); `src/data/overrides.ts` (6 unused-formula declarations for champions that now adapt); `scripts/coverage.ts` (covered list sorted); test in `src/data/build.test.ts`; COVERAGE.md (38 automatic, 56 covered, 79 need work).
+- Why: all 8 "missing value" blockers were formulas spelling a data value in another case (BaseApRatio vs BaseAPRatio).
+- Verified: typecheck, lint, 200 tests, build; reviewer agent (fixed: ambiguity throws, single lookup).
+- Next / open questions: progress 50% -> 55% (94/173). Next: `separateHits` for the single-blocker "several hits" champions.

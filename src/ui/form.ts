@@ -28,6 +28,8 @@ export interface FormState {
   locked: string[];
   target: TargetForm;
   steps: ComboStep[];
+  /** Seconds of damage over time to count; null = the engine default. */
+  dotWindow: number | null;
 }
 
 export const MAX_ITEMS = 6;
@@ -63,6 +65,7 @@ export function initialForm(championIds: string[]): FormState {
     locked: [],
     target: { championId: championIds[1] ?? championIds[0], level, itemIds: [], currentPct: null, maxHp: 2000, armor: 80, mr: 50 },
     steps: ['Q', 'W', 'E', 'R', 'auto'],
+    dotWindow: null,
   };
 }
 
@@ -104,6 +107,7 @@ export function toComboInput(form: FormState, champion: Champion, allItems: Item
     items: itemsOf(form.itemIds, allItems),
     target: { maxHp, currentHp: pct === 100 ? undefined : (maxHp * pct) / 100, armor, mr },
     steps: form.steps,
+    dotWindow: form.dotWindow === null ? undefined : num('Damage over time window', form.dotWindow),
   };
 }
 

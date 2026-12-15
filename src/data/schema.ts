@@ -34,12 +34,14 @@ const AbilityHit = z.strictObject({
   range: z.strictObject({ from: z.string(), to: z.string(), param: RangeParam }).optional(),
   defaultVariant: z.string().optional(),
   repeat: z.strictObject({ ticksPerSecond: finite.positive(), tickRateFromData: z.boolean(), durationValue: z.string().optional() }).optional(),
+  count: z.strictObject({ default: z.number().int().nonnegative(), label: z.string() }).optional(),
   condition: z.strictObject({ label: z.string(), default: z.boolean() }).optional(),
   verified: z.boolean().optional(),
 }).check((c) => {
   const ids = c.value.variants.map((v) => v.id);
   for (const ref of [c.value.range?.from, c.value.range?.to, c.value.defaultVariant])
     if (ref !== undefined && !ids.includes(ref)) c.issues.push({ code: 'custom', input: c.value, message: `hit ${c.value.id}: unknown version ${ref}` });
+  if (c.value.count && c.value.repeat) c.issues.push({ code: 'custom', input: c.value, message: `hit ${c.value.id}: count and repeat together` });
   if (new Set(ids).size !== ids.length) c.issues.push({ code: 'custom', input: c.value, message: `hit ${c.value.id}: duplicate version ids` });
 });
 

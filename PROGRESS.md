@@ -337,3 +337,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: ponytail review of fd9e102, findings 1 and 2: a huge "Times it lands" (live on Garen E) or window looped the engine and froze the tab; a bad window could stay behind the hidden field after a champion switch. Mastermind relayed the user's "fix it".
 - Verified: typecheck clean, lint clean, tests pass (new tests fail without the caps), build ok. Browser pane: Garen E "Times it lands" 100000000 -> "Step 3: times it lands must be at most 100" within 58 ms, no hang; 100 -> 5,858 damage.
 - Next / open questions: user test of the Phase 4 page.
+
+## 2026-12-15 20:30 - Landing counts: Graves, Gangplank, Gwen, Tristana, Twitch
+- Changed: `src/engine/types.ts` + `src/data/schema.ts` (`AbilityHit.count`), `src/engine/combo.ts` (count default + assumption), `src/data/overrides.ts` (`landings()`; entries for Graves P, Gangplank R, Gwen Q/R, Tristana E, Twitch E/P; 3 unused formulas now TOTAL), `src/ui/StepChoices.tsx` (placeholder shows the count), fixtures Gangplank/Twitch/Tristana/Gwen/Graves (`scripts/data-update.ts`), tests in `src/engine/combo.test.ts`; COVERAGE.md (38 automatic, 72 covered, 63 need work).
+- Why: NOTES next step: one count mechanism for "several hits" and "missing hit" blockers that are counts of landings.
+- Verified: typecheck, lint, 214 tests, build; reviewer agent (fixed: Twitch E dealt as 7 hits gave Black Cleaver 6 extra stacks, now one hit with base/max versions; Gwen R and Death's Daughter defaults back to the strongest-default rule; count + handler repeat throws; Gwen, Graves fixtures and tests).
+- Next / open questions: progress 60% -> 65% (110/173). Shyvana E structure fix next; Hecarim Q needs a stack multiplier.

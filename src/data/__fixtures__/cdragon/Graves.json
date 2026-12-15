@@ -1,0 +1,1665 @@
+{
+ "id": "Graves",
+ "bin": {
+  "Characters/Graves/Spells/GravesBasicAttack": {
+   "mSpell": {}
+  },
+  "Characters/Graves/Spells/GravesChargeShotAbility/GravesChargeShotFxMissile2": {
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       15,
+       55,
+       95,
+       140,
+       185,
+       230,
+       275
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
+  },
+  "Characters/Graves/Spells/GravesChargeShotAbility/GravesChargeShotFxMissile": {
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       15,
+       55,
+       95,
+       140,
+       185,
+       230,
+       275
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
+  },
+  "Characters/Graves/Spells/GravesChargeShotAbility/GravesChargeShot": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "RBaseDamage",
+      "values": [
+       125,
+       275,
+       425,
+       575,
+       725,
+       875,
+       1025
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RFalloffDamage",
+      "values": [
+       80,
+       200,
+       320,
+       440,
+       560,
+       680,
+       800
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RKnockbackDistance",
+      "values": [
+       400,
+       400,
+       400,
+       400,
+       400,
+       400,
+       400
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "Damage": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mDataValue": "RBaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mCoefficient": 1.5,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "FalloffDamage": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mDataValue": "RFalloffDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mCoefficient": 1.2000000476837158,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_Ultimate",
+     "Trait_DamageAbility",
+     "Trait_AoE"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GravesChargeShot_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Graves/Spells/GravesChargeShotAbility/GravesChargeShotShot": {
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       0,
+       20,
+       45,
+       70,
+       95,
+       110,
+       135
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
+  },
+  "Characters/Graves/Spells/GravesChargeShotAbility/GravesChargeShotXplode": {
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       5,
+       60,
+       115,
+       170,
+       225,
+       280,
+       335
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       25,
+       30,
+       35,
+       40,
+       45,
+       50,
+       55
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
+  },
+  "Characters/Graves/Spells/GravesQLineSpellAbility/GravesQZoneMis": {
+   "mSpell": {}
+  },
+  "Characters/Graves/Spells/GravesQLineSpellAbility/GravesQReturn": {
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       30,
+       90,
+       150,
+       245,
+       315,
+       440,
+       565
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       2.25,
+       2.5,
+       2.75,
+       3,
+       3.25,
+       3.5,
+       3.75
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
+  },
+  "Characters/Graves/Spells/GravesQLineSpellAbility/GravesQLineMis": {
+   "mSpell": {}
+  },
+  "Characters/Graves/Spells/GravesQLineSpellAbility/GravesQLineSpell": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       25,
+       50,
+       75,
+       100,
+       125,
+       150,
+       175
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "FirstADRatio",
+      "values": [
+       0.550000011920929,
+       0.550000011920929,
+       0.550000011920929,
+       0.550000011920929,
+       0.550000011920929,
+       0.550000011920929,
+       0.550000011920929
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BaseDetonationDamage",
+      "values": [
+       35,
+       80,
+       125,
+       170,
+       215,
+       260,
+       305
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "bADDetonationRatio",
+      "values": [
+       0.30000001192092896,
+       0.44999998807907104,
+       0.6000000238418579,
+       0.75,
+       0.8999999761581421,
+       1.0499999523162842,
+       1.2000000476837158
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "TerrainCollisionDelay",
+      "values": [
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mDataValue": "FirstADRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "TotalDetonationDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDetonationDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mDataValue": "bADDetonationRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_SignatureSpell",
+     "Trait_AoE"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GravesQLineSpell_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Graves/Spells/GravesQLineSpellAbility/GravesQZoneSpell": {
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       30,
+       60,
+       90,
+       120,
+       150,
+       180,
+       210
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0,
+       70,
+       140,
+       210,
+       280,
+       350,
+       420
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.20000000298023224,
+       0.4000000059604645,
+       0.6000000238418579,
+       0.800000011920929,
+       1,
+       1.2000000476837158,
+       1.399999976158142
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
+  },
+  "Characters/Graves/Spells/GravesClusterShotAttack": {
+   "mSpell": {}
+  },
+  "Characters/Graves/Spells/GravesClusterShotSoundMissile": {
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       15,
+       55,
+       95,
+       140,
+       185,
+       230,
+       275
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
+  },
+  "Characters/Graves/Spells/GravesClusterShotRicochet": {
+   "mSpell": {}
+  },
+  "Characters/Graves/Spells/GravesAutoAttackRecoil": {
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       20,
+       50,
+       80,
+       110,
+       140,
+       170,
+       200
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       10,
+       40,
+       70,
+       100,
+       130,
+       160,
+       190
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75,
+       0.75
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
+  },
+  "Characters/Graves/Spells/GravesAutoAttackRecoilCastEDummy": {
+   "mSpell": {}
+  },
+  "Characters/Graves/Spells/GravesSmokeGrenadeAbility/GravesSmokeGrenadeBoom": {
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       50,
+       80,
+       110,
+       140,
+       170,
+       200,
+       230
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       13,
+       12,
+       11,
+       10,
+       9,
+       8,
+       7
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
+  },
+  "Characters/Graves/Spells/GravesSmokeGrenadeAbility/GravesSmokeGrenade": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       10,
+       60,
+       110,
+       160,
+       210,
+       260,
+       310
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SlowAmount",
+      "values": [
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SmokeRadius",
+      "values": [
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SmokeDuration",
+      "values": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SlowDuration",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "ImpactDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.6000000238418579,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_Target_Area",
+     "Trait_Low_Damage",
+     "Trait_AoE"
+    ],
+    "mEffectAmount": [
+     {
+      "value": [
+       60,
+       60,
+       110,
+       160,
+       210,
+       260,
+       310
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       50,
+       50,
+       50,
+       50,
+       50,
+       50,
+       50
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GravesSmokeGrenade_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Graves/Spells/GravesBasicAttackSpread": {
+   "mSpell": {
+    "mSpellTags": [
+     "Trait_MultiTargetAttack"
+    ]
+   }
+  },
+  "Characters/Graves/Spells/GravesPassiveAbility/GravesPassive": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "CritDamageRatio",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StructureDamageReduction",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "SingleBulletDamage": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mStat": 2,
+        "mSubpart": {
+         "values": [
+          0,
+          0.7000017762184143,
+          0.7112977504730225,
+          0.7233880162239075,
+          0.7362725138664246,
+          0.7499512434005737,
+          0.7644242644309998,
+          0.7796915173530579,
+          0.795753002166748,
+          0.8126087784767151,
+          0.8302587270736694,
+          0.8487030267715454,
+          0.8679414987564087,
+          0.8879742622375488,
+          0.908801257610321,
+          0.9304224848747253,
+          0.9528380036354065,
+          0.9760477542877197,
+          1.000051736831665,
+          1.0248500108718872,
+          1.0504424571990967,
+          1.076829195022583,
+          1.1040102243423462,
+          1.1319855451583862,
+          1.1607550382614136,
+          1.1903187036514282,
+          1.2206767797470093,
+          1.2518290281295776,
+          1.2837754487991333,
+          1.3165162801742554,
+          1.3500512838363647
+         ],
+         "__type": "ByCharLevelFormulaCalculationPart"
+        },
+        "__type": "StatBySubPartCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MultiBulletDamage": {
+      "mMultiplier": {
+       "mNumber": 0.3330000042915344,
+       "__type": "NumberCalculationPart"
+      },
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mModifiedGameCalculation": "SingleBulletDamage",
+      "__type": "GameCalculationModified"
+     },
+     "CritDamageMult": {
+      "mFormulaParts": [
+       {
+        "mPart1": {
+         "mDataValue": "CritDamageRatio",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "mPart2": {
+         "mSubparts": [
+          {
+           "mNumber": -1,
+           "__type": "NumberCalculationPart"
+          },
+          {
+           "mStat": 9,
+           "mCoefficient": 1,
+           "__type": "StatByCoefficientCalculationPart"
+          }
+         ],
+         "__type": "SumOfSubPartsCalculationPart"
+        },
+        "__type": "ProductOfSubPartsCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "__type": "GameCalculation"
+     },
+     "{549cda4d}": {
+      "mFormulaParts": [
+       {
+        "mStat": 9,
+        "mCoefficient": 1,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GravesPassive_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Graves/Spells/GravesPassiveAbility/GravesPassiveShotAttack": {
+   "mSpell": {}
+  },
+  "Characters/Graves/Spells/GravesBasicAttackClone": {
+   "mSpell": {}
+  },
+  "Characters/Graves/Spells/GravesMoveAbility/GravesMove": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "ArmorPerStack",
+      "values": [
+       4,
+       7,
+       10,
+       13,
+       16,
+       19,
+       22
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MRGrantPercent",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BuffDuration",
+      "values": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "CooldownPerHit",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxStacks",
+      "values": [
+       8,
+       8,
+       8,
+       8,
+       8,
+       8,
+       8
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DashSpeed",
+      "values": [
+       750,
+       750,
+       750,
+       750,
+       750,
+       750,
+       750
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DashMaxDistance",
+      "values": [
+       375,
+       375,
+       375,
+       375,
+       375,
+       375,
+       375
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DashMinDistance",
+      "values": [
+       275,
+       275,
+       275,
+       275,
+       275,
+       275,
+       275
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DashAngle",
+      "values": [
+       60,
+       60,
+       60,
+       60,
+       60,
+       60,
+       60
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "MRGrant": {
+      "mMultiplier": {
+       "mDataValue": "MRGrantPercent",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      "mExpandedTooltipCalculationDisplay": 5,
+      "mFormulaParts": [
+       {
+        "mDataValue": "ArmorPerStack",
+        "__type": "NamedDataValueCalculationPart"
+       }
+      ],
+      "mPrecision": 1,
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "PositiveEffect_MoveBlock",
+     "Trait_PlayerSelectedDashDirection"
+    ],
+    "mEffectAmount": [
+     {
+      "value": [
+       20,
+       30,
+       40,
+       50,
+       60,
+       70,
+       80
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       15,
+       20,
+       25,
+       30,
+       35,
+       40,
+       45
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       750,
+       750,
+       750,
+       750,
+       750,
+       750,
+       750
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       375,
+       375,
+       375,
+       375,
+       375,
+       375,
+       375
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       275,
+       275,
+       275,
+       275,
+       275,
+       275,
+       275
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       60,
+       60,
+       60,
+       60,
+       60,
+       60,
+       60
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       8,
+       8,
+       8,
+       8,
+       8,
+       8,
+       8
+      ],
+      "__type": "SpellEffectAmount"
+     }
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GravesMove_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Graves/Spells/GravesCritAttack": {
+   "mSpell": {}
+  },
+  "Characters/Graves/CharacterRecords/Root": {
+   "mCharacterName": "Graves",
+   "baseHPModifiable": {
+    "baseValue": 625,
+    "__type": "ModifiableFloat"
+   },
+   "hpPerLevelModifiable": {
+    "baseValue": 106,
+    "__type": "ModifiableFloat"
+   },
+   "baseStaticHPRegenModifiable": {
+    "baseValue": 1.600000023841858,
+    "__type": "ModifiableFloat"
+   },
+   "hpRegenPerLevelModifiable": {
+    "baseValue": 0.14000000059604645,
+    "__type": "ModifiableFloat"
+   },
+   "primaryAbilityResource": {
+    "arType": 0,
+    "{726ee5cd}": {
+     "baseValue": 325,
+     "__type": "ModifiableFloat"
+    },
+    "{6216bf7b}": {
+     "baseValue": 40,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 1.600000023841858,
+     "__type": "ModifiableFloat"
+    },
+    "{3a509002}": {
+     "baseValue": 0.14000000059604645,
+     "__type": "ModifiableFloat"
+    },
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "secondaryAbilityResource": {
+    "arType": 12,
+    "{726ee5cd}": {
+     "baseValue": 2,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 0,
+     "__type": "ModifiableFloat"
+    },
+    "arHasRegenText": false,
+    "arDisplayAsPips": true,
+    "arOverrideSmallPipName": "GravesSmall",
+    "arOverrideEmptyPipName": "EmptyPip16",
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "baseDamageModifiable": {
+    "baseValue": 66,
+    "__type": "ModifiableFloat"
+   },
+   "damagePerLevelModifiable": {
+    "baseValue": 4,
+    "__type": "ModifiableFloat"
+   },
+   "baseArmorModifiable": {
+    "baseValue": 33,
+    "__type": "ModifiableFloat"
+   },
+   "armorPerLevelModifiable": {
+    "baseValue": 4.599999904632568,
+    "__type": "ModifiableFloat"
+   },
+   "baseMR": {
+    "baseValue": 33,
+    "__type": "ModifiableFloat"
+   },
+   "mrPerLevel": {
+    "baseValue": 1.100000023841858,
+    "__type": "ModifiableFloat"
+   },
+   "critDamageMultiplier": 2,
+   "baseMoveSpeedModifiable": {
+    "baseValue": 340,
+    "__type": "ModifiableFloat"
+   },
+   "attackRangeModifiable": {
+    "baseValue": 425,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedModifiable": {
+    "baseValue": 0.4749999940395355,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedRatioModifiable": {
+    "baseValue": 0.49000000953674316,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedPerLevelModifiable": {
+    "baseValue": 3,
+    "__type": "ModifiableFloat"
+   },
+   "basicAttack": {
+    "mAttackDelayCastOffsetPercent": -0.29499998688697815,
+    "mAttackDelayCastOffsetPercentAttackSpeedRatio": 0.10000000149011612,
+    "mAttackProbability": 1,
+    "__type": "AttackSlotData"
+   },
+   "critAttacks": [
+    {
+     "mAttackDelayCastOffsetPercent": -0.29499998688697815,
+     "mAttackName": "GravesCritAttack",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "spellNames": [
+    "GravesQLineSpellAbility/GravesQLineSpell",
+    "GravesSmokeGrenadeAbility/GravesSmokeGrenade",
+    "GravesMoveAbility/GravesMove",
+    "GravesChargeShotAbility/GravesChargeShot"
+   ],
+   "spells": [
+    "Characters/Graves/Spells/GravesQLineSpellAbility/GravesQLineSpell",
+    "Characters/Graves/Spells/GravesSmokeGrenadeAbility/GravesSmokeGrenade",
+    "Characters/Graves/Spells/GravesMoveAbility/GravesMove",
+    "Characters/Graves/Spells/GravesChargeShotAbility/GravesChargeShot"
+   ],
+   "extraSpells": [
+    "GravesChargeShotShot",
+    "GravesPassiveShotAttack",
+    "GravesChargeShotXplode",
+    "GravesSmokeGrenadeBoom",
+    "GravesClusterShotAttack",
+    "GravesChargeShotFxMissile",
+    "GravesChargeShotFxMissile2",
+    "GravesClusterShotSoundMissile",
+    "BaseSpell",
+    "GravesBasicAttackSpread",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell"
+   ],
+   "extraSpellsList": [
+    "Characters/Graves/Spells/GravesChargeShotAbility/GravesChargeShotShot",
+    "Characters/Graves/Spells/GravesPassiveAbility/GravesPassiveShotAttack",
+    "Characters/Graves/Spells/GravesChargeShotAbility/GravesChargeShotXplode",
+    "Characters/Graves/Spells/GravesSmokeGrenadeAbility/GravesSmokeGrenadeBoom",
+    "Characters/Graves/Spells/GravesClusterShotAttack",
+    "Characters/Graves/Spells/GravesChargeShotAbility/GravesChargeShotFxMissile",
+    "Characters/Graves/Spells/GravesChargeShotAbility/GravesChargeShotFxMissile2",
+    "Characters/Graves/Spells/GravesClusterShotSoundMissile",
+    "Shared/Spells/BaseSpell",
+    "Characters/Graves/Spells/GravesBasicAttackSpread",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell"
+   ],
+   "mAbilities": [
+    "Characters/Graves/Spells/GravesQLineSpellAbility",
+    "Characters/Graves/Spells/GravesSmokeGrenadeAbility",
+    "Characters/Graves/Spells/GravesMoveAbility",
+    "Characters/Graves/Spells/GravesChargeShotAbility",
+    "Characters/Graves/Spells/GravesPassiveAbility"
+   ],
+   "passiveName": "game_character_passiveName_Graves",
+   "passiveLuaName": "GravesPassive",
+   "passiveToolTip": "game_character_passiveDescription_Graves",
+   "passive1IconName": "assets/characters/graves/hud/icons2d/gravestruegrit.dds",
+   "name": "game_character_displayname_Graves",
+   "charAudioNameOverride": "Graves_FUTURE",
+   "selectionHeight": 140,
+   "selectionRadius": 110,
+   "pathfindingCollisionRadius": 10,
+   "unitTagsString": "Champion",
+   "mEducationToolData": {
+    "firstItem": 1055,
+    "__type": "ToolEducationData"
+   },
+   "mAbilitySlotCC": [
+    0,
+    14,
+    0,
+    0
+   ],
+   "characterToolData": {
+    "recItems": [
+     "1055",
+     "3006",
+     "3035",
+     "3031",
+     "3131",
+     "3072"
+    ],
+    "sound": {
+     "attack": [
+      "Cardmaster_Attack1.wav",
+      "Cardmaster_Attack2.wav",
+      "Cardmaster_Attack3.wav",
+      "Cardmaster_Attack4.wav"
+     ],
+     "click": [
+      "Cardmaster_Click1.wav",
+      "Cardmaster_Click2.wav",
+      "Cardmaster_Click3.wav",
+      "Cardmaster_Click4.wav"
+     ],
+     "move": [
+      "Cardmaster_Move1.wav",
+      "Cardmaster_Move2.wav",
+      "Cardmaster_Move3.wav",
+      "Cardmaster_Move4.wav"
+     ],
+     "death": "Cardmaster_Death.wav",
+     "ready": "Cardmaster_Ready2.wav",
+     "__type": "ToolSoundData"
+    },
+    "spellData": [
+     {
+      "desc": "Fires 3 cards in a cone pattern, dealing damage to enemies they hit.",
+      "displayName": "Wild Cards",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "Twisted Fate's attacks can deal extra damage, extra AoE damage with slow, or lots of extra AoE damage with stun!",
+      "displayName": "Pick a Card",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "Teleports Twisted Fate to target distant location.",
+      "displayName": "Gate",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "Reveals all enemy Champions and slows their movement speed for a short duration.",
+      "displayName": "Destiny",
+      "__type": "ToolSpellDesc"
+     }
+    ],
+    "mapAIPresence": {
+     "0": {
+      "{e9f30ef6}": true,
+      "__type": "ToolAiPresence"
+     },
+     "3": {
+      "__type": "ToolAiPresence"
+     },
+     "4": {
+      "__type": "ToolAiPresence"
+     }
+    },
+    "passLev1Desc": [
+     "Adds +10% Attack Rate.",
+     "Adds +15% Attack Rate.",
+     "Adds +20% Attack Rate."
+    ],
+    "searchTags": "marksman",
+    "{d1df3c3f}": "marksman",
+    "championId": 104,
+    "roles": "ATTACKER",
+    "PostAttackMoveDelay": 0.20000000298023224,
+    "magicRank": 3,
+    "LevelSpellEffectiveness": 3,
+    "difficultyRank": 3,
+    "description": "game_character_description_Graves",
+    "defenseRank": 5,
+    "ChasingAttackRangePercent": 0.800000011920929,
+    "botEnabled": true,
+    "botEnabledMM": true,
+    "attackRank": 8,
+    "__type": "CharacterToolData"
+   },
+   "platformEnabled": true,
+   "purchaseIdentities": [
+    "Ranged"
+   ],
+   "mPreferredPerkStyle": "Perks/Styles/Domination",
+   "mPerkReplacements": {
+    "mReplacements": [
+     {
+      "mReplaceTarget": "Perks/Styles/Resolve/Aftershock",
+      "mReplaceWith": "Perks/Styles/Resolve/GraspOfTheUndying",
+      "__type": "PerkReplacement"
+     },
+     {
+      "mReplaceTarget": "Perks/Styles/Inspiration/GlacialAugment",
+      "mReplaceWith": "Perks/Styles/Inspiration/FirstStrike",
+      "__type": "PerkReplacement"
+     }
+    ],
+    "__type": "PerkReplacementList"
+   },
+   "mCharacterPassiveSpell": "Characters/Graves/Spells/GravesPassiveAbility/GravesPassive",
+   "mCharacterPassiveBuffs": [
+    {
+     "mParentPassiveBuff": "Characters/Graves/Spells/GravesPassiveAbility/GravesPassive",
+     "__type": "CharacterPassiveData"
+    },
+    {
+     "mParentPassiveBuff": "Characters/Graves/Spells/GravesSkin35_GearManager",
+     "SkinFilter": {
+      "skinIds": [
+       35
+      ],
+      "__type": "SkinFilterData"
+     },
+     "__type": "CharacterPassiveData"
+    }
+   ],
+   "{c5c48b41}": 1,
+   "__type": "CharacterRecord"
+  }
+ },
+ "rcp": {
+  "id": 104,
+  "name": "Graves",
+  "alias": "Graves",
+  "passive": {
+   "name": "New Destiny",
+   "description": "Graves' shotgun has some unique properties. He must reload when he runs out of ammo. Attacks fire 4 bullets, which cannot pass through units. Non-champions struck by multiple bullets are knocked back."
+  },
+  "spells": [
+   {
+    "spellKey": "q",
+    "name": "End of the Line",
+    "dynamicDescription": "Graves fires a powder round dealing <physicalDamage>@TotalDamage@ physical damage</physicalDamage>. After 1 second or after colliding with terrain, it detonates, dealing <physicalDamage>@TotalDetonationDamage@ physical damage</physicalDamage> along the travel path again and to enemies near the blast.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "w",
+    "name": "Smoke Screen",
+    "dynamicDescription": "Graves creates a cloud of black smoke for 4 seconds, <status>Slowing</status> enemies inside by @SlowAmount@% and blocking their vision outside the area. The initial impact deals <magicDamage>@ImpactDamage@ magic damage</magicDamage>.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "e",
+    "name": "Quickdraw",
+    "dynamicDescription": "Graves dashes and reloads one <keywordMajor>Shell</keywordMajor> into his shotgun. He also gains a stack for @BuffDuration@ seconds (max @MaxStacks@ stacks) or two stacks if he dashes towards an enemy champion. Stacks grant him <scaleArmor>@ArmorPerStack@ Armor</scaleArmor> and <scaleMR>@MRGrant@ Magic Resist</scaleMR>. Stacks are refreshed when damaging a non-minion.<br><br>Each bullet hit from Graves' Attacks reduces this Ability's Cooldown by @CooldownPerHit@ seconds.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "r",
+    "name": "Collateral Damage",
+    "dynamicDescription": "Graves fires an explosive cartridge, blasting himself backwards. The cartridge deals <physicalDamage>@Damage@ physical damage</physicalDamage> to the first enemy hit. After hitting an enemy champion or reaching the end of its range, the cartridge explodes outward, dealing <physicalDamage>@FalloffDamage@ physical damage</physicalDamage>.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   }
+  ]
+ },
+ "strings": {
+  "spell_gravespassive_tooltip": "Graves' Attacks have unique properties:<br><li>It can only fire two <keywordMajor>Shells</keywordMajor> before he must reload. <attackSpeed>Attack Speed</attackSpeed> reduces reload time slightly, but reduces time between shots dramatically.<li>Each Attack fires 4 bullets. The first bullet on a target deals <physicalDamage>@SingleBulletDamage@ physical damage</physicalDamage>, and subsequent bullets deal <physicalDamage>@MultiBulletDamage@</physicalDamage> each. Instead of normal Critical effects, Critical strikes fire 6 bullets and deal @CritDamageMult@ more damage. Structures take @StructureDamageReduction*100@% reduced damage.<li>Bullets stop on the first unit hit. Non-champions struck by multiple bullets are <status>Knocked Back</status>."
+ }
+}

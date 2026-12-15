@@ -1,0 +1,1199 @@
+{
+ "id": "Twitch",
+ "bin": {
+  "Characters/Twitch/Spells/TwitchHideInShadowsAbility/TwitchHideInShadowsImproved": {
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       20,
+       30,
+       40,
+       50,
+       60,
+       70,
+       80
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       25,
+       30,
+       35,
+       40,
+       45,
+       50,
+       55
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       4.5,
+       4.5,
+       4.5,
+       4.5,
+       4.5,
+       4.5,
+       4.5
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
+  },
+  "Characters/Twitch/Spells/TwitchHideInShadowsAbility/TwitchHideInShadows": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "AttackSpeedMod",
+      "values": [
+       0.3499999940395355,
+       0.4000000059604645,
+       0.44999998807907104,
+       0.5,
+       0.550000011920929,
+       0.6000000238418579,
+       0.6499999761581421
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AttackSpeedDuration",
+      "values": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StealthDuration",
+      "values": [
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxFadeTime",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StealthDetectionRange",
+      "values": [
+       500,
+       500,
+       500,
+       500,
+       500,
+       500,
+       500
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MoveSpeedMod",
+      "values": [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "HiddenSpeed",
+      "values": [
+       30,
+       30,
+       30,
+       30,
+       30,
+       30,
+       30
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MoveBonusRange",
+      "values": [
+       1000,
+       1000,
+       1000,
+       1000,
+       1000,
+       1000,
+       1000
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellTags": [
+     "Trait_AttackBuff_Duration",
+     "Trait_Camouflage"
+    ],
+    "mEffectAmount": [
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_TwitchHideInShadows_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Twitch/Spells/TwitchDeadlyVenomMarkerAbility/TwitchDeadlyVenom": {
+   "mSpell": {}
+  },
+  "Characters/Twitch/Spells/TwitchDeadlyVenomMarkerAbility/TwitchDeadlyVenomMarker": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "Duration",
+      "values": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxStacks",
+      "values": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "APRatio",
+      "values": [
+       0.029999999329447746,
+       0.029999999329447746,
+       0.029999999329447746,
+       0.029999999329447746,
+       0.029999999329447746,
+       0.029999999329447746,
+       0.029999999329447746
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "DamagePerSecond": {
+      "mFormulaParts": [
+       {
+        "mLevel1Value": 1,
+        "mBreakpoints": [
+         {
+          "mLevel": 5,
+          "mAdditionalBonusAtThisLevel": 1,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 9,
+          "mAdditionalBonusAtThisLevel": 1,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 13,
+          "mAdditionalBonusAtThisLevel": 1,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 17,
+          "mAdditionalBonusAtThisLevel": 1,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 21,
+          "mAdditionalBonusAtThisLevel": 1,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 25,
+          "mAdditionalBonusAtThisLevel": 1,
+          "__type": "Breakpoint"
+         },
+         {
+          "mLevel": 29,
+          "mAdditionalBonusAtThisLevel": 1,
+          "__type": "Breakpoint"
+         }
+        ],
+        "__type": "ByCharLevelBreakpointsCalculationPart"
+       },
+       {
+        "mDataValue": "APRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "DamagePerSecondMax": {
+      "mMultiplier": {
+       "mDataValue": "MaxStacks",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      "mModifiedGameCalculation": "DamagePerSecond",
+      "__type": "GameCalculationModified"
+     },
+     "DamageMaxTotal": {
+      "mMultiplier": {
+       "mPart1": {
+        "mDataValue": "Duration",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "mPart2": {
+        "mDataValue": "MaxStacks",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       "__type": "ProductOfSubPartsCalculationPart"
+      },
+      "mModifiedGameCalculation": "DamagePerSecond",
+      "__type": "GameCalculationModified"
+     }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_TwitchDeadlyVenomMarker_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Twitch/Spells/TwitchFullAutomaticAbility/TwitchSprayAndPrayAttack": {
+   "mSpell": {
+    "mSpellTags": [
+     "Trait_MultiTargetAttack"
+    ]
+   }
+  },
+  "Characters/Twitch/Spells/TwitchFullAutomaticAbility/TwitchFullAutomatic": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BonusRange",
+      "values": [
+       300,
+       300,
+       300,
+       300,
+       300,
+       300,
+       300
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "FallOffDamage",
+      "values": [
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612,
+       0.10000000149011612
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MinimumFallOffDamage",
+      "values": [
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579,
+       0.6000000238418579
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BonusAD",
+      "values": [
+       15,
+       30,
+       45,
+       60,
+       75,
+       90,
+       105
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "Duration",
+      "values": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "OvershootMult",
+      "values": [
+       0.30000001192092896,
+       0.30000001192092896,
+       0.30000001192092896,
+       0.30000001192092896,
+       0.30000001192092896,
+       0.30000001192092896,
+       0.30000001192092896
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "OvershootMin",
+      "values": [
+       250,
+       250,
+       250,
+       250,
+       250,
+       250,
+       250
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellTags": [
+     "Trait_Ultimate",
+     "Trait_SylasSpecialAttackOverride",
+     "Trait_MultiTargetAttack",
+     "Trait_AttackBuff_Duration",
+     "Trait_AoE"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_TwitchFullAutomatic_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Twitch/Spells/TwitchExpungeAbility/TwitchEParticle": {
+   "mSpell": {}
+  },
+  "Characters/Twitch/Spells/TwitchExpungeAbility/TwitchExpunge": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       10,
+       20,
+       30,
+       40,
+       50,
+       60,
+       70
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BasePhysicalDamagePerStack",
+      "values": [
+       10,
+       15,
+       20,
+       25,
+       30,
+       35,
+       40
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "bADRatioPerStack",
+      "values": [
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "APRatioPerStack",
+      "values": [
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MaxStacks",
+      "values": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "PhysicalDamagePerStack": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BasePhysicalDamagePerStack",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mDataValue": "bADRatioPerStack",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MagicDamagePerStack": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "APRatioPerStack",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MaxPhysicalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mPart1": {
+         "mDataValue": "MaxStacks",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "mPart2": {
+         "mDataValue": "BasePhysicalDamagePerStack",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "__type": "ProductOfSubPartsCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mSubpart": {
+         "mPart1": {
+          "mDataValue": "bADRatioPerStack",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "MaxStacks",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        },
+        "__type": "StatBySubPartCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MaxMagicDamage": {
+      "mMultiplier": {
+       "mDataValue": "MaxStacks",
+       "__type": "NamedDataValueCalculationPart"
+      },
+      "mModifiedGameCalculation": "MagicDamagePerStack",
+      "__type": "GameCalculationModified"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_SignatureSpell",
+     "Trait_AoE"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_TwitchExpunge_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Twitch/Spells/TwitchCritAttack": {
+   "mSpell": {}
+  },
+  "Characters/Twitch/Spells/TwitchVenomCaskAbility/TwitchVenomCask": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseSlowAmount",
+      "values": [
+       25,
+       30,
+       35,
+       40,
+       45,
+       50,
+       55
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "Duration",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "AoERadius",
+      "values": [
+       300,
+       300,
+       300,
+       300,
+       300,
+       300,
+       300
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SlowAPRatio",
+      "values": [
+       0.05999999865889549,
+       0.05999999865889549,
+       0.05999999865889549,
+       0.05999999865889549,
+       0.05999999865889549,
+       0.05999999865889549,
+       0.05999999865889549
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalSlowAmount": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseSlowAmount",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "SlowAPRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_Target_Area",
+     "Trait_AoE"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_TwitchVenomCask_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Twitch/Spells/TwitchVenomCaskAbility/TwitchVenomCaskMissile": {
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       50,
+       80,
+       110,
+       140,
+       170,
+       200,
+       230
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       13,
+       12,
+       11,
+       10,
+       9,
+       8,
+       7
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
+  },
+  "Characters/Twitch/Spells/TwitchVenomCaskAbility/TwitchVenomCaskDebuff": {
+   "mSpell": {
+    "mEffectAmount": [
+     {
+      "value": [
+       20,
+       75,
+       130,
+       185,
+       240,
+       295,
+       350
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       10,
+       12,
+       14,
+       16,
+       18,
+       20,
+       22
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "value": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     },
+     {
+      "__type": "SpellEffectAmount"
+     }
+    ]
+   }
+  },
+  "Characters/Twitch/Spells/TwitchBasicAttack": {
+   "mSpell": {}
+  },
+  "Characters/Twitch/Spells/TwitchBasicAttack3": {
+   "mSpell": {}
+  },
+  "Characters/Twitch/Spells/TwitchBasicAttack2": {
+   "mSpell": {}
+  },
+  "Characters/Twitch/Spells/Deadly_Venom": {
+   "mSpell": {}
+  },
+  "Characters/Twitch/CharacterRecords/Root": {
+   "mCharacterName": "Twitch",
+   "baseHPModifiable": {
+    "baseValue": 630,
+    "__type": "ModifiableFloat"
+   },
+   "hpPerLevelModifiable": {
+    "baseValue": 98,
+    "__type": "ModifiableFloat"
+   },
+   "baseStaticHPRegenModifiable": {
+    "baseValue": 0.75,
+    "__type": "ModifiableFloat"
+   },
+   "hpRegenPerLevelModifiable": {
+    "baseValue": 0.11999999731779099,
+    "__type": "ModifiableFloat"
+   },
+   "healthBarHeight": 85,
+   "primaryAbilityResource": {
+    "arType": 0,
+    "{726ee5cd}": {
+     "baseValue": 300,
+     "__type": "ModifiableFloat"
+    },
+    "{6216bf7b}": {
+     "baseValue": 40,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 1.4500000476837158,
+     "__type": "ModifiableFloat"
+    },
+    "{3a509002}": {
+     "baseValue": 0.14000000059604645,
+     "__type": "ModifiableFloat"
+    },
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "baseDamageModifiable": {
+    "baseValue": 59,
+    "__type": "ModifiableFloat"
+   },
+   "damagePerLevelModifiable": {
+    "baseValue": 3,
+    "__type": "ModifiableFloat"
+   },
+   "baseArmorModifiable": {
+    "baseValue": 27,
+    "__type": "ModifiableFloat"
+   },
+   "armorPerLevelModifiable": {
+    "baseValue": 4,
+    "__type": "ModifiableFloat"
+   },
+   "baseMR": {
+    "baseValue": 33,
+    "__type": "ModifiableFloat"
+   },
+   "mrPerLevel": {
+    "baseValue": 1.100000023841858,
+    "__type": "ModifiableFloat"
+   },
+   "critDamageMultiplier": 2,
+   "baseMoveSpeedModifiable": {
+    "baseValue": 330,
+    "__type": "ModifiableFloat"
+   },
+   "attackRangeModifiable": {
+    "baseValue": 550,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedModifiable": {
+    "baseValue": 0.6790000200271606,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedRatioModifiable": {
+    "baseValue": 0.6790000200271606,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedPerLevelModifiable": {
+    "baseValue": 3,
+    "__type": "ModifiableFloat"
+   },
+   "acquisitionRange": 575,
+   "basicAttack": {
+    "mAttackDelayCastOffsetPercent": -0.09808401763439178,
+    "mAttackProbability": 1,
+    "__type": "AttackSlotData"
+   },
+   "extraAttacks": [
+    {
+     "mAttackName": "TwitchBasicAttack2",
+     "__type": "AttackSlotData"
+    },
+    {
+     "mAttackName": "TwitchBasicAttack3",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "critAttacks": [
+    {
+     "mAttackName": "TwitchCritAttack",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "spellNames": [
+    "TwitchHideInShadowsAbility/TwitchHideInShadows",
+    "TwitchVenomCaskAbility/TwitchVenomCask",
+    "TwitchExpungeAbility/TwitchExpunge",
+    "TwitchFullAutomaticAbility/TwitchFullAutomatic"
+   ],
+   "spells": [
+    "Characters/Twitch/Spells/TwitchHideInShadowsAbility/TwitchHideInShadows",
+    "Characters/Twitch/Spells/TwitchVenomCaskAbility/TwitchVenomCask",
+    "Characters/Twitch/Spells/TwitchExpungeAbility/TwitchExpunge",
+    "Characters/Twitch/Spells/TwitchFullAutomaticAbility/TwitchFullAutomatic"
+   ],
+   "extraSpells": [
+    "",
+    "TwitchVenomCaskMissile",
+    "TwitchEParticle",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell"
+   ],
+   "extraSpellsList": [
+    "{00000000}",
+    "Characters/Twitch/Spells/TwitchVenomCaskAbility/TwitchVenomCaskMissile",
+    "Characters/Twitch/Spells/TwitchExpungeAbility/TwitchEParticle",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell"
+   ],
+   "mAbilities": [
+    "Characters/Twitch/Spells/TwitchHideInShadowsAbility",
+    "Characters/Twitch/Spells/TwitchVenomCaskAbility",
+    "Characters/Twitch/Spells/TwitchExpungeAbility",
+    "Characters/Twitch/Spells/TwitchFullAutomaticAbility",
+    "Characters/Twitch/Spells/TwitchDeadlyVenomMarkerAbility"
+   ],
+   "passiveName": "Spell_TwitchDeadlyVenomMarker_Name",
+   "passiveLuaName": "",
+   "passiveToolTip": "Spell_TwitchDeadlyVenomMarker_Summary",
+   "passiveSpell": "TwitchDeadlyVenomMarker",
+   "passive1IconName": "assets/characters/twitch/hud/icons2d/twitch_passive.dds",
+   "name": "game_character_displayname_Twitch",
+   "selectionHeight": 120,
+   "selectionRadius": 135,
+   "pathfindingCollisionRadius": 35,
+   "{eb74898c}": 0.17000000178813934,
+   "unitTagsString": "Champion",
+   "mEducationToolData": {
+    "firstItem": 1055,
+    "skillOrder": 1,
+    "__type": "ToolEducationData"
+   },
+   "characterToolData": {
+    "spellData": [
+     {
+      "desc": "For 10 attacks, Twitch attacks very rapidly with line hits, but deals reduced damage.",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "For 10 attacks, Twitch attacks very rapidly with line hits, but deals reduced damage.",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "For 10 attacks, Twitch attacks very rapidly with line hits, but deals reduced damage.",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "For 10 attacks, Twitch attacks very rapidly with line hits, but deals reduced damage.",
+      "__type": "ToolSpellDesc"
+     }
+    ],
+    "mapAIPresence": {
+     "0": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "3": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "4": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "5": {
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     }
+    },
+    "passiveData": [
+     {
+      "name": "game_character_passiveName_Twitch",
+      "__type": "ToolPassiveData"
+     }
+    ],
+    "searchTags": "marksman",
+    "searchTagsSecondary": "assassin",
+    "{d1df3c3f}": "marksman",
+    "{f693457b}": "assassin",
+    "championId": 29,
+    "roles": "ATTACKER",
+    "magicRank": 3,
+    "difficultyRank": 6,
+    "description": "game_character_description_Twitch",
+    "defenseRank": 2,
+    "ChasingAttackRangePercent": 0.800000011920929,
+    "botEnabled": true,
+    "botEnabledMM": true,
+    "attackRank": 9,
+    "__type": "CharacterToolData"
+   },
+   "platformEnabled": true,
+   "purchaseIdentities": [
+    "Ranged"
+   ],
+   "mPreferredPerkStyle": "Perks/Styles/Precision",
+   "mPerkReplacements": {
+    "mReplacements": [
+     {
+      "mReplaceTarget": "Perks/Styles/Resolve/Aftershock",
+      "mReplaceWith": "Perks/Styles/Resolve/GraspOfTheUndying",
+      "__type": "PerkReplacement"
+     },
+     {
+      "mReplaceTarget": "Perks/Styles/Inspiration/GlacialAugment",
+      "mReplaceWith": "Perks/Styles/Inspiration/FirstStrike",
+      "__type": "PerkReplacement"
+     }
+    ],
+    "__type": "PerkReplacementList"
+   },
+   "mCharacterPassiveSpell": "Characters/Twitch/Spells/TwitchDeadlyVenomMarkerAbility/TwitchDeadlyVenomMarker",
+   "mCharacterPassiveBuffs": [
+    {
+     "mParentPassiveBuff": "Characters/Twitch/Spells/TwitchDeadlyVenomMarkerAbility/TwitchDeadlyVenomMarker",
+     "__type": "CharacterPassiveData"
+    }
+   ],
+   "{c5c48b41}": 1,
+   "__type": "CharacterRecord"
+  }
+ },
+ "rcp": {
+  "id": 29,
+  "name": "Twitch",
+  "alias": "Twitch",
+  "passive": {
+   "name": "Deadly Venom",
+   "description": "Twitch's basic attacks infect the target %i:OnHit% <OnHit>On-Hit</OnHit>, dealing true damage each second."
+  },
+  "spells": [
+   {
+    "spellKey": "q",
+    "name": "Ambush",
+    "dynamicDescription": "Twitch <keywordStealth>Camouflages</keywordStealth> and gains <speed>@MoveSpeedMod@% Move Speed</speed> for @StealthDuration@ seconds. The Move Speed increases to @HiddenSpeed@% while near an enemy champion that can't see him. After exiting <keywordStealth>Camouflage</keywordStealth>, Twitch gains <attackSpeed>@AttackSpeedMod*100@% Attack Speed</attackSpeed> for @AttackSpeedDuration@ seconds.<br><br>When an enemy champion dies while afflicted with <keywordMajor>Venom</keywordMajor>, this Ability's Cooldown is refreshed.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "w",
+    "name": "Venom Cask",
+    "dynamicDescription": "Twitch hurls a cask that adds a stack of <spellName>Deadly Venom</spellName> to all enemies struck and leaves behind a toxic cloud that persists for @Duration@ seconds.<br><br>Enemies that remain within the cloud are <status>Slowed</status> by @TotalSlowAmount@% and receive an additional stack of <spellName>Deadly Venom</spellName> each second.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "e",
+    "name": "Contaminate",
+    "dynamicDescription": "Deals <physicalDamage>@BaseDamage@ physical damage</physicalDamage> to all nearby enemies affected by <spellName>Deadly Venom</spellName>, plus an additional <physicalDamage>@PhysicalDamagePerStack@ physical damage</physicalDamage> and <magicDamage>@MagicDamagePerStack@ magical damage</magicDamage> per stack of <spellName>Deadly Venom</spellName>.<br><br>Max Damage: <physicalDamage>@MaxPhysicalDamage@ physical damage</physicalDamage> and <magicDamage>@MaxMagicDamage@ magical damage</magicDamage>.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "r",
+    "name": "Spray and Pray",
+    "dynamicDescription": "Twitch unleashes his crossbow, gaining @BonusRange@ Attack Range and <scaleAD>@BonusAD@ Attack Damage</scaleAD>, and causing his Attacks to become piercing bolts for @Duration@ seconds. These bolts hit all enemies they pass through, but deal @FallOffDamage*100@% less damage to subsequent targets, down to a minimum of @MinimumFallOffDamage*100@% damage.<br>@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   }
+  ]
+ },
+ "strings": {
+  "spell_twitchdeadlyvenommarker_tooltip": "Twitch's Attacks infect his target %i:OnHit% <OnHit>On-Hit</OnHit>, dealing <trueDamage>@DamagePerSecond@ true damage</trueDamage> per second for @Duration@ seconds, stacking up to @MaxStacks@ times. <br><br>Max Damage Per Second: @DamagePerSecondMax@"
+ }
+}

@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { z } from 'zod';
 import { adaptItems, stringsFor } from '../src/data/cdragon/adapter.ts';
 import { buildChampion } from '../src/data/build.ts';
+import { itemGroups } from '../src/data/itemGroups.ts';
 import type { RawChampion } from '../src/data/cdragon/adapter.ts';
 import { coverageReport } from './coverage.ts';
 import { ItemSchema, ManifestSchema } from '../src/data/schema.ts';
@@ -129,7 +130,9 @@ async function main() {
       errors.push((e as Error).message);
     }
   }
-  const items = z.array(ItemSchema).parse(adaptItems(cdItems, ddItems, (m) => console.warn(`warn: ${m}`)));
+  const warn = (m: string) => console.warn(`warn: ${m}`);
+  const groups = itemGroups(cdItems, warn);
+  const items = z.array(ItemSchema).parse(adaptItems(cdItems, ddItems, warn).map((i) => (groups.has(i.id) ? { ...i, groups: groups.get(i.id) } : i)));
   if (errors.length) throw new Error(`${errors.length} champion(s) failed, nothing written:\n- ${errors.join('\n- ')}`);
 
   for (const c of champions) await writeJson(join(out, patch, 'champions', `${c.id}.json`), c);

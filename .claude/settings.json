@@ -6,8 +6,19 @@
         "hooks": [
           {
             "type": "command",
-            "command": "f=$(jq -r '.tool_input.file_path // empty'); case \"$f\" in *.ts|*.tsx) cd \"$CLAUDE_PROJECT_DIR\" && out=$( (npm run typecheck --silent && npm run lint --silent && npx vitest run --silent) 2>&1 ) || { echo \"$out\" | tail -40 >&2; exit 2; } ;; esac",
+            "command": "f=$(jq -r '.tool_input.file_path // empty'); case \"$f\" in *.spec-tests.ts) ;; *.ts|*.tsx) cd \"$CLAUDE_PROJECT_DIR\" && out=$( (npm run typecheck --silent && npm run lint --silent && npx vitest run --silent --exclude '**/*.spec-tests.ts') 2>&1 ) || { echo \"$out\" | tail -40 >&2; exit 2; } ;; esac",
             "timeout": 120
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "i=$(cat); f=$(echo \"$i\" | jq -r '.tool_input.file_path // empty'); t=$(echo \"$i\" | jq -r '.tool_name'); a=$(echo \"$i\" | jq -r '.agent_type // empty'); case \"$f\" in */tests/verified-values.ts) echo 'tests/verified-values.ts holds the user'\"'\"'s in-game values: only the user edits it. If a value looks wrong, stop and tell the user.' >&2; exit 2 ;; *.spec-tests.ts) if [ \"$a\" != test-writer ] && { [ \"$t\" != Write ] || [ -e \"$f\" ]; }; then echo 'Spec tests (*.spec-tests.ts) may not be edited or replaced, only created by the test-writer agent. If one looks wrong, stop and tell the user why.' >&2; exit 2; fi ;; esac"
           }
         ]
       }

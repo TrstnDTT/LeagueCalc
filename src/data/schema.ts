@@ -75,6 +75,7 @@ export const ItemSchema = z.strictObject({
   completed: z.boolean(),
   stats: z.partialRecord(stat, finite),
   values: z.record(z.string(), finite),
+  groups: z.record(z.string(), z.number().int().nonnegative()).optional(),
 }) satisfies z.ZodType<Item>;
 
 export const ManifestSchema = z.strictObject({

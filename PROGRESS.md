@@ -338,7 +338,19 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Verified: typecheck clean, lint clean, tests pass (new tests fail without the caps), build ok. Browser pane: Garen E "Times it lands" 100000000 -> "Step 3: times it lands must be at most 100" within 58 ms, no hang; 100 -> 5,858 damage.
 - Next / open questions: user test of the Phase 4 page.
 
-## 2026-12-15 20:30 - Landing counts: Graves, Gangplank, Gwen, Tristana, Twitch
+## 2026-12-15 20:30 - Phase 3 step 1: item limit groups
+- Changed: `src/data/itemGroups.ts` (+ test): per item `{ group: max owned }` from CommunityDragon `mItemGroups` and `mMaxGroupOwnable`; `scripts/data-update.ts` merges it into items; `Item.groups?` in `src/engine/types.ts` and `ItemSchema`; regenerated `public/data/16.24.1/items.json` (only `groups` added); ROADMAP step 1 ticked; NOTES status and Frontend contract.
+- Why: so the optimizer never suggests two Last Whisper, Hydra, Spellblade or boots items (user decision 3).
+- Verified: typecheck, lint, 207 tests, build ok; data update logged no missing groups; reviewer agent: no bugs, doc and test gaps fixed.
+- Next / open questions: step 2, `topBuilds()` search. Nothing visible on the page yet.
+
+## 2026-12-15 20:24 - Spec-first workflow: test-writer agent, verified values
+- Changed: new `.claude/agents/test-writer.md` (tests from the spec only, `tests/*.spec-tests.ts`, expected values from verified values or written-out hand calculations, practice tool checklist); new `tests/verified-values.ts` (typed, empty, user-only); `.claude/settings.json` PreToolUse guard (no edits to verified values; spec tests only created, edited by test-writer) and per-edit hook skips spec tests; `.claude/agents/reviewer.md` flags spec-test/verified-value edits; `CLAUDE.md` spec -> test-writer -> implementation -> reviewer -> report and wait for the user's go, auto-merge only for small fixes; `vite.config.ts` includes spec tests and excludes `.claude/**` (vitest was running every worktree's tests); `tsconfig.node.json` typechecks `tests/`.
+- Why: user asked for tests written independently of the implementation, and in-game values only the user can change.
+- Verified: typecheck, lint, build ok; 208 tests pass incl. a throwaway spec test; guard hook gave the intended result in 6 hand-fed cases. The test-writer agent has not run yet.
+- Next / open questions: running sessions use the workflow from their next task.
+
+## 2026-12-15 20:40 - Landing counts: Graves, Gangplank, Gwen, Tristana, Twitch
 - Changed: `src/engine/types.ts` + `src/data/schema.ts` (`AbilityHit.count`), `src/engine/combo.ts` (count default + assumption), `src/data/overrides.ts` (`landings()`; entries for Graves P, Gangplank R, Gwen Q/R, Tristana E, Twitch E/P; 3 unused formulas now TOTAL), `src/ui/StepChoices.tsx` (placeholder shows the count), fixtures Gangplank/Twitch/Tristana/Gwen/Graves (`scripts/data-update.ts`), tests in `src/engine/combo.test.ts`; COVERAGE.md (38 automatic, 72 covered, 63 need work).
 - Why: NOTES next step: one count mechanism for "several hits" and "missing hit" blockers that are counts of landings.
 - Verified: typecheck, lint, 214 tests, build; reviewer agent (fixed: Twitch E dealt as 7 hits gave Black Cleaver 6 extra stacks, now one hit with base/max versions; Gwen R and Death's Daughter defaults back to the strongest-default rule; count + handler repeat throws; Gwen, Graves fixtures and tests).

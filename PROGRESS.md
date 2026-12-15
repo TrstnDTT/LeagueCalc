@@ -343,3 +343,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: so the optimizer never suggests two Last Whisper, Hydra, Spellblade or boots items (user decision 3).
 - Verified: typecheck, lint, 207 tests, build ok; data update logged no missing groups; reviewer agent: no bugs, doc and test gaps fixed.
 - Next / open questions: step 2, `topBuilds()` search. Nothing visible on the page yet.
+
+## 2026-12-15 20:24 - Spec-first workflow: test-writer agent, verified values
+- Changed: new `.claude/agents/test-writer.md` (tests from the spec only, `tests/*.spec-tests.ts`, expected values from verified values or written-out hand calculations, practice tool checklist); new `tests/verified-values.ts` (typed, empty, user-only); `.claude/settings.json` PreToolUse guard (no edits to verified values; spec tests only created, edited by test-writer) and per-edit hook skips spec tests; `.claude/agents/reviewer.md` flags spec-test/verified-value edits; `CLAUDE.md` spec -> test-writer -> implementation -> reviewer -> report and wait for the user's go, auto-merge only for small fixes; `vite.config.ts` includes spec tests and excludes `.claude/**` (vitest was running every worktree's tests); `tsconfig.node.json` typechecks `tests/`.
+- Why: user asked for tests written independently of the implementation, and in-game values only the user can change.
+- Verified: typecheck, lint, build ok; 208 tests pass incl. a throwaway spec test; guard hook gave the intended result in 6 hand-fed cases. The test-writer agent has not run yet.
+- Next / open questions: running sessions use the workflow from their next task.

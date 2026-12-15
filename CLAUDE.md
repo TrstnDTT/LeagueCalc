@@ -18,9 +18,24 @@ Read the "Current status / next steps" section at the top of `NOTES.md` first. I
 - Tests use hand-computed expected values, never values copied from the code under test.
 - Before declaring a task done, run typecheck, lint and tests.
 
+## Changes bigger than a small fix: spec first
+
+A small fix is a few lines with no new behavior (a bug in one function, a typo, docs). Everything else follows this workflow:
+
+1. **Spec:** write `specs/<short-name>.md`: what changes, the expected behavior with examples, edge cases (rank/level limits, 0 and max values), and what must NOT happen (e.g. double counting).
+2. **Tests:** run the `test-writer` agent with the spec path. It writes `tests/<short-name>.spec-tests.ts` from the spec without reading the implementation; they fail until step 3.
+3. **Implementation:** make the spec tests pass, plus your own tests as usual.
+4. **Review:** run the `reviewer` agent.
+5. **Report to the user and wait:** spec summary, the test-writer report (including its practice tool checklist), the reviewer verdict, and the check results. Commit and merge only after the user says go.
+
+Rules:
+- Never edit or delete a `.spec-tests.ts` file to make it pass. If a test-writer test looks wrong, stop and tell the user why.
+- `tests/verified-values.ts` holds the user's in-game values. Only the user adds entries; no agent or coder edits or deletes one. Tests may use them as expected values.
+- A hook enforces both rules (`.claude/settings.json`).
+
 ## Session branches: merge automatically when the checks pass
 
-When this session runs in a worktree on its own branch (`git branch --show-current` is not `main`), finish every task like this, without being asked:
+When this session runs in a worktree on its own branch (`git branch --show-current` is not `main`), finish every task like this. Small fixes: without being asked. Changes that follow the spec workflow: only after the user's go on the report (step 5 above).
 
 1. Update `NOTES.md` and `PROGRESS.md` (see below), then commit everything for the task on the session branch.
 2. `git merge main` to bring in what other sessions merged. If a conflict is more than lines in `NOTES.md`/`PROGRESS.md`, abort the merge and stop: report it to the user.

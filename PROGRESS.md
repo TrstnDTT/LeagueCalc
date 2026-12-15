@@ -361,3 +361,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: Phase 3 step 2; first change under the spec-first workflow (spec written after the code, which existed before the workflow arrived; the test-writer did not read the code).
 - Verified: typecheck, lint, 236 tests, build ok; mutation checks (no group check, no tie tolerance) fail tests; reviewer: "issues", fixed (illegal locks, float ties, locale-free order, beam-vs-greedy and pool-filter tests); fixes not re-reviewed. User said go.
 - Next / open questions: step 3, Web Worker + hook. Nothing visible on the page yet.
+
+## 2026-12-15 20:29 - CLAUDE.md audit
+- Changed: CLAUDE.md: project map (generated files, pure engine, where things live); session start reads ROADMAP.md and runs `npm install` in a new worktree; commands use `npm test -- --run` (watch mode hangs agents), add `dev` and `data:fixtures`; one definition of "the checks"; working agreement: stop after a ROADMAP phase, push only when asked, never edit the main folder or another worktree; test rule in one place.
+- Why: user asked for an audit; gaps found against package.json, the code and today's session problems.
+- Verified: engine purity and script names checked against the code; docs only.
+- Next / open questions: running sessions pick it up when they merge main and re-read CLAUDE.md.

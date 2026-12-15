@@ -1,22 +1,31 @@
 # LeagueCalc
 
-React 19 + TypeScript + Vite damage calculator for League of Legends. Data comes from CommunityDragon via a build-time script; the damage engine lives in `src/engine/`.
+React 19 + TypeScript + Vite damage calculator for League of Legends.
+
+- `scripts/data-update.ts`: build-time pipeline, CommunityDragon + Data Dragon -> `public/data/` (generated, never hand-edit; also `COVERAGE.md`).
+- `src/data/`: adapter (`cdragon/`), schema, per-champion `overrides.ts`, `load.ts` (the only code that fetches).
+- `src/engine/`: damage engine, `runCombo` in `combo.ts`. Pure: no React, DOM, fetch or imports from `src/ui`.
+- `src/ui/`, `src/App.tsx`: the page. `src/optimizer/`: Phase 3 build search.
+- `tests/`: spec tests and `verified-values.ts`. `specs/`: change specs.
 
 ## Start of every session
 
-Read the "Current status / next steps" section at the top of `NOTES.md` first. It is the single source of truth for project state.
+1. Read "Current status / next steps" in `NOTES.md` (the single source of truth for project state) and `ROADMAP.md`.
+2. In a new worktree, run `npm install` first.
 
 ## Commands
 
-- `npm test` (vitest), `npm run typecheck`, `npm run lint`, `npm run build`
-- `npm run data:update`, `npm run data:coverage` (rewrites `COVERAGE.md`)
+- `npm test -- --run` (plain `npm test` is watch mode and never exits), `npm run typecheck`, `npm run lint`, `npm run build`
+- `npm run dev`: the page on http://localhost:5173
+- `npm run data:update`, `npm run data:coverage` (rewrites `COVERAGE.md`), `npm run data:fixtures` (test fixtures)
+- "The checks" = typecheck, lint, `npm test -- --run`, build. Run them all before calling anything done.
 
 ## Working agreement
 
-- Stop after each phase so the user can test it.
-- On `main` itself: commit only when asked. On a session branch (worktree): commit and merge automatically, see below.
-- Tests use hand-computed expected values, never values copied from the code under test.
-- Before declaring a task done, run typecheck, lint and tests.
+- After the last item of a ROADMAP phase, stop so the user can test it; within a phase, merge as below.
+- On `main`: commit and push only when asked. Session branches: see "Session branches"; never push.
+- Several sessions run in parallel, each in its own worktree. Never edit files in the main folder or in another worktree; touch only the files your task needs.
+- Tests: expected values come from `tests/verified-values.ts` or hand calculations, never from the code under test.
 
 ## Changes bigger than a small fix: spec first
 
@@ -30,7 +39,7 @@ A small fix is a few lines with no new behavior (a bug in one function, a typo, 
 
 Rules:
 - Never edit or delete a `.spec-tests.ts` file to make it pass. If a test-writer test looks wrong, stop and tell the user why.
-- `tests/verified-values.ts` holds the user's in-game values. Only the user adds entries; no agent or coder edits or deletes one. Tests may use them as expected values.
+- `tests/verified-values.ts` holds the user's in-game values. Only the user adds entries; no agent or coder edits or deletes one.
 - A hook enforces both rules (`.claude/settings.json`).
 
 ## Session branches: merge automatically when the checks pass
@@ -39,7 +48,7 @@ When this session runs in a worktree on its own branch (`git branch --show-curre
 
 1. Update `NOTES.md` and `PROGRESS.md` (see below), then commit everything for the task on the session branch.
 2. `git merge main` to bring in what other sessions merged. If a conflict is more than lines in `NOTES.md`/`PROGRESS.md`, abort the merge and stop: report it to the user.
-3. Run `npm run typecheck`, `npm run lint`, `npm test -- --run`, `npm run build`. If any fails, fix it on the branch and rerun; if you can't, stop and report. Never merge a failing branch.
+3. Run the checks. If any fails, fix it on the branch and rerun; if you can't, stop and report. Never merge a failing branch.
 4. All green: `git -C "$(git worktree list | head -1 | cut -d' ' -f1)" merge --ff-only <session branch>` (updates `main` in the main folder).
    If it refuses (main moved, or the main folder has uncommitted changes in those files), repeat from step 2 once, then stop and report. Never force, reset or stash anything in the main folder.
 5. Do not push. Report the merge commit in the final summary.

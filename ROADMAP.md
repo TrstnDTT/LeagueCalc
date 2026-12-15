@@ -24,7 +24,7 @@ Progress = (resolve automatically + covered with overrides/handlers) / all champ
 - [x] Redesign: main screen with target champion, item search, builds, Data Dragon icons, disclaimer
 - [x] Engine requests for the UI (unverified flag, toggled-attack source, hit id)
 - [x] Per-hit choice UI
-- [ ] `dotWindow` input
+- [x] `dotWindow` input
 
 ## Phase 3: Build optimizer
 Agreed with the user 2026-12-14; design and decisions in NOTES "Key decisions" (Phase 3 optimizer).

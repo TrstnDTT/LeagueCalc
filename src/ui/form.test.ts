@@ -33,6 +33,12 @@ describe('toComboInput', () => {
     expect(input.steps).toEqual(['Q', 'W', 'E', 'R', 'auto']);
   });
 
+  it('passes the damage-over-time window only when set, and rejects a negative one', () => {
+    expect(toComboInput(custom(), champion, items).dotWindow).toBeUndefined();
+    expect(toComboInput(custom({ dotWindow: 5 }), champion, items).dotWindow).toBe(5);
+    expect(() => toComboInput(custom({ dotWindow: -1 }), champion, items)).toThrow('Damage over time window must be a number of at least 0');
+  });
+
   it('keeps each rank on its own ability', () => {
     expect(toComboInput(custom({ ranks: { Q: 1, W: 2, E: 3, R: 4 } }), champion, items).ranks).toEqual({ Q: 1, W: 2, E: 3, R: 4 });
   });

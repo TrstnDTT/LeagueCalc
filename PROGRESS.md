@@ -314,6 +314,12 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Verified: typecheck, lint, 192 tests, build; reviewer agent (fixed: Rammus R Powerball bonus with Q unlearned, rank-0 ratio length test, AP test).
 - Next / open questions: progress stays 50% (89/173). Next: "several hits" (52) or "missing hit" (20); a shared stack/repeat count would unblock both groups partly.
 
+## 2026-12-15 20:11 - dotWindow input
+- Changed: `src/ui/form.ts` (`FormState.dotWindow`, null = engine default, checked >= 0, passed to `ComboInput.dotWindow`) + test; `src/ui/AttackerPanel.tsx` ("Damage over time (s)" field under the combo, only for champions with a ticking hit); NOTES, ROADMAP (`dotWindow` input ticked, Phase 4 6/7). Merged main (6a25493, engine-request fields) first, no conflicts. Per-hit rows already use the hit id, the same value as `Hit.hit`, so no label change.
+- Why: Mastermind session: last open Phase 4 build item.
+- Verified: typecheck clean, lint clean, tests pass, build ok. Browser pane: field hidden for Garen; with a test-only 1/s tick on Jinx W (fetch patched in the page), default 3 s = 3 ticks, 700 damage; 1 s = 1 tick, 517; -1 shows "Damage over time window must be a number of at least 0"; empty goes back to 3 s; label on one line; no console errors.
+- Next / open questions: user test of the Phase 4 page (the only open Phase 4 item).
+
 ## 2026-12-15 20:40 - Data value names in any case
 - Changed: `src/data/cdragon/adapter.ts` (`valueNamed`: exact name, then any case, throws if two values differ only in case); `src/data/overrides.ts` (6 unused-formula declarations for champions that now adapt); `scripts/coverage.ts` (covered list sorted); test in `src/data/build.test.ts`; COVERAGE.md (38 automatic, 56 covered, 79 need work).
 - Why: all 8 "missing value" blockers were formulas spelling a data value in another case (BaseApRatio vs BaseAPRatio).

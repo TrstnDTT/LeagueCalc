@@ -1,3 +1,4 @@
+import { DEFAULT_DOT_WINDOW } from '../engine/combo.ts';
 import type { Champion, Item, Manifest } from '../engine/types.ts';
 import { ComboStrip } from './ComboStrip.tsx';
 import { Icon, NumberField } from './controls.tsx';
@@ -42,6 +43,12 @@ export function AttackerPanel({ manifest, items, champion, form, set }: {
         locked={form.locked} onLock={(locked) => set({ locked })} />
 
       <ComboStrip champion={champion} steps={form.steps} onChange={(steps) => set({ steps })} />
+
+      {/* Only champions with damage over time (ticking hits) use the window. */}
+      {champion && Object.values(champion.abilities).some((a) => a.hits.some((h) => h.repeat)) && (
+        <NumberField label="Damage over time (s)" value={form.dotWindow} placeholder={String(DEFAULT_DOT_WINDOW)}
+          onChange={(v) => set({ dotWindow: Number.isNaN(v) ? null : v })} className="field field-pct" />
+      )}
     </section>
   );
 }

@@ -337,3 +337,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: ponytail review of fd9e102, findings 1 and 2: a huge "Times it lands" (live on Garen E) or window looped the engine and froze the tab; a bad window could stay behind the hidden field after a champion switch. Mastermind relayed the user's "fix it".
 - Verified: typecheck clean, lint clean, tests pass (new tests fail without the caps), build ok. Browser pane: Garen E "Times it lands" 100000000 -> "Step 3: times it lands must be at most 100" within 58 ms, no hang; 100 -> 5,858 damage.
 - Next / open questions: user test of the Phase 4 page.
+
+## 2026-12-15 20:30 - Phase 3 step 1: item limit groups
+- Changed: `src/data/itemGroups.ts` (+ test): per item `{ group: max owned }` from CommunityDragon `mItemGroups` and `mMaxGroupOwnable`; `scripts/data-update.ts` merges it into items; `Item.groups?` in `src/engine/types.ts` and `ItemSchema`; regenerated `public/data/16.24.1/items.json` (only `groups` added); ROADMAP step 1 ticked; NOTES status and Frontend contract.
+- Why: so the optimizer never suggests two Last Whisper, Hydra, Spellblade or boots items (user decision 3).
+- Verified: typecheck, lint, 207 tests, build ok; data update logged no missing groups; reviewer agent: no bugs, doc and test gaps fixed.
+- Next / open questions: step 2, `topBuilds()` search. Nothing visible on the page yet.

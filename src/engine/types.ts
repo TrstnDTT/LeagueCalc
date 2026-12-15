@@ -114,6 +114,8 @@ export interface Item {
   stats: Partial<Stats>;
   /** Passive values by name (e.g. Rabadon's APAmp), for item handlers. */
   values: Record<string, number>;
+  /** Shop limits: group -> how many items of that group one build may hold (e.g. { LastWhisper: 1 }). Missing = no limit. */
+  groups?: Record<string, number>;
 }
 
 export interface Manifest {

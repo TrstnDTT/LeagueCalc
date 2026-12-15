@@ -325,3 +325,9 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Why: all 8 "missing value" blockers were formulas spelling a data value in another case (BaseApRatio vs BaseAPRatio).
 - Verified: typecheck, lint, 200 tests, build; reviewer agent (fixed: ambiguity throws, single lookup).
 - Next / open questions: progress 50% -> 55% (94/173). Next: `separateHits` for the single-blocker "several hits" champions.
+
+## 2026-12-15 21:20 - Separate-hit batch 2 (11 champions)
+- Changed: `src/data/overrides.ts` (`separateHits` for Brand P, Caitlyn P, Fiddlesticks W, Jax R, Bel'Veth R, Pantheon R, Poppy R, Tahm Kench Q, Vex R, Viego Q, Xin Zhao W); Jax and Pantheon fixtures (`scripts/data-update.ts`); tests in `src/engine/combo.test.ts`; NOTES key decision on ability passives' on-hits; COVERAGE.md (38 automatic, 67 covered, 68 need work).
+- Why: these were the champions whose only blocker was "several hits".
+- Verified: typecheck, lint, 203 tests, build; reviewer agent (fixed: dropped a helper that removed passive on-hits, inconsistent with Vi W/TF E/Ivern W/Fizz W on main; Pantheon test now uses Q rank != R rank).
+- Next / open questions: progress 55% -> 60% (105/173). User call (optional): count ability passives' on-hits on autos instead of in the ability's step. Next: stack/repeat count (Tristana E, Graves P, Bard P, Hecarim Q, Twitch) or "formula part" (25).

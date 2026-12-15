@@ -331,6 +331,23 @@ export const OVERRIDES: Override[] = [
     FalloffDamage: { ignore: 'cone behind the first enemy' },
   }),
 
+  // 2026-12-15 batch: champions whose only blocker was "several hits". From the tooltip wording; none checked in game.
+  // Left out: Bard P (chime count), Graves P (bullet count), Tristana E (bomb stacks).
+  separateHits('Brand', 'P', 'the Blaze detonation needs 3 stacks.', { ExplosionDamage: { when: 'the target reaches 3 Blaze stacks' } }),
+  separateHits('Caitlyn', 'P', 'the further Headshot damage needs Yordle Snap Trap on the target.', { 'spell.CaitlynW:HeadshotBonusDamage': { when: 'the target was hit by Yordle Snap Trap' } }),
+  separateHits('Fiddlesticks', 'W', '"plus … at the end" of the channel.', { PercentForTooltip: { always: true } }),
+  separateHits('Jax', 'R', 'the lantern slam lands on every cast.', { SwingDamageTotal: { always: true } }),
+  separateHits('Belveth', 'R', 'the explosion lands on every cast.', { TotalExplosionDamage: { always: true } }),
+  separateHits('Pantheon', 'R', 'the spear lands first, then the meteor.', { DamageCalc: { always: true } }),
+  separateHits('Poppy', 'R', 'an uncharged swing is the weaker version of the same smash.', { HalfDamage: { versionOf: 'Damage' } }),
+  separateHits('TahmKench', 'Q', 'the passive stack\'s extra damage comes with the tongue hit on a champion.', { 'Spell.TahmKenchPassive:TotalDamage': { partOf: 'TotalDamage' } }),
+  separateHits('Vex', 'R', 'the recast dash to the marked champion is a second cast.', { RecastDamageCalc: { when: 'Vex recasts to dash to the marked champion' } }),
+  separateHits('Viego', 'Q', 'the stab always lands; the passive\'s second attack follows an ability hit.', {
+    TotalDamage: { always: true },
+    SecondAttackDamage: { when: 'Viego attacks the target after damaging it with an ability' },
+  }),
+  separateHits('XinZhao', 'W', 'the slash, then the thrust.', { ThrustDamage: { always: true } }),
+
   // "unused formula" pass (2026-12-14, patch 16.24): every damage-named formula no hit uses, declared from its formula and tooltip.
   // MINION/TOTAL/OTHERS/NOT_IN_TOOLTIP are left out on purpose; crit versions wait for ability crits; "missing" blocks the champion.
   unusedFormulas('Aatrox', 'Q', { QMinionDamage: MINION }),

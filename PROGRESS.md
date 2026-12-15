@@ -350,6 +350,12 @@ Newest at the bottom. One entry per completed task (see CLAUDE.md).
 - Verified: typecheck, lint, build ok; 208 tests pass incl. a throwaway spec test; guard hook gave the intended result in 6 hand-fed cases. The test-writer agent has not run yet.
 - Next / open questions: running sessions use the workflow from their next task.
 
+## 2026-12-15 20:40 - Landing counts: Graves, Gangplank, Gwen, Tristana, Twitch
+- Changed: `src/engine/types.ts` + `src/data/schema.ts` (`AbilityHit.count`), `src/engine/combo.ts` (count default + assumption), `src/data/overrides.ts` (`landings()`; entries for Graves P, Gangplank R, Gwen Q/R, Tristana E, Twitch E/P; 3 unused formulas now TOTAL), `src/ui/StepChoices.tsx` (placeholder shows the count), fixtures Gangplank/Twitch/Tristana/Gwen/Graves (`scripts/data-update.ts`), tests in `src/engine/combo.test.ts`; COVERAGE.md (38 automatic, 72 covered, 63 need work).
+- Why: NOTES next step: one count mechanism for "several hits" and "missing hit" blockers that are counts of landings.
+- Verified: typecheck, lint, 214 tests, build; reviewer agent (fixed: Twitch E dealt as 7 hits gave Black Cleaver 6 extra stacks, now one hit with base/max versions; Gwen R and Death's Daughter defaults back to the strongest-default rule; count + handler repeat throws; Gwen, Graves fixtures and tests).
+- Next / open questions: progress 60% -> 65% (110/173). Shyvana E structure fix next; Hecarim Q needs a stack multiplier.
+
 ## 2026-12-15 20:30 - Phase 3 step 2: optimizer search
 - Changed: `src/optimizer/search.ts` (`topBuilds`, beam search) + `search.test.ts` (hand-computed, beam vs greedy, brute force on 12 real items); `specs/optimizer-search.md`; `tests/optimizer-search.spec-tests.ts` (test-writer, 17 tests); ROADMAP step 2 ticked; NOTES status.
 - Why: Phase 3 step 2; first change under the spec-first workflow (spec written after the code, which existed before the workflow arrived; the test-writer did not read the code).

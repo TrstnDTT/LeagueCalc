@@ -181,6 +181,7 @@ export function runCombo(input: ComboInput): ComboResult {
   }
 
   function repeatCount(key: AbilityKey, rank: number, hit: AbilityHit, c: HitChoice, handlerRepeat?: { count: (ctx: AbilityContext) => number; label: string; unconfirmed?: boolean }) {
+    if (hit.count && handlerRepeat) throw new Error(`${champion.id} ${key} ${hit.id}: a handler repeat and a landing count on one hit`);
     let n = 1;
     if (c.repeat !== undefined) n = c.repeat;
     else if (hit.repeat) {
@@ -190,6 +191,9 @@ export function runCombo(input: ComboInput): ComboResult {
       const seconds = Math.min(dotWindow, duration);
       n = Math.floor(seconds * r.ticksPerSecond + 1e-9); // whole ticks inside the window or duration (2.5 s at 1/s = 2)
       assume(key, hit.id, `${n} ticks: ${seconds} s ${seconds < dotWindow ? '(full duration)' : 'damage-over-time window'} at ${r.ticksPerSecond}/s${r.tickRateFromData ? '' : ' (tick rate assumed)'}`, !r.tickRateFromData);
+    } else if (hit.count) {
+      n = hit.count.default;
+      assume(key, hit.id, `${n} ${hit.count.label}`);
     } else if (handlerRepeat) {
       n = handlerRepeat.count({ ability: champion.abilities[key], rank, stats });
       assume(key, hit.id, `${n} ${handlerRepeat.label}`, handlerRepeat.unconfirmed);

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { annieFixtureOverrides, rawChampion, rawItems } from '../data/__fixtures__/load.ts';
 import { adaptItems } from '../data/cdragon/adapter.ts';
 import { buildChampion } from '../data/build.ts';
+import { OVERRIDES, landings } from '../data/overrides.ts';
 import { runCombo, type ComboInput } from './combo.ts';
 import { effectValue } from './formula.ts';
 import type { Ranks } from './handlers/types.ts';
@@ -25,6 +26,11 @@ const Cassiopeia = buildChampion(rawChampion('Cassiopeia'));
 const Rammus = buildChampion(rawChampion('Rammus'));
 const Jax = buildChampion(rawChampion('Jax'));
 const Pantheon = buildChampion(rawChampion('Pantheon'));
+const Gangplank = buildChampion(rawChampion('Gangplank'));
+const Twitch = buildChampion(rawChampion('Twitch'));
+const Tristana = buildChampion(rawChampion('Tristana'));
+const Gwen = buildChampion(rawChampion('Gwen'));
+const Graves = buildChampion(rawChampion('Graves'));
 
 const MAX: Ranks = { Q: 5, W: 5, E: 5, R: 3 };
 const EARLY: Ranks = { Q: 3, W: 1, E: 1, R: 1 };
@@ -267,6 +273,71 @@ describe('separate-hit batch 2026-12-15', () => {
   it('Pantheon R: Q\'s spear at Q\'s rank (Q 3: 130), then the meteor at R\'s rank (R 1: 300); no bonus AD or AP', () => {
     const r = run({ champion: Pantheon, level: 11, ranks: { Q: 3, W: 3, E: 3, R: 1 }, steps: ['R'] });
     expect(r.hits.map((h) => h.total)).toEqual([expect.closeTo(130, 3), expect.closeTo(300, 3)]);
+  });
+});
+
+describe('landing counts and stacks', () => {
+  const R1: Ranks = { Q: 1, W: 1, E: 1, R: 1 };
+
+  it('Gangplank R: 12 waves of 40 magic at rank 1 (no AP), then Death\'s Daughter 120 true (condition met by default)', () => {
+    const r = run({ champion: Gangplank, level: 6, ranks: R1, steps: ['R'] });
+    expect(r.hits).toHaveLength(13);
+    expect(r.byType).toEqual({ physical: 0, magic: expect.closeTo(480, 3), true: expect.closeTo(120, 3) });
+    expect(r.assumptions.map((a) => a.text)).toEqual(['12 waves hit (without the Fire at Will upgrade)', "assumed: Death's Daughter upgrade bought"]);
+  });
+
+  it('Gangplank R: the step sets 18 waves (Fire at Will) and no Death\'s Daughter; 0 waves lands none', () => {
+    const r = run({ champion: Gangplank, level: 6, ranks: R1, steps: [{ ability: 'R', hits: { OneWaveDamage: { repeat: 18 }, DeathsDaughterDamage: { when: false } } }] });
+    expect(r.byType).toEqual({ physical: 0, magic: expect.closeTo(720, 3), true: 0 });
+    expect(r.assumptions).toEqual([]);
+    const none = run({ champion: Gangplank, level: 6, ranks: R1, steps: [{ ability: 'R', hits: { OneWaveDamage: { repeat: 0 }, DeathsDaughterDamage: { when: false } } }] });
+    expect(none.hits).toEqual([]);
+  });
+
+  it('Twitch E rank 1, Pickaxe + Rod: one hit; 6 stacks = 20 + 6 x (15 + 35% of 25 bonus AD) physical and 6 x 35% of 65 AP magic', () => {
+    const r = run({ champion: Twitch, level: 6, ranks: R1, steps: ['E'], items: items('Pickaxe', 'Needlessly Large Rod') });
+    expect(r.hits).toHaveLength(1);
+    expect(r.byType.physical).toBeCloseTo(20 + 6 * 23.75, 3);
+    expect(r.byType.magic).toBeCloseTo(6 * 22.75, 3);
+    const none = run({ champion: Twitch, level: 6, ranks: R1, steps: [{ ability: 'E', hits: { BaseDamage: { variant: 'base' } } }], items: items('Pickaxe', 'Needlessly Large Rod') });
+    expect(none.total).toBeCloseTo(20, 3);
+  });
+
+  it('Gwen Q rank 1, no AP: 5 small snips of 10, then the final snip of 60', () => {
+    const r = run({ champion: Gwen, level: 6, ranks: R1, steps: ['Q'] });
+    expect(r.hits.map((h) => h.total)).toEqual([10, 10, 10, 10, 10, 60].map((x) => expect.closeTo(x, 3)));
+  });
+
+  it('Gwen R rank 1, no AP: 30 per needle; default 5 needles (150), the first cast 1 needle', () => {
+    expect(run({ champion: Gwen, level: 6, ranks: R1, steps: ['R'] }).total).toBeCloseTo(150, 3);
+    expect(run({ champion: Gwen, level: 6, ranks: R1, steps: [{ ability: 'R', hits: { TotalDamage: { variant: 'base' } } }] }).total).toBeCloseTo(30, 3);
+  });
+
+  it('Graves P: one first bullet, then 3 more bullets', () => {
+    expect(Graves.abilities.P.hits.map((h) => [h.id, h.count?.default])).toEqual([['SingleBulletDamage', undefined], ['MultiBulletDamage', 3]]);
+  });
+
+  it('Twitch P: the 6-stack damage per second is the default version', () => {
+    expect(Twitch.abilities.P.hits.map((h) => [h.id, h.defaultVariant])).toEqual([['DamagePerSecond', 'DamagePerSecondMax']]);
+  });
+
+  it('Tristana E rank 1, Pickaxe: bomb 60 + 80% of 25 bonus AD = 80, doubled at 4 stacks (default); the on-kill splash is gone', () => {
+    const max = run({ champion: Tristana, level: 6, ranks: R1, steps: ['E'], items: items('Pickaxe') });
+    expect(max.hits.map((h) => h.total)).toEqual([expect.closeTo(160, 3)]);
+    const none = run({ champion: Tristana, level: 6, ranks: R1, steps: [{ ability: 'E', hits: { ActiveDamage: { variant: 'base' } } }], items: items('Pickaxe') });
+    expect(none.total).toBeCloseTo(80, 3);
+  });
+
+  it('a landing count on a hit with a handler repeat (Garen E spins) throws', () => {
+    const g = structuredClone(Garen);
+    g.abilities.E.hits[0].count = { default: 2, label: 'x' };
+    expect(() => run({ champion: g, steps: ['E'] })).toThrow(/handler repeat and a landing count/);
+  });
+
+  it('landings refuses a data value that differs by rank, and a hit that already has a condition', () => {
+    const others = OVERRIDES.filter((o) => !(o.champion === 'Gangplank' && o.why.includes('every wave')));
+    expect(() => buildChampion(rawChampion('Gangplank'), [...others, landings('Gangplank', 'R', 't', { OneWaveDamage: { times: 'DamagePerWave', label: 'w' } })])).toThrow(/differs by rank/);
+    expect(() => buildChampion(rawChampion('Gangplank'), [...OVERRIDES, landings('Gangplank', 'R', 't', { DeathsDaughterDamage: { times: 1, label: 'w' } })])).toThrow(/already repeats or has a condition/);
   });
 });
 

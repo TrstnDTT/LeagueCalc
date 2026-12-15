@@ -34,7 +34,7 @@ export function StepChoices({ id, champion, step, index, onChange }: {
         return (
           <fieldset key={hit.id} className="hit-choice">
             <legend>{ability.hits.length > 1 ? words(hit.id) : 'Damage'}</legend>
-            <NumberField label="Times it lands" value={c.repeat ?? null} max={MAX_REPEAT} placeholder={autoRepeat ? 'auto' : '1'}
+            <NumberField label="Times it lands" value={c.repeat ?? null} max={MAX_REPEAT} placeholder={hit.count ? String(hit.count.default) : autoRepeat ? 'auto' : '1'}
               onChange={(v) => set(hit, { repeat: orUndefined(v) })} />
             {p && 'input' in p ? (
               <NumberField label={p.input === 'charge' ? 'Charge %' : 'Travel %'} value={c.at === undefined ? null : Math.round(c.at * 100)}

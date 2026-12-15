@@ -1,0 +1,902 @@
+{
+ "id": "Tristana",
+ "bin": {
+  "Characters/Tristana/Spells/TristanaEAbility/TristanaE": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "PassiveBaseDamage",
+      "values": [
+       30,
+       45,
+       60,
+       75,
+       90,
+       105,
+       120
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PassiveRadius",
+      "values": [
+       300,
+       300,
+       300,
+       300,
+       300,
+       300,
+       300
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ActiveBaseDamage",
+      "values": [
+       35,
+       60,
+       85,
+       110,
+       135,
+       160,
+       185
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ActiveBADRatio",
+      "values": [
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ActiveRadius",
+      "values": [
+       300,
+       300,
+       300,
+       300,
+       300,
+       300,
+       300
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ActiveTowerRadius",
+      "values": [
+       600,
+       600,
+       600,
+       600,
+       600,
+       600,
+       600
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ActiveMaxStacks",
+      "values": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ActiveDuration",
+      "values": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ActivePerStackAmp",
+      "values": [
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25,
+       0.25
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "CritChanceModifier",
+      "values": [
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "APRatio",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "PassiveDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "PassiveBaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.25,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "ActiveDamage": {
+      "mMultiplier": {
+       "mSubparts": [
+        {
+         "mNumber": 1,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mPart1": {
+          "mStat": 8,
+          "mDataValue": "CritChanceModifier",
+          "__type": "StatByNamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mSubparts": [
+           {
+            "mStat": 9,
+            "mCoefficient": 1,
+            "__type": "StatByCoefficientCalculationPart"
+           },
+           {
+            "mNumber": -1,
+            "__type": "NumberCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "SumOfSubPartsCalculationPart"
+      },
+      "mFormulaParts": [
+       {
+        "mDataValue": "ActiveBaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mSubpart": {
+         "mDataValue": "ActiveBADRatio",
+         "__type": "NamedDataValueCalculationPart"
+        },
+        "__type": "StatBySubPartCalculationPart"
+       },
+       {
+        "mDataValue": "APRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "ActiveMaxDamage": {
+      "mMultiplier": {
+       "mSubparts": [
+        {
+         "mNumber": 1,
+         "__type": "NumberCalculationPart"
+        },
+        {
+         "mPart1": {
+          "mDataValue": "ActivePerStackAmp",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "mPart2": {
+          "mDataValue": "ActiveMaxStacks",
+          "__type": "NamedDataValueCalculationPart"
+         },
+         "__type": "ProductOfSubPartsCalculationPart"
+        }
+       ],
+       "__type": "SumOfSubPartsCalculationPart"
+      },
+      "mModifiedGameCalculation": "ActiveDamage",
+      "__type": "GameCalculationModified"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_SignatureSpell",
+     "Trait_AoE"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_TristanaE_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Tristana/Spells/TristanaPassiveAbility/TristanaPassive": {
+   "mSpell": {
+    "mSpellCalculations": {
+     "BonusPassiveRange": {
+      "mFormulaParts": [
+       {
+        "mEndValue": 150,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_TristanaPassive_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Tristana/Spells/TristanaBasicAttack2": {
+   "mSpell": {}
+  },
+  "Characters/Tristana/Spells/TristanaRAbility/TristanaR": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       175,
+       225,
+       275,
+       325,
+       375,
+       425,
+       475
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "KnockbackDistance",
+      "values": [
+       400,
+       600,
+       800,
+       1000,
+       1200,
+       1400,
+       1600
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "KnockbackArea",
+      "values": [
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "StunDuration",
+      "values": [
+       0.25,
+       0.4000000059604645,
+       0.550000011920929,
+       0.699999988079071,
+       0.8500000238418579,
+       1,
+       1.149999976158142
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "APRatio",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "DamageCalc": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mCoefficient": 0.699999988079071,
+        "__type": "StatByCoefficientCalculationPart"
+       },
+       {
+        "mDataValue": "APRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_Ultimate",
+     "Trait_ImmobilizingCCSpell",
+     "Trait_DamageAbility",
+     "Trait_KnockBack"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_TristanaR_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Tristana/Spells/TristanaQAbility/TristanaQ": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "AttackSpeedMod",
+      "values": [
+       0.20000000298023224,
+       0.4000000059604645,
+       0.6000000238418579,
+       0.800000011920929,
+       1,
+       1.2000000476837158,
+       1.399999976158142
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BuffDuration",
+      "values": [
+       7,
+       7,
+       7,
+       7,
+       7,
+       7,
+       7
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellTags": [
+     "Trait_AttackBuff_Duration"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_TristanaQ_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Tristana/Spells/TristanaSkin80Manager": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "GoldToNextForm",
+      "values": [
+       2000,
+       6000,
+       6000,
+       6000,
+       6000,
+       6000,
+       6000
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SecondsOutOfCombatTillTransform",
+      "values": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SecondsOutOfCombatTillEmote",
+      "values": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "WEmpoweredFormDuration",
+      "values": [
+       5,
+       5,
+       5,
+       5,
+       5,
+       5,
+       5
+      ],
+      "__type": "SpellDataValue"
+     }
+    ]
+   }
+  },
+  "Characters/Tristana/Spells/TristanaWAbility/TristanaW": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "BaseDamage",
+      "values": [
+       35,
+       70,
+       105,
+       140,
+       175,
+       210,
+       245
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SlowDuration",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SlowMod",
+      "values": [
+       -0.4000000059604645,
+       -0.4000000059604645,
+       -0.4000000059604645,
+       -0.4000000059604645,
+       -0.4000000059604645,
+       -0.4000000059604645,
+       -0.4000000059604645
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DamageRadius",
+      "values": [
+       350,
+       350,
+       350,
+       350,
+       350,
+       350,
+       350
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ADRatio",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "APRatio",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "LandingDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mStat": 2,
+        "mStatFormula": 2,
+        "mDataValue": "ADRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "APRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "PositiveEffect_MoveBlock",
+     "Trait_PlayerSelectedDashDirection",
+     "Trait_DamageAbility",
+     "Trait_AoE"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_TristanaW_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Tristana/Spells/TristanaCritAttack": {
+   "mSpell": {}
+  },
+  "Characters/Tristana/Spells/TristanaBasicAttack": {
+   "mSpell": {}
+  },
+  "Characters/Tristana/CharacterRecords/Root": {
+   "mCharacterName": "Tristana",
+   "baseHPModifiable": {
+    "baseValue": 640,
+    "__type": "ModifiableFloat"
+   },
+   "hpPerLevelModifiable": {
+    "baseValue": 102,
+    "__type": "ModifiableFloat"
+   },
+   "baseStaticHPRegenModifiable": {
+    "baseValue": 0.800000011920929,
+    "__type": "ModifiableFloat"
+   },
+   "hpRegenPerLevelModifiable": {
+    "baseValue": 0.10000000149011612,
+    "__type": "ModifiableFloat"
+   },
+   "healthBarHeight": 80,
+   "primaryAbilityResource": {
+    "arType": 0,
+    "{726ee5cd}": {
+     "baseValue": 300,
+     "__type": "ModifiableFloat"
+    },
+    "{6216bf7b}": {
+     "baseValue": 32,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 1.440000057220459,
+     "__type": "ModifiableFloat"
+    },
+    "{3a509002}": {
+     "baseValue": 0.09000000357627869,
+     "__type": "ModifiableFloat"
+    },
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "baseDamageModifiable": {
+    "baseValue": 60,
+    "__type": "ModifiableFloat"
+   },
+   "damagePerLevelModifiable": {
+    "baseValue": 3.4000000953674316,
+    "__type": "ModifiableFloat"
+   },
+   "baseArmorModifiable": {
+    "baseValue": 30,
+    "__type": "ModifiableFloat"
+   },
+   "armorPerLevelModifiable": {
+    "baseValue": 4,
+    "__type": "ModifiableFloat"
+   },
+   "baseMR": {
+    "baseValue": 33,
+    "__type": "ModifiableFloat"
+   },
+   "mrPerLevel": {
+    "baseValue": 1.100000023841858,
+    "__type": "ModifiableFloat"
+   },
+   "critDamageMultiplier": 2,
+   "baseMoveSpeedModifiable": {
+    "baseValue": 325,
+    "__type": "ModifiableFloat"
+   },
+   "attackRangeModifiable": {
+    "baseValue": 550,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedModifiable": {
+    "baseValue": 0.656000018119812,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedRatioModifiable": {
+    "baseValue": 0.6940000057220459,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedPerLevelModifiable": {
+    "baseValue": 1.5,
+    "__type": "ModifiableFloat"
+   },
+   "acquisitionRange": 800,
+   "basicAttack": {
+    "mAttackDelayCastOffsetPercent": -0.15199999511241913,
+    "mAttackProbability": 0.8500000238418579,
+    "__type": "AttackSlotData"
+   },
+   "extraAttacks": [
+    {
+     "mAttackProbability": 0.15000000596046448,
+     "mAttackName": "TristanaBasicAttack2",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "critAttacks": [
+    {
+     "mAttackDelayCastOffsetPercent": -0.15199336409568787,
+     "mAttackName": "TristanaCritAttack",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "spellNames": [
+    "TristanaQAbility/TristanaQ",
+    "TristanaWAbility/TristanaW",
+    "TristanaEAbility/TristanaE",
+    "TristanaRAbility/TristanaR"
+   ],
+   "spells": [
+    "Characters/Tristana/Spells/TristanaQAbility/TristanaQ",
+    "Characters/Tristana/Spells/TristanaWAbility/TristanaW",
+    "Characters/Tristana/Spells/TristanaEAbility/TristanaE",
+    "Characters/Tristana/Spells/TristanaRAbility/TristanaR"
+   ],
+   "mAbilities": [
+    "Characters/Tristana/Spells/TristanaQAbility",
+    "Characters/Tristana/Spells/TristanaWAbility",
+    "Characters/Tristana/Spells/TristanaEAbility",
+    "Characters/Tristana/Spells/TristanaRAbility",
+    "Characters/Tristana/Spells/TristanaPassiveAbility"
+   ],
+   "passiveName": "game_character_passiveName_Tristana",
+   "passiveLuaName": "",
+   "passiveToolTip": "game_character_passiveDescription_Tristana",
+   "passiveSpell": "TristanaPassive",
+   "passive1IconName": "assets/characters/tristana/hud/icons2d/tristana_passive.dds",
+   "name": "game_character_displayname_Tristana",
+   "mUseCCAnimations": true,
+   "selectionHeight": 110,
+   "selectionRadius": 100,
+   "pathfindingCollisionRadius": 30,
+   "overrideGameplayCollisionRadius": 55,
+   "{eb74898c}": 0.17000000178813934,
+   "unitTagsString": "Champion",
+   "mEducationToolData": {
+    "firstItem": 1055,
+    "skillOrder": 2,
+    "__type": "ToolEducationData"
+   },
+   "mAbilitySlotCC": [
+    0,
+    14,
+    0,
+    7
+   ],
+   "characterToolData": {
+    "spellData": [
+     {
+      "desc": "Tristana loads a massive cannonball into her weapon and fires it at an enemy unit. This deals damage and knocks the target back.",
+      "displayName": "Buster Shot",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "Tristana loads a massive cannonball into her weapon and fires it at an enemy unit. This deals damage and knocks the target back.",
+      "displayName": "Buster Shot",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "Tristana loads a massive cannonball into her weapon and fires it at an enemy unit. This deals damage and knocks the target back.",
+      "displayName": "Buster Shot",
+      "__type": "ToolSpellDesc"
+     },
+     {
+      "desc": "Tristana loads a massive cannonball into her weapon and fires it at an enemy unit. This deals damage and knocks the target back.",
+      "displayName": "Buster Shot",
+      "__type": "ToolSpellDesc"
+     }
+    ],
+    "mapAIPresence": {
+     "0": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "3": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "4": {
+      "{ca762bfc}": true,
+      "{b75b2ab8}": true,
+      "{b66d0e47}": true,
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     },
+     "5": {
+      "{6175bb7b}": true,
+      "__type": "ToolAiPresence"
+     }
+    },
+    "passiveData": [
+     {
+      "name": "game_character_passiveName_Tristana",
+      "__type": "ToolPassiveData"
+     }
+    ],
+    "searchTags": "marksman",
+    "searchTagsSecondary": "assassin",
+    "{d1df3c3f}": "marksman",
+    "{f693457b}": "assassin",
+    "championId": 18,
+    "roles": "ATTACKER",
+    "magicRank": 5,
+    "difficultyRank": 4,
+    "description": "game_character_description_Tristana",
+    "defenseRank": 3,
+    "classification": "Deadly",
+    "ChasingAttackRangePercent": 0.800000011920929,
+    "botEnabled": true,
+    "botEnabledMM": true,
+    "attackRank": 9,
+    "__type": "CharacterToolData"
+   },
+   "platformEnabled": true,
+   "purchaseIdentities": [
+    "Ranged"
+   ],
+   "mPreferredPerkStyle": "Perks/Styles/Precision",
+   "mCharacterPassiveSpell": "Characters/Tristana/Spells/TristanaPassiveAbility/TristanaPassive",
+   "mCharacterPassiveBuffs": [
+    {
+     "mParentPassiveBuff": "Characters/Tristana/Spells/TristanaPassiveAbility/TristanaPassive",
+     "__type": "CharacterPassiveData"
+    },
+    {
+     "mParentPassiveBuff": "Characters/Tristana/Spells/SkinProxy",
+     "__type": "CharacterPassiveData"
+    },
+    {
+     "mParentPassiveBuff": "Characters/Tristana/Spells/TristanaSkin80Manager",
+     "SkinFilter": {
+      "skinIds": [
+       80,
+       79
+      ],
+      "__type": "SkinFilterData"
+     },
+     "__type": "CharacterPassiveData"
+    }
+   ],
+   "{c5c48b41}": 1,
+   "__type": "CharacterRecord"
+  }
+ },
+ "rcp": {
+  "id": 18,
+  "name": "Tristana",
+  "alias": "Tristana",
+  "passive": {
+   "name": "Draw a Bead",
+   "description": "Increases Tristana's Attack Range as she levels."
+  },
+  "spells": [
+   {
+    "spellKey": "q",
+    "name": "Rapid Fire",
+    "dynamicDescription": "Tristana goes full-auto, gaining <attackSpeed>@AttackSpeedMod*100@% Attack Speed</attackSpeed> for @BuffDuration@ seconds.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "w",
+    "name": "Rocket Jump",
+    "dynamicDescription": "Tristana launches herself, dealing <magicDamage>@LandingDamage@ magic damage</magicDamage> and <status>Slowing</status> by @SlowMod*-100@% for @SlowDuration@ seconds upon landing.<br><br>Champion takedowns and max stack <spellName>Explosive Charge</spellName> detonations on champions refresh this Ability's Cooldown.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "e",
+    "name": "Explosive Charge",
+    "dynamicDescription": "<spellPassive>Passive: </spellPassive>Tristana's Attacks that kill enemies deal <magicDamage>@PassiveDamage@ magic damage</magicDamage> to surrounding enemies.<br><br><spellActive>Active:</spellActive> Tristana attaches a bomb to an enemy or turret that deals <physicalDamage>@ActiveDamage@ physical damage</physicalDamage> to surrounding enemies after @ActiveDuration@ seconds. The damage is increased by @ActivePerStackAmp*100@% each time Tristana hits an Attack or Ability (max 4 stacks).<br><br>At @ActiveMaxStacks@ stacks, the bomb explodes immediately (max <physicalDamage>@ActiveMaxDamage@ physical damage</physicalDamage>).@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "r",
+    "name": "Buster Shot",
+    "dynamicDescription": "Tristana fires a massive cannonball, dealing <magicDamage>@DamageCalc@ magic damage</magicDamage> to the target, <status>Knocking Back</status> and <status>Stunning</status> them and surrounding enemies for @StunDuration@ seconds.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   }
+  ]
+ },
+ "strings": {
+  "spell_tristanapassive_tooltip": "Tristana's Attack Range and the range of <spellName>{{Spell_TristanaE_Name}}</spellName> and <spellName>{{Spell_TristanaR_Name}}</spellName> are increased by @BonusPassiveRange@.",
+  "spell_tristanar_name": "Buster Shot",
+  "spell_tristanae_name": "Explosive Charge"
+ }
+}

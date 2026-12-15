@@ -11,17 +11,17 @@ Each ability is split into hits from its tooltip wording (src/data/cdragon/struc
 | | Champions |
 |---|---|
 | Resolve automatically | 38 |
-| Already covered with overrides/handlers | 67 (Aatrox, Akali, Ambessa, Anivia, Azir, Belveth, Brand, Caitlyn, Darius, Draven, Ekko, Ezreal, Fiddlesticks, Fizz, Garen, Gragas, Ivern, Jax, Jinx, Leblanc, Lillia, Lucian, Lulu, Lux, Malphite, Malzahar, MasterYi, MissFortune, MonkeyKing, Mordekaiser, Nautilus, Nilah, Nocturne, Nunu, Pantheon, Poppy, Qiyana, Quinn, Rammus, Renata, Rengar, Rumble, Samira, Sejuani, Senna, Shaco, Shen, Singed, Sivir, Skarner, Sona, Swain, Sylas, TahmKench, Taliyah, Talon, TwistedFate, Velkoz, Vex, Vi, Viego, Viktor, Volibear, XinZhao, Zeri, Ziggs, Zoe) |
-| Need overrides or handlers | 68 |
+| Already covered with overrides/handlers | 72 (Aatrox, Akali, Ambessa, Anivia, Azir, Belveth, Brand, Caitlyn, Darius, Draven, Ekko, Ezreal, Fiddlesticks, Fizz, Gangplank, Garen, Gragas, Graves, Gwen, Ivern, Jax, Jinx, Leblanc, Lillia, Lucian, Lulu, Lux, Malphite, Malzahar, MasterYi, MissFortune, MonkeyKing, Mordekaiser, Nautilus, Nilah, Nocturne, Nunu, Pantheon, Poppy, Qiyana, Quinn, Rammus, Renata, Rengar, Rumble, Samira, Sejuani, Senna, Shaco, Shen, Singed, Sivir, Skarner, Sona, Swain, Sylas, TahmKench, Taliyah, Talon, Tristana, TwistedFate, Twitch, Velkoz, Vex, Vi, Viego, Viktor, Volibear, XinZhao, Zeri, Ziggs, Zoe) |
+| Need overrides or handlers | 63 |
 | Total | 173 |
 
 Blocking issues by kind, across champions that need work:
 
 | Kind | Issues |
 |---|---|
-| several hits | 43 |
+| several hits | 37 |
 | formula part | 25 |
-| missing hit | 22 |
+| missing hit | 18 |
 | no damage type | 11 |
 | ranks | 11 |
 | percent value | 9 |
@@ -88,7 +88,7 @@ Blocking issues by kind, across champions that need work:
 | 29 | **unknown** | 1: Pyke | 6 | Pyke |
 | 31 | **unknown** | – | 3 | Urgot |
 
-## Champions that need work (68, least work first)
+## Champions that need work (63, least work first)
 
 Blocking = must be fixed before the champion can be shipped. Hints = likely needs a handler but does not stop the build.
 
@@ -113,11 +113,9 @@ Blocking = must be fixed before the champion can be shipped. Hints = likely need
 | Rell | 1 | 0 | **W** missing hit: FlipDamage: Mount Up, the other W form |
 | Seraphine | 1 | 0 | **Q** missing hit: TotalEmpoweredDamage: damage increase by the target's missing health |
 | Thresh | 1 | 0 | **E** formula part: BuffCounterByCoefficientCalculationPart |
-| Tristana | 1 | 0 | **E** several hits: ActiveDamage after PassiveDamage: no condition or "per second" wording |
 | Xayah | 1 | 0 | **Q** several hits: MultiHitDamage after TotalDamage: no condition or "per second" wording |
 | Zac | 1 | 0 | **Q** missing hit: MaxDamageTooltip: the empowered next attack deals TotalDamage again |
 | Bard | 1 | 1 | **P** several hits: TooltipChimeDamageCheckpoint after MeepDamageNoChime + DamagePerCheckpoint: no condition or "per second" wording<br>**P** runtime value: tooltip shows a value the game computes (@fN@), often hit count or stacks |
-| Graves | 1 | 1 | **P** ability crit: CritDamageMult (ability crits not modeled)<br>**P** several hits: MultiBulletDamage after SingleBulletDamage: no condition or "per second" wording |
 | Kennen | 1 | 1 | **W** ability crit: TotalDamagePassiveCrit (ability crits not modeled)<br>**W** several hits: TotalDamageActive after TotalDamagePassive: no condition or "per second" wording |
 | Syndra | 1 | 1 | **W** missing hit: PassiveBonusDamage: Splinters of Wrath true damage (a share of ThrowDamage); the hit reads the tooltip-only percent as damage<br>**W** runtime value: tooltip shows a value the game computes (@fN@), often hit count or stacks |
 | Akshan | 2 | 0 | **W** no damage type: formula(s) SecondAutoDamage but no damage tag in the tooltip<br>**E** stat code: unknown code 4 |
@@ -126,7 +124,6 @@ Blocking = must be fixed before the champion can be shipped. Hints = likely need
 | Corki | 2 | 0 | **P** percent value: @AttackConversion*100@% in "@AttackConversion*100@% bonus true damage"<br>**P** several hits: BasicAttackTOOLTIP; CriticalStrikeTOOLTIP after AttackConversion: no condition or "per second" wording |
 | Elise | 2 | 0 | **R** ranks: 4 ranks instead of 3<br>**R** no damage type: formula(s) SpiderlingTotalDamage but no damage tag in the tooltip |
 | Galio | 2 | 0 | **Q** several hits: PercentSuperQDamageTT after QMissileDamage: no condition or "per second" wording<br>**E** several hits: PVEDamage after TotalDamage: no condition or "per second" wording |
-| Gangplank | 2 | 0 | **R** missing hit: TotalDamageTooltip: all waves on one target; the hit counts one wave, needs a wave count<br>**R** several hits: DeathsDaughterDamage after OneWaveDamage: no condition or "per second" wording |
 | Illaoi | 2 | 0 | **Q** percent value: @TentacleDamageAmp*100@% in "@TentacleDamageAmp*100@%"<br>**Q** several hits: TentacleDamageTotal after TentacleDamageAmp: no condition or "per second" wording |
 | Irelia | 2 | 0 | **R** several hits: ZoneDamage after MissileDamage: no condition or "per second" wording<br>**P** formula part: {b22609db} |
 | Janna | 2 | 0 | **W** stat code: unknown code 7<br>**P** stat code: unknown code 7 |
@@ -146,14 +143,12 @@ Blocking = must be fixed before the champion can be shipped. Hints = likely need
 | Aphelios | 2 | 2 | **R** missing hit: InfernumRBonusDamage: bonus damage when Infernum is the main weapon (tooltip include picked at runtime, @f1@)<br>**R** ability crit: CritDamageModCalc (ability crits not modeled)<br>**R** runtime value: tooltip shows a value the game computes (@fN@), often hit count or stacks<br>**P** formula part: BuffCounterByNamedDataValueCalculationPart |
 | DrMundo | 3 | 0 | **E** missing hit: MaxDamageAmpTooltip: damage increase by Mundo's own missing health<br>**W** scaled value: @DamagePerTick*4@ in "@DamagePerTick*4@ magic damage"<br>**W** several hits: TotalDamage after DamagePerTick: no condition or "per second" wording |
 | Gnar | 3 | 0 | **Q** missing hit: MegaTotalDamage: Mega Gnar form<br>**W** missing hit: MegaTotalDamage: Mega Gnar form<br>**E** missing hit: MegaTotalDamage: Mega Gnar form |
-| Gwen | 3 | 0 | **Q** missing hit: MaxDamage: one extra snip per stack (up to 4); needs a stack count<br>**Q** several hits: FinalSwipeDamage after MiniSwipeDamage: no condition or "per second" wording<br>**R** several hits: TotalDamage3; TotalDamage5 after TotalDamage: no condition or "per second" wording |
 | Heimerdinger | 3 | 0 | **Q** no damage type: formula(s) Damage, DamageBeam but no damage tag in the tooltip<br>**W** several hits: TotalDamage after Damage: no condition or "per second" wording<br>**R** several hits: QUltDamageBeam; WUltDamage; WUltTotalDamage; EUltDamage after QUltDamage: no condition or "per second" wording |
 | Hwei | 3 | 0 | **Q** several hits: Tooltip_QWDamage; Tooltip_QWBonusDamage; Tooltip_QEDamage after Tooltip_QQDamage + Tooltip_QQBonusDamage: no condition or "per second" wording<br>**E** several hits: Tooltip_EWDamage; Tooltip_EEDamage after Tooltip_EQDamage: no condition or "per second" wording<br>**R** several hits: Damage after DamageOverTime: no condition or "per second" wording |
 | Kindred | 3 | 0 | **W** formula part: BuffCounterByNamedDataValueCalculationPart<br>**E** formula part: BuffCounterByCoefficientCalculationPart<br>**P** formula part: BuffCounterByCoefficientCalculationPart |
 | Locke | 3 | 0 | **Q** several hits: NailDamage after MissileDamage: no condition or "per second" wording<br>**E** several hits: DashDamage after OnHitDamage: no condition or "per second" wording<br>**P** formula part: {ee18a47b} |
 | Naafiri | 3 | 0 | **Q** several hits: TotalBleedDamage after TotalDamageFirstCast: no condition or "per second" wording<br>**E** several hits: TotalDamageSecondSlash after TotalDamageFirstSlash: no condition or "per second" wording<br>**R** blocked: spell record NaafiriWAbility/Naafiriw not found (hashed or renamed) |
 | Ryze | 3 | 0 | **Q** formula part: AbilityResourceByCoefficientCalculationPart<br>**W** formula part: AbilityResourceByCoefficientCalculationPart<br>**E** formula part: AbilityResourceByCoefficientCalculationPart |
-| Twitch | 3 | 0 | **P** missing hit: DamagePerSecondMax: stacks up to 6; needs a stack count<br>**P** missing hit: DamageMaxTotal: stacks up to 6; needs a stack count<br>**E** several hits: MagicDamagePerStack after BaseDamage: no condition or "per second" wording |
 | Yuumi | 3 | 0 | **R** missing hit: TotalSingleTargetDamage: all waves on one target; the hit counts one wave, needs a wave count<br>**Q** ranks: 6 ranks instead of 5<br>**Q** several hits: OnHitDamageCalc after TotalMissileDamage: no condition or "per second" wording |
 | Zaahen | 3 | 0 | **Q** several hits: SecondHitDamage after InitialDamage: no condition or "per second" wording<br>**W** several hits: SecondaryDamage after InitialDamage: no condition or "per second" wording<br>**P** formula part: {ee18a47b} |
 | AurelionSol | 3 | 1 | **Q** formula part: BuffCounterByNamedDataValueCalculationPart<br>**R** several hits: R2Damage; ShockwaveDamage after MaxDamageTooltip: no condition or "per second" wording<br>**P** formula part: BuffCounterByNamedDataValueCalculationPart<br>**P** runtime value: tooltip shows a value the game computes (@fN@), often hit count or stacks |

@@ -62,6 +62,8 @@ export interface AbilityHit {
    * (ComboInput.dotWindow) times ticksPerSecond, capped by the data value durationValue (seconds) when there is one.
    */
   repeat?: { ticksPerSecond: number; tickRateFromData: boolean; durationValue?: string };
+  /** Lands this many times per cast unless the step sets a count (Graves P bullets, Gangplank R waves). Not with repeat. */
+  count?: { default: number; label: string };
   /** Lands only if this holds (e.g. "the enemy is Poisoned"). */
   condition?: { label: string; default: boolean };
   /** True once the hit's numbers are checked in game (practice tool). Absent = unverified. */

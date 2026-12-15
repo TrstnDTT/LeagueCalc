@@ -3,7 +3,7 @@
 // Entries read numbers from the ability's own data values, so they stay correct across patches,
 // and throw if the data no longer looks the way they expect.
 import type { AbilityKey } from '../engine/types.ts';
-import { AdapterError, type AdaptedChampion, type DraftEffect, type DraftHit } from './cdragon/adapter.ts';
+import { AdapterError, effectsFromTooltip, type AdaptedChampion, type DraftEffect, type DraftHit } from './cdragon/adapter.ts';
 
 export interface Override {
   champion: string;
@@ -96,6 +96,35 @@ export function separateHits(champion: string, key: AbilityKey, why: string, how
           if (h.isDefault) target.defaultVariant = rename(hit.defaultVariant ?? hit.variants[0].id);
           ab.hits = ab.hits.filter((x) => x !== hit);
         }
+      }
+    },
+  };
+}
+
+/**
+ * Hits that land a fixed number of times per cast, each landing its own damage instance (Graves P bullets, Gangplank R waves). times is a number from the tooltip
+ * text, or the name of a data value that must be the same at every rank. The step's "times it lands" still overrides it.
+ * Also classifies an unclear hit (a count says how it lands). Throws if the hit is gone, already repeats or has a condition.
+ */
+export function landings(champion: string, key: AbilityKey, why: string, hits: Record<string, { times: number | string; label: string }>): Override {
+  return {
+    champion,
+    why: `${key}: ${why}`,
+    apply(a) {
+      const fail = (msg: string) => new AdapterError(`override ${champion} ${key}: ${msg}; revisit src/data/overrides.ts`);
+      for (const [id, { times, label }] of Object.entries(hits)) {
+        const hit = a.champion.abilities[key].hits.find((x) => x.id === id);
+        if (!hit) throw fail(`hit ${id} not found`);
+        if (hit.repeat || hit.count || hit.condition) throw fail(`hit ${id} already repeats or has a condition`);
+        let n = times;
+        if (typeof n === 'string') {
+          const v = value(a, key, n);
+          if (v.some((x) => x !== v[0])) throw fail(`${n} differs by rank (${v.join('/')})`);
+          n = v[0];
+        }
+        if (!Number.isInteger(n) || n < 0) throw fail(`count for ${id} must be a whole number >= 0, got ${n}`);
+        delete hit.unclear;
+        hit.count = { default: n, label };
       }
     },
   };
@@ -196,8 +225,7 @@ export const OVERRIDES: Override[] = [
   notDamage('Yunara', 'R', 'the upgraded W laser damage, which her W tooltip shows.', ['Calc_RW_Damage']),
 
   // Patch 16.24 batch: the champions whose only blockers were "several hits". From the tooltip wording; none checked in game.
-  // Left out: Tristana E (max damage grouped with the on-kill splash) and Twitch E (per-stack hits, max grouped with the base) need a stack handler;
-  // Graves P needs a bullet count (repeat is per second only).
+  // Tristana E, Twitch E and Graves P are under "Landing counts and stacks" below.
   {
     champion: 'Sona',
     why: 'Q: Melody gives allied champions the on-hit damage ("granting allied champions an additional …"); the adapter reads "additional" as a condition, met by default. Ally damage is not Sona\'s (like Ivern W).',
@@ -331,8 +359,65 @@ export const OVERRIDES: Override[] = [
     FalloffDamage: { ignore: 'cone behind the first enemy' },
   }),
 
+  // Landing counts and stacks (2026-12-15). From the tooltip wording and formulas; none checked in game.
+  landings('Graves', 'P', 'each Attack fires 4 bullets: the first deals SingleBulletDamage, each other one MultiBulletDamage. All 4 hit a target in close range.', {
+    MultiBulletDamage: { times: 3, label: 'more bullets hit (4 per Attack)' },
+  }),
+  separateHits('Gangplank', 'R', "Death's Daughter is a shop upgrade (Parrrley).", { DeathsDaughterDamage: { when: "Death's Daughter upgrade bought" } }),
+  landings('Gangplank', 'R', 'every wave can hit the target (TotalDamageTooltip = OneWaveDamage x TotalWavesTooltip).', {
+    OneWaveDamage: { times: 'TotalWavesTooltip', label: 'waves hit (without the Fire at Will upgrade)' },
+  }),
+  separateHits('Gwen', 'Q', 'the final snip comes on every cast.', { FinalSwipeDamage: { always: true } }),
+  landings('Gwen', 'Q', 'one snip plus one per stack consumed (max 4); MaxDamage counts 5 small snips.', {
+    MiniSwipeDamage: { times: 5, label: 'small snips (1 + 4 stacks)' },
+  }),
+  separateHits('Gwen', 'R', 'each step is one cast: the first fires 1 needle, the second 3, the third 5. Default: 5 needles (strongest-default rule).', {
+    TotalDamage3: { versionOf: 'TotalDamage' },
+    TotalDamage5: { versionOf: 'TotalDamage', isDefault: true },
+  }),
+  {
+    champion: 'Tristana',
+    why: 'E: the passive splash (PassiveDamage) hits other enemies on a kill, but the adapter made it a version of the bomb\'s max damage. The bomb grows 25% per stack up to ActiveMaxDamage at 4 stacks: versions base (no stacks) and ActiveMaxDamage (default, strongest).',
+    apply(a) {
+      const max = hitOf(a, 'E', 'ActiveMaxDamage');
+      const bomb = hitOf(a, 'E', 'ActiveDamage');
+      if (bomb === max || bomb.variants.length !== 1) throw new AdapterError('override Tristana E: the bomb hit changed shape; revisit src/data/overrides.ts');
+      remove(a, 'E', 'PassiveDamage');
+      delete bomb.unclear;
+      bomb.variants.push(...max.variants.filter((v) => v.effects.some((e) => e.id === 'ActiveMaxDamage')).map((v) => ({ ...v, id: 'ActiveMaxDamage' })));
+      bomb.defaultVariant = 'ActiveMaxDamage';
+      a.champion.abilities.E.hits = a.champion.abilities.E.hits.filter((h) => h !== max);
+    },
+  },
+  {
+    champion: 'Twitch',
+    why: 'E is one damage instance: BaseDamage plus PhysicalDamagePerStack and MagicDamagePerStack per Deadly Venom stack (max 6). The adapter made each max total its own version and the per-stack parts separate hits. Now: versions base (no stacks) and max (MaxPhysicalDamage + MaxMagicDamage, 6 stacks, default).',
+    apply(a) {
+      // shortcut: no stack count between 0 and 6; a count of separate landings would give Black Cleaver 6 extra stacks per cast.
+      const hit = hitOf(a, 'E', 'BaseDamage');
+      const phys = hitOf(a, 'E', 'MaxPhysicalDamage'), magic = hitOf(a, 'E', 'MaxMagicDamage');
+      if (phys !== hit || magic !== hit) throw new AdapterError('override Twitch E: the max totals are no longer versions of BaseDamage; revisit src/data/overrides.ts');
+      const max = [effect(a, 'E', 'MaxPhysicalDamage'), effect(a, 'E', 'MaxMagicDamage')];
+      hit.variants = [hit.variants[0], { id: 'max', effects: max }];
+      hit.defaultVariant = 'max';
+      remove(a, 'E', 'PhysicalDamagePerStack');
+      remove(a, 'E', 'MagicDamagePerStack');
+    },
+  },
+  {
+    champion: 'Twitch',
+    why: 'P: Deadly Venom stacks up to 6 times; DamagePerSecondMax is the damage per second at 6 stacks. Versions: base (1 stack) and DamagePerSecondMax (default, strongest).',
+    apply(a) {
+      const hit = hitOf(a, 'P', 'DamagePerSecond');
+      if (hit.variants.length !== 1) throw new AdapterError('override Twitch P: the hit changed shape; revisit src/data/overrides.ts');
+      const effects = effectsFromTooltip('<trueDamage>@DamagePerSecondMax@</trueDamage>', a.spells.P);
+      hit.variants.push({ id: 'DamagePerSecondMax', effects });
+      hit.defaultVariant = 'DamagePerSecondMax';
+    },
+  },
+
   // 2026-12-15 batch: champions whose only blocker was "several hits". From the tooltip wording; none checked in game.
-  // Left out: Bard P (chime count), Graves P (bullet count), Tristana E (bomb stacks).
+  // Left out: Bard P (chime count).
   separateHits('Brand', 'P', 'the Blaze detonation needs 3 stacks.', { ExplosionDamage: { when: 'the target reaches 3 Blaze stacks' } }),
   separateHits('Caitlyn', 'P', 'the further Headshot damage needs Yordle Snap Trap on the target.', { 'spell.CaitlynW:HeadshotBonusDamage': { when: 'the target was hit by Yordle Snap Trap' } }),
   separateHits('Fiddlesticks', 'W', '"plus … at the end" of the channel.', { PercentForTooltip: { always: true } }),
@@ -373,14 +458,14 @@ export const OVERRIDES: Override[] = [
   unusedFormulas('Fiora', 'P', { RDamageTotal: { ignore: 'Fiora R\'s hit uses it' } }),
   unusedFormulas('Galio', 'Q', { SuperQMonsterMaxDamageTotal: MINION }),
   unusedFormulas('Galio', 'W', { MagicDamageReduction: { ignore: 'damage Galio takes less of' }, PhysicalDamageReduction: { ignore: 'damage Galio takes less of' } }),
-  unusedFormulas('Gangplank', 'R', { TotalDamageTooltip: { missing: 'all waves on one target; the hit counts one wave, needs a wave count' } }),
+  unusedFormulas('Gangplank', 'R', { TotalDamageTooltip: TOTAL }),
   unusedFormulas('Garen', 'E', { CriticalDamage: { crit: 'spins can crit' } }),
   unusedFormulas('Gnar', 'Q', { MegaTotalDamage: { missing: 'Mega Gnar form' } }),
   unusedFormulas('Gnar', 'W', { MegaTotalDamage: { missing: 'Mega Gnar form' } }),
   unusedFormulas('Gnar', 'E', { MegaTotalDamage: { missing: 'Mega Gnar form' } }),
   unusedFormulas('Gragas', 'W', { DamageReduction: { ignore: 'damage Gragas takes less of' } }),
   unusedFormulas('Graves', 'P', { CritDamageMult: { crit: 'shells can crit' } }),
-  unusedFormulas('Gwen', 'Q', { MaxDamage: { missing: 'one extra snip per stack (up to 4); needs a stack count' } }),
+  unusedFormulas('Gwen', 'Q', { MaxDamage: TOTAL }),
   unusedFormulas('Gwen', 'R', { MaxDamage: TOTAL }),
   unusedFormulas('Gwen', 'P', { MonsterDamageCap: MINION, ExecuteDamage: NOT_IN_TOOLTIP }),
   unusedFormulas('Hecarim', 'Q', { MinionDamage: MINION, RampageBonusDamagePerc: { missing: 'damage increase per stack from earlier Q hits; needs a stack count' } }),
@@ -442,10 +527,7 @@ export const OVERRIDES: Override[] = [
   unusedFormulas('Taliyah', 'Q', { MaxDamageTooltip: TOTAL, TotalBonusFlatMonsterDamage: MINION }),
   unusedFormulas('Taliyah', 'E', { MaxDetonationDamageTooltip: TOTAL }),
   unusedFormulas('TwistedFate', 'W', { ttBlueDamage: TOTAL, ttRedDamage: TOTAL, ttGoldDamage: TOTAL }),
-  unusedFormulas('Twitch', 'P', {
-    DamagePerSecondMax: { missing: 'stacks up to 6; needs a stack count' },
-    DamageMaxTotal: { missing: 'stacks up to 6; needs a stack count' },
-  }),
+  unusedFormulas('Twitch', 'P', { DamageMaxTotal: TOTAL, DamagePerSecondMax: { ignore: 'the 6-stack version; the Twitch P override above adds it (this check runs before overrides)' } }),
   unusedFormulas('Vi', 'R', { SecondaryTargetDamage: OTHERS }),
   unusedFormulas('Viego', 'Q', { HealthCritDamage: { crit: 'the on-hit can crit' } }),
   unusedFormulas('Volibear', 'E', { CalculatedDamage: TOTAL, MonsterDamageCap: MINION }),

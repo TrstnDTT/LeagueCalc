@@ -1,0 +1,1204 @@
+{
+ "id": "Gwen",
+ "bin": {
+  "Characters/Gwen/Spells/GwenQAbility/GwenQ": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "InitialArcLength",
+      "values": [
+       475,
+       475,
+       475,
+       475,
+       475,
+       475,
+       475
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SwipeDamageBase",
+      "values": [
+       35,
+       60,
+       85,
+       110,
+       135,
+       160,
+       185
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MiniDamageRatio",
+      "values": [
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "APRatio",
+      "values": [
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355,
+       0.3499999940395355
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BuffDuration",
+      "values": [
+       6,
+       6,
+       6,
+       6,
+       6,
+       6,
+       6
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MiniSwipeBaseDamage",
+      "values": [
+       6,
+       10,
+       14,
+       18,
+       22,
+       26,
+       30
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "TrueDamageConversion",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ExecuteBonus",
+      "values": [
+       1000,
+       1000,
+       1000,
+       1000,
+       1000,
+       1000,
+       1000
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MinionMod",
+      "values": [
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929,
+       0.800000011920929
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ExecuteThreshold",
+      "values": [
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224,
+       0.20000000298023224
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "MiniSwipeAPRatio",
+      "values": [
+       0.05000000074505806,
+       0.05000000074505806,
+       0.05000000074505806,
+       0.05000000074505806,
+       0.05000000074505806,
+       0.05000000074505806,
+       0.05000000074505806
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "FinalSwipeDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "SwipeDamageBase",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "APRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MiniSwipeDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "MiniSwipeBaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mDataValue": "MiniSwipeAPRatio",
+        "__type": "StatByNamedDataValueCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MaxDamage": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mExpandedTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mSubparts": [
+         {
+          "mSubparts": [
+           {
+            "mDataValue": "SwipeDamageBase",
+            "__type": "NamedDataValueCalculationPart"
+           },
+           {
+            "mDataValue": "APRatio",
+            "__type": "StatByNamedDataValueCalculationPart"
+           }
+          ],
+          "__type": "SumOfSubPartsCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mDataValue": "MiniSwipeAPRatio",
+           "__type": "StatByNamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mNumber": 5,
+           "__type": "NumberCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         },
+         {
+          "mPart1": {
+           "mDataValue": "MiniSwipeBaseDamage",
+           "__type": "NamedDataValueCalculationPart"
+          },
+          "mPart2": {
+           "mNumber": 5,
+           "__type": "NumberCalculationPart"
+          },
+          "__type": "ProductOfSubPartsCalculationPart"
+         }
+        ],
+        "__type": "SumOfSubPartsCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_DamageAbility",
+     "Trait_SignatureSpell",
+     "Trait_Target_Directional",
+     "Trait_Melee_SmallWindup",
+     "Trait_AoE"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GwenQ_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Gwen/Spells/GwenQAbility/GwenQStacker": {
+   "mSpell": {}
+  },
+  "Characters/Gwen/Spells/GwenWAbility/GwenW": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "ZONE_VARS",
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ZoneDuration",
+      "values": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ZoneRadius",
+      "values": [
+       370,
+       370,
+       370,
+       370,
+       370,
+       370,
+       370
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ZonePullSpeed",
+      "values": [
+       2000,
+       2000,
+       2000,
+       2000,
+       2000,
+       2000,
+       2000
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "PullOffset",
+      "values": [
+       75,
+       75,
+       75,
+       75,
+       75,
+       75,
+       75
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "ZoneWallOffset",
+      "values": [
+       -100,
+       -100,
+       -100,
+       -100,
+       -100,
+       -100,
+       -100
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "NewDashCooldown",
+      "values": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "RecastDelay",
+      "values": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BaseResists",
+      "values": [
+       20,
+       22,
+       24,
+       26,
+       28,
+       30,
+       32
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DashTargetForgiveness",
+      "values": [
+       125,
+       125,
+       125,
+       125,
+       125,
+       125,
+       125
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalResists": {
+      "mSimpleTooltipCalculationDisplay": 6,
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseResists",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.07000000029802322,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_Immune",
+     "Trait_Untargetable"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GwenW_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Gwen/Spells/GwenWAbility/GwenWRecast": {
+   "mSpell": {
+    "mSpellTags": [
+     "Trait_FreeRecast"
+    ]
+   }
+  },
+  "Characters/Gwen/Spells/GwenEAbility/GwenEEmpoweredAttack": {
+   "mSpell": {}
+  },
+  "Characters/Gwen/Spells/GwenEAbility/GwenEEmpoweredAttack_RResetCannotCancel": {
+   "mSpell": {}
+  },
+  "Characters/Gwen/Spells/GwenEAbility/GwenEAttackBuff": {
+   "mSpell": {}
+  },
+  "Characters/Gwen/Spells/GwenEAbility/GwenE": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "DashRange",
+      "values": [
+       350,
+       350,
+       350,
+       350,
+       350,
+       350,
+       350
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "DashSpeed",
+      "values": [
+       800,
+       800,
+       800,
+       800,
+       800,
+       800,
+       800
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "WallCheatDistance",
+      "values": [
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BuffDuration",
+      "values": [
+       4,
+       4,
+       4,
+       4,
+       4,
+       4,
+       4
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BaseAttackSpeed",
+      "values": [
+       17.5,
+       30,
+       42.5,
+       55,
+       67.5,
+       80,
+       92.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "CDRefund",
+      "values": [
+       0.15000000596046448,
+       0.25,
+       0.3499999940395355,
+       0.44999998807907104,
+       0.550000011920929,
+       0.6499999761581421,
+       0.75
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BonusAttackRange",
+      "values": [
+       75,
+       75,
+       75,
+       75,
+       75,
+       75,
+       75
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BaseDamage",
+      "values": [
+       15,
+       15,
+       15,
+       15,
+       15,
+       15,
+       15
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "BonusAttackSpeed": {
+      "mMultiplier": {
+       "mNumber": 0.009999999776482582,
+       "__type": "NumberCalculationPart"
+      },
+      "mSimpleTooltipCalculationDisplay": 5,
+      "mExpandedTooltipCalculationDisplay": 5,
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseAttackSpeed",
+        "__type": "NamedDataValueCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "__type": "GameCalculation"
+     },
+     "OnHitDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.20000000298023224,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mSpellTags": [
+     "Trait_AttackReset",
+     "PositiveEffect_EmpowerAttack",
+     "PositiveEffect_MoveBlock",
+     "Trait_PlayerSelectedDashDirection",
+     "Trait_AttackBuff_Duration"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GwenE_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Gwen/Spells/GwenRAbility/GwenRMis_VisualOnly": {
+   "mSpell": {}
+  },
+  "Characters/Gwen/Spells/GwenRAbility/GwenRMis": {
+   "mSpell": {}
+  },
+  "Characters/Gwen/Spells/GwenRAbility/GwenR": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "DebuffDuration",
+      "values": [
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5,
+       1.5
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SlowAmount",
+      "values": [
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448,
+       0.15000000596046448
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "BaseDamage",
+      "values": [
+       10,
+       30,
+       50,
+       70,
+       90,
+       110,
+       130
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "InitialSlow",
+      "values": [
+       -0.30000001192092896,
+       -0.4000000059604645,
+       -0.5,
+       -0.6000000238418579,
+       -0.699999988079071,
+       -0.800000011920929,
+       -0.8999999761581421
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "SubsequentSlow",
+      "values": [
+       -0.10000000149011612,
+       -0.15000000596046448,
+       -0.20000000298023224,
+       -0.25,
+       -0.30000001192092896,
+       -0.3499999940395355,
+       -0.4000000059604645
+      ],
+      "__type": "SpellDataValue"
+     },
+     {
+      "name": "LockoutTime",
+      "values": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "TotalDamage": {
+      "mFormulaParts": [
+       {
+        "mDataValue": "BaseDamage",
+        "__type": "NamedDataValueCalculationPart"
+       },
+       {
+        "mCoefficient": 0.10000000149011612,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "MaxDamage": {
+      "mMultiplier": {
+       "mNumber": 9,
+       "__type": "NumberCalculationPart"
+      },
+      "mModifiedGameCalculation": "TotalDamage",
+      "__type": "GameCalculationModified"
+     },
+     "TotalDamage3": {
+      "mMultiplier": {
+       "mNumber": 3,
+       "__type": "NumberCalculationPart"
+      },
+      "mModifiedGameCalculation": "TotalDamage",
+      "__type": "GameCalculationModified"
+     },
+     "TotalDamage5": {
+      "mMultiplier": {
+       "mNumber": 5,
+       "__type": "NumberCalculationPart"
+      },
+      "mModifiedGameCalculation": "TotalDamage",
+      "__type": "GameCalculationModified"
+     }
+    },
+    "mSpellTags": [
+     "Trait_Ultimate",
+     "Trait_DamageAbility",
+     "Trait_RecastOrReplaceSpell",
+     "Trait_Ranged_Piercing",
+     "Trait_AoE"
+    ],
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GwenR_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Gwen/Spells/GwenRAbility/GwenRMis3_VisualOnly": {
+   "mSpell": {}
+  },
+  "Characters/Gwen/Spells/GwenRAbility/GwenRRecast": {
+   "mSpell": {
+    "mSpellTags": [
+     "Trait_FreeRecast",
+     "Trait_Ultimate"
+    ]
+   }
+  },
+  "Characters/Gwen/Spells/GwenBasicAttack_RResetCannotCancel": {
+   "mSpell": {}
+  },
+  "Characters/Gwen/Spells/GwenBasicAttack": {
+   "mSpell": {}
+  },
+  "Characters/Gwen/Spells/GwenZ_GeneralFunctions": {
+   "mSpell": {}
+  },
+  "Characters/Gwen/Spells/GwenPAbility/GwenP": {
+   "mSpell": {
+    "DataValues": [
+     {
+      "name": "ExecuteThreshold",
+      "values": [
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645,
+       0.4000000059604645
+      ],
+      "__type": "SpellDataValue"
+     }
+    ],
+    "mSpellCalculations": {
+     "HealingPercent": {
+      "mSimpleTooltipCalculationDisplay": 5,
+      "mExpandedTooltipCalculationDisplay": 5,
+      "mFormulaParts": [
+       {
+        "mNumber": 0.6700000166893005,
+        "__type": "NumberCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "__type": "GameCalculation"
+     },
+     "{540bce84}": {
+      "DamageType": 1,
+      "mFormulaParts": [
+       {
+        "mNumber": 1,
+        "__type": "NumberCalculationPart"
+       },
+       {
+        "mCoefficient": 0.006000000052154064,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "mDisplayAsPercent": true,
+      "mPrecision": 2,
+      "__type": "GameCalculation"
+     },
+     "HealCap": {
+      "mFormulaParts": [
+       {
+        "mStartValue": 12,
+        "mEndValue": 40,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       },
+       {
+        "mCoefficient": 0.07000000029802322,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "PercentHealth1000Cuts": {
+      "mMultiplier": {
+       "mNumber": 0.009999999776482582,
+       "__type": "NumberCalculationPart"
+      },
+      "mModifiedGameCalculation": "{540bce84}",
+      "__type": "GameCalculationModified"
+     },
+     "MonsterDamageCap": {
+      "mFormulaParts": [
+       {
+        "mNumber": 3,
+        "__type": "NumberCalculationPart"
+       },
+       {
+        "mCoefficient": 0.05000000074505806,
+        "__type": "StatByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "PassiveMaxQTooltip": {
+      "mMultiplier": {
+       "mNumber": 0.05999999865889549,
+       "__type": "NumberCalculationPart"
+      },
+      "mExpandedTooltipCalculationDisplay": 6,
+      "mModifiedGameCalculation": "{540bce84}",
+      "__type": "GameCalculationModified"
+     },
+     "PassiveMaxRTooltip": {
+      "mMultiplier": {
+       "mNumber": 0.09000000357627869,
+       "__type": "NumberCalculationPart"
+      },
+      "mExpandedTooltipCalculationDisplay": 6,
+      "mModifiedGameCalculation": "{540bce84}",
+      "__type": "GameCalculationModified"
+     },
+     "{4197830d}": {
+      "mMultiplier": {
+       "mNumber": 0.029999999329447746,
+       "__type": "NumberCalculationPart"
+      },
+      "mModifiedGameCalculation": "{540bce84}",
+      "__type": "GameCalculationModified"
+     },
+     "{4097817a}": {
+      "mMultiplier": {
+       "mNumber": 0.05000000074505806,
+       "__type": "NumberCalculationPart"
+      },
+      "mModifiedGameCalculation": "{540bce84}",
+      "__type": "GameCalculationModified"
+     },
+     "{5bade13c}": {
+      "mFormulaParts": [
+       {
+        "mBuffName": "{9d0c98ec}",
+        "mCoefficient": 1,
+        "__type": "BuffCounterByCoefficientCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     },
+     "ExecuteDamage": {
+      "DamageType": 1,
+      "mFormulaParts": [
+       {
+        "mStartValue": 8,
+        "mEndValue": 30,
+        "__type": "ByCharLevelInterpolationCalculationPart"
+       }
+      ],
+      "__type": "GameCalculation"
+     }
+    },
+    "mClientData": {
+     "mTooltipData": {
+      "mLocKeys": {
+       "keyTooltip": "Spell_GwenP_Tooltip"
+      }
+     }
+    }
+   }
+  },
+  "Characters/Gwen/Spells/GwenCritAttack": {
+   "mSpell": {}
+  },
+  "Characters/Gwen/Spells/GwenBasicAttack3": {
+   "mSpell": {}
+  },
+  "Characters/Gwen/Spells/GwenBasicAttack2": {
+   "mSpell": {}
+  },
+  "Characters/Gwen/CharacterRecords/Root": {
+   "mCharacterName": "Gwen",
+   "baseHPModifiable": {
+    "baseValue": 620,
+    "__type": "ModifiableFloat"
+   },
+   "hpPerLevelModifiable": {
+    "baseValue": 115,
+    "__type": "ModifiableFloat"
+   },
+   "baseStaticHPRegenModifiable": {
+    "baseValue": 1.7999999523162842,
+    "__type": "ModifiableFloat"
+   },
+   "hpRegenPerLevelModifiable": {
+    "baseValue": 0.18000000715255737,
+    "__type": "ModifiableFloat"
+   },
+   "healthBarHeight": 110,
+   "primaryAbilityResource": {
+    "arType": 0,
+    "{726ee5cd}": {
+     "baseValue": 330,
+     "__type": "ModifiableFloat"
+    },
+    "{6216bf7b}": {
+     "baseValue": 40,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 1.5,
+     "__type": "ModifiableFloat"
+    },
+    "{3a509002}": {
+     "baseValue": 0.14000000059604645,
+     "__type": "ModifiableFloat"
+    },
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "secondaryAbilityResource": {
+    "arType": 12,
+    "{726ee5cd}": {
+     "baseValue": 4,
+     "__type": "ModifiableFloat"
+    },
+    "{c4ab3550}": {
+     "baseValue": 0,
+     "__type": "ModifiableFloat"
+    },
+    "arIncrements": 1,
+    "arMaxSegments": 4,
+    "arHasRegenText": false,
+    "arDisplayAsPips": true,
+    "arOverrideSmallPipName": "JhinSmall",
+    "arOverrideLargePipName": "JhinLarge",
+    "arOverrideSpacerName": "PipSpacer1",
+    "__type": "AbilityResourceSlotInfo"
+   },
+   "baseDamageModifiable": {
+    "baseValue": 63,
+    "__type": "ModifiableFloat"
+   },
+   "damagePerLevelModifiable": {
+    "baseValue": 3,
+    "__type": "ModifiableFloat"
+   },
+   "baseArmorModifiable": {
+    "baseValue": 39,
+    "__type": "ModifiableFloat"
+   },
+   "armorPerLevelModifiable": {
+    "baseValue": 4.900000095367432,
+    "__type": "ModifiableFloat"
+   },
+   "baseMR": {
+    "baseValue": 32,
+    "__type": "ModifiableFloat"
+   },
+   "mrPerLevel": {
+    "baseValue": 2.049999952316284,
+    "__type": "ModifiableFloat"
+   },
+   "critDamageMultiplier": 2,
+   "baseMoveSpeedModifiable": {
+    "baseValue": 340,
+    "__type": "ModifiableFloat"
+   },
+   "attackRangeModifiable": {
+    "baseValue": 150,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedModifiable": {
+    "baseValue": 0.6899999976158142,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedRatioModifiable": {
+    "baseValue": 0.6899999976158142,
+    "__type": "ModifiableFloat"
+   },
+   "attackSpeedPerLevelModifiable": {
+    "baseValue": 2.25,
+    "__type": "ModifiableFloat"
+   },
+   "mAdaptiveForceToAbilityPowerWeight": 1,
+   "acquisitionRange": 600,
+   "basicAttack": {
+    "mAttackTotalTime": 1.524999976158142,
+    "mAttackCastTime": 0.30000001192092896,
+    "__type": "AttackSlotData"
+   },
+   "extraAttacks": [
+    {
+     "mAttackName": "GwenPEmpoweredAttack",
+     "__type": "AttackSlotData"
+    },
+    {
+     "mAttackName": "GwenPEmpoweredAttack2",
+     "__type": "AttackSlotData"
+    },
+    {
+     "mAttackName": "GwenPEmpoweredAttack3",
+     "__type": "AttackSlotData"
+    }
+   ],
+   "spellNames": [
+    "GwenQAbility/GwenQ",
+    "GwenWAbility/GwenW",
+    "GwenEAbility/GwenE",
+    "GwenRAbility/GwenR"
+   ],
+   "spells": [
+    "Characters/Gwen/Spells/GwenQAbility/GwenQ",
+    "Characters/Gwen/Spells/GwenWAbility/GwenW",
+    "Characters/Gwen/Spells/GwenEAbility/GwenE",
+    "Characters/Gwen/Spells/GwenRAbility/GwenR"
+   ],
+   "extraSpells": [
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell",
+    "BaseSpell"
+   ],
+   "extraSpellsList": [
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell",
+    "Shared/Spells/BaseSpell"
+   ],
+   "mAbilities": [
+    "Characters/Gwen/Spells/GwenRAbility",
+    "Characters/Gwen/Spells/GwenQAbility",
+    "Characters/Gwen/Spells/GwenWAbility",
+    "Characters/Gwen/Spells/GwenEAbility",
+    "Characters/Gwen/Spells/GwenPAbility"
+   ],
+   "criticalAttack": "GwenCritAttack",
+   "passiveName": "",
+   "passiveLuaName": "GwenP",
+   "passiveToolTip": "",
+   "passiveSpell": "GwenP",
+   "passive1IconName": "assets/characters/gwen/hud/icons2d/gwen_passive.dds",
+   "name": "game_character_displayname_Gwen",
+   "weaponMaterials": [
+    "GwenBasicAttack"
+   ],
+   "mUseCCAnimations": true,
+   "selectionHeight": 120,
+   "selectionRadius": 100,
+   "pathfindingCollisionRadius": 35,
+   "{eb74898c}": 0,
+   "unitTagsString": "Champion",
+   "mEducationToolData": {
+    "firstItem": 1055,
+    "__type": "ToolEducationData"
+   },
+   "mAbilitySlotCC": [
+    0,
+    0,
+    0,
+    16
+   ],
+   "characterToolData": {
+    "mapAIPresence": {
+     "0": {
+      "__type": "ToolAiPresence"
+     },
+     "3": {
+      "__type": "ToolAiPresence"
+     },
+     "4": {
+      "__type": "ToolAiPresence"
+     }
+    },
+    "passiveData": [
+     {
+      "name": "game_character_passiveName_Gwen",
+      "__type": "ToolPassiveData"
+     }
+    ],
+    "searchTags": "fighter",
+    "{d1df3c3f}": "fighter",
+    "championId": 887,
+    "roles": "BRAWLER",
+    "magicRank": 5,
+    "LevelSpellEffectiveness": 1,
+    "difficultyRank": 5,
+    "description": "game_character_description_Gwen",
+    "defenseRank": 4,
+    "ChasingAttackRangePercent": 0.5,
+    "{aa75da9d}": false,
+    "attackRank": 7,
+    "__type": "CharacterToolData"
+   },
+   "platformEnabled": true,
+   "useRiotRelationships": true,
+   "flags": 8398088,
+   "purchaseIdentities": [
+    "Melee"
+   ],
+   "mPreferredPerkStyle": "Perks/Styles/Precision",
+   "mPerkReplacements": {
+    "mReplacements": [
+     {
+      "mReplaceTarget": "Perks/Styles/Resolve/Aftershock",
+      "mReplaceWith": "Perks/Styles/Resolve/GraspOfTheUndying",
+      "__type": "PerkReplacement"
+     },
+     {
+      "mReplaceTarget": "Perks/Styles/Inspiration/GlacialAugment",
+      "mReplaceWith": "Perks/Styles/Inspiration/FirstStrike",
+      "__type": "PerkReplacement"
+     }
+    ],
+    "__type": "PerkReplacementList"
+   },
+   "mCharacterPassiveSpell": "Characters/Gwen/Spells/GwenPAbility/GwenP",
+   "mCharacterPassiveBuffs": [
+    {
+     "mParentPassiveBuff": "Characters/Gwen/Spells/GwenPAbility/GwenP",
+     "mComponentBuffs": [
+      "Characters/Gwen/Spells/GwenEAbility/GwenEAttackBuff"
+     ],
+     "mAllowOnClones": false,
+     "__type": "CharacterPassiveData"
+    },
+    {
+     "mParentPassiveBuff": "Characters/Gwen/Spells/GwenZ_GeneralFunctions",
+     "__type": "CharacterPassiveData"
+    }
+   ],
+   "{c5c48b41}": 1,
+   "__type": "CharacterRecord"
+  }
+ },
+ "rcp": {
+  "id": 887,
+  "name": "Gwen",
+  "alias": "Gwen",
+  "passive": {
+   "name": "A Thousand Cuts",
+   "description": "Gwen's attacks deal bonus magic damage based on the targets health. She heals for a portion of the damage dealt to champions by this effect. "
+  },
+  "spells": [
+   {
+    "spellKey": "q",
+    "name": "Snip Snip!",
+    "dynamicDescription": "<spellPassive>Passive</spellPassive>: Gwen gains 1 stack when she hits an enemy with an attack (max 4, lasts @BuffDuration@ seconds).<br><br><spellActive>Active</spellActive>: Consumes stacks. Gwen snips once for <magicDamage>@MiniSwipeDamage@ magic damage</magicDamage>, snips again for each ammo consumed, and then snips a final time for <magicDamage>@FinalSwipeDamage@ magic damage</magicDamage>. <br><br>The center of each strikes converts @TrueDamageConversion*100@% of the damage into <trueDamage>true damage</trueDamage> instead and applies <spellName>A Thousand Cuts</spellName> to enemies hit.<br><rules><br>Deals @MinionMod*100@% damage to minions.<br>Minions below @ExecuteThreshold*100@% health take @ExecuteBonus@% bonus damage instead of reduced damage.</rules>@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "w",
+    "name": "Hallowed Mist",
+    "dynamicDescription": "Gwen summons the Hallowed Mist, making her Untargetable to all enemies (except towers) outside the zone for @ZoneDuration@ seconds or until she leaves it. While in the Mist, Gwen gains @TotalResists@ <scaleArmor>Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR>.<br><br>Gwen can <recast>Recast</recast> this Ability once to call the Mist to her. This will automatically <recast>Recast</recast> the first time Gwen attempts to leave the zone.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "e",
+    "name": "Skip 'n Slash",
+    "dynamicDescription": "Gwen dashes and empowers her Attacks for @BuffDuration@ seconds.<br><br>Empowered Attacks gain <attackSpeed>@BonusAttackSpeed@ Attack Speed</attackSpeed>, <magicDamage>@OnHitDamage@ magic damage</magicDamage> %i:OnHit% <OnHit>On-Hit</OnHit>, @BonusAttackRange@ range, and the first one to hit an enemy refunds @CDRefund*100@% of this Ability's Cooldown.@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   },
+   {
+    "spellKey": "r",
+    "name": "Needlework",
+    "dynamicDescription": "<spellActive>First Cast:</spellActive> Hurl a needle that deals <magicDamage>@TotalDamage@ magic damage</magicDamage>, <status>Slows</status> by @InitialSlow*-100@% for @DebuffDuration@ seconds, and applies <spellName>A Thousand Cuts</spellName> to all enemies hit. Gwen can <recast>Recast</recast> this ability up to 2 additional times within 6 seconds (@LockoutTime@s cooldown between casts).<br><br><recast>Second Cast:</recast> Fire three needles to deal <magicDamage>@TotalDamage3@ magic damage</magicDamage><br><recast>Third Cast:</recast> Fire five needles to deal <magicDamage>@TotalDamage5@ magic damage</magicDamage>@SpellModifierDescriptionAppend@",
+    "maxLevel": 0
+   }
+  ]
+ },
+ "strings": {
+  "spell_gwenp_tooltip": "Gwen's Attacks deal an additional <magicDamage>@PercentHealth1000Cuts@ Max Health magic damage</magicDamage> on hit. Gwen recovers Health equal to <healing>@HealingPercent@ of the damage</healing> this Ability deals to champions, up to a maximum of <healing>@healcap@</healing>.<br>"
+ }
+}
